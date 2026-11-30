@@ -110,20 +110,49 @@ export async function exportQuotePdf(previewRef, fileName) {
     useCORS: true,
     logging: false,
     backgroundColor: '#ffffff',
+    width: input.scrollWidth,
+    height: input.scrollHeight,
+    windowWidth: input.scrollWidth,
+    windowHeight: input.scrollHeight,
   });
 
-  const imgData = canvas.toDataURL('image/jpeg', 0.82);
   const pdf = new jsPDF({ orientation: 'p', unit: 'mm', format: 'a4', compress: true });
   const pdfWidth = pdf.internal.pageSize.getWidth();
   const pdfHeight = pdf.internal.pageSize.getHeight();
-  const imgAspectRatio = canvas.width / canvas.height;
-  let finalWidth = pdfWidth;
-  let finalHeight = pdfWidth / imgAspectRatio;
-  if (finalHeight > pdfHeight) {
-    finalHeight = pdfHeight;
-    finalWidth = pdfHeight * imgAspectRatio;
+  const imgWidth = pdfWidth;
+  const imgHeight = (canvas.height * pdfWidth) / canvas.width;
+
+  if (imgHeight <= pdfHeight) {
+    pdf.addImage(canvas.toDataURL('image/jpeg', 0.82), 'JPEG', 0, 0, imgWidth, imgHeight, undefined, 'MEDIUM');
+  } else {
+    const pageHeightPx = Math.floor((pdfHeight * canvas.width) / pdfWidth);
+    let sourceY = 0;
+    let pageIndex = 0;
+    while (sourceY < canvas.height) {
+      const sliceHeightPx = Math.min(pageHeightPx, canvas.height - sourceY);
+      const sliceCanvas = document.createElement('canvas');
+      sliceCanvas.width = canvas.width;
+      sliceCanvas.height = sliceHeightPx;
+      const ctx = sliceCanvas.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, sliceCanvas.width, sliceCanvas.height);
+      ctx.drawImage(canvas, 0, sourceY, canvas.width, sliceHeightPx, 0, 0, canvas.width, sliceHeightPx);
+      const sliceImgHeight = (sliceHeightPx * pdfWidth) / canvas.width;
+      if (pageIndex > 0) pdf.addPage();
+      pdf.addImage(
+        sliceCanvas.toDataURL('image/jpeg', 0.82),
+        'JPEG',
+        0,
+        0,
+        pdfWidth,
+        sliceImgHeight,
+        undefined,
+        'MEDIUM'
+      );
+      sourceY += sliceHeightPx;
+      pageIndex += 1;
+    }
   }
-  pdf.addImage(imgData, 'JPEG', 0, 0, finalWidth, finalHeight, undefined, 'MEDIUM');
   pdf.save(fileName);
   await logToolUsage(TOOL_LOG_TABLES.offertes);
   return true;

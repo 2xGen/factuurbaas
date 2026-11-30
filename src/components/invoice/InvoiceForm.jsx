@@ -95,7 +95,7 @@ const InvoiceForm = ({
       <InvoiceFormSection
         step={4}
         title="Wat heb je geleverd?"
-        description="Voeg producten of uren toe. Kies de BTW per regel."
+        description="Kies product/dienst of uren. Daarna vul je alleen in wat nodig is."
       >
         <WorkItemsForm
           invoice={invoice}

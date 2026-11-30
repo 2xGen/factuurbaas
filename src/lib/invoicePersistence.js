@@ -85,6 +85,33 @@ function normalizeReceiverDetails(receiver = {}) {
   };
 }
 
+function normalizeHourLogs(hoursWorked = []) {
+  if (!Array.isArray(hoursWorked)) return [];
+  return hoursWorked.map((log, index) => {
+    const raw = log || {};
+    const parsedDate = raw.date ? toDate(raw.date) : null;
+    return {
+      ...raw,
+      id: raw.id ?? `hour-${index}`,
+      date: parsedDate instanceof Date && !Number.isNaN(parsedDate.getTime()) ? parsedDate : null,
+      hours: Number(raw.hours) || 0,
+      taskDescription: raw.taskDescription || '',
+    };
+  });
+}
+
+function normalizeItems(items = []) {
+  if (!Array.isArray(items)) return [];
+  return items.map((item, index) => ({
+    ...(item || {}),
+    id: item?.id ?? `item-${index}`,
+    itemName: item?.itemName || '',
+    itemDescription: item?.itemDescription || '',
+    quantity: item?.quantity ?? 1,
+    price: item?.price ?? 0,
+  }));
+}
+
 /** Map DB row → form invoice (camelCase). */
 export function rowToInvoice(row) {
   if (!row) return null;
@@ -101,8 +128,8 @@ export function rowToInvoice(row) {
     companyDetails: row.company_details || {},
     receiverDetails: receiver,
     receiverName: receiver.companyName || receiver.contactPerson || '',
-    items: row.items || [],
-    hoursWorked: row.hours_worked || [],
+    items: normalizeItems(row.items),
+    hoursWorked: normalizeHourLogs(row.hours_worked),
     workType: row.work_type || 'fixed',
     amount: row.amount ?? 0,
     description: row.description || '',

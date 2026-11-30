@@ -13,7 +13,8 @@ import FormInput from '@/components/invoice/formElements/FormInput';
 import FormTextarea from '@/components/invoice/formElements/FormTextarea';
 import { emptyTimeEntry } from '@/lib/timeEntryPersistence';
 import { clientDisplayName } from '@/lib/clientPersistence';
-import { cn } from '@/lib/utils';
+import { cn, parseNlNumber } from '@/lib/utils';
+import HoursQuickPicks from '@/components/uren/HoursQuickPicks';
 
 function todayIsoDate() {
   return emptyTimeEntry().entryDate;
@@ -127,12 +128,13 @@ export default function TimeEntryFormDialog({
     [selectedDates]
   );
 
-  const hoursNum = Number(hoursPerDay);
+  const hoursNum = parseNlNumber(hoursPerDay);
   const canSaveCreate =
     sortedDates.length > 0 && Number.isFinite(hoursNum) && hoursNum > 0;
 
+  const editHoursNum = parseNlNumber(editHours);
   const canSaveEdit =
-    Boolean(editDate) && Number.isFinite(Number(editHours)) && Number(editHours) > 0;
+    Boolean(editDate) && Number.isFinite(editHoursNum) && editHoursNum > 0;
 
   const toggleDate = (iso) => {
     setSelectedDates((prev) =>
@@ -174,7 +176,7 @@ export default function TimeEntryFormDialog({
       onSave({
         id: initialEntry.id,
         entryDate: editDate,
-        hours: Number(editHours),
+        hours: editHoursNum,
         description: description.trim(),
         clientId: sharedClient,
         hourlyRate: rate,
@@ -249,16 +251,19 @@ export default function TimeEntryFormDialog({
                 onChange={(e) => setEditDate(e.target.value)}
                 required
               />
-              <FormInput
-                label="Aantal uren"
-                name="editHours"
-                type="number"
-                step="0.25"
-                min="0.25"
-                value={editHours}
-                onChange={(e) => setEditHours(e.target.value)}
-                required
-              />
+              <div>
+                <FormInput
+                  label="Aantal uren"
+                  name="editHours"
+                  type="text"
+                  inputMode="decimal"
+                  value={editHours}
+                  onChange={(e) => setEditHours(e.target.value)}
+                  placeholder="bijv. 7,5 of 0,25"
+                  required
+                />
+                <HoursQuickPicks value={editHours} onSelect={setEditHours} />
+              </div>
             </>
           ) : (
             <>
@@ -344,17 +349,18 @@ export default function TimeEntryFormDialog({
                 <FormInput
                   label="Hoeveel uur per dag? (zelfde voor alle dagen)"
                   name="hoursPerDay"
-                  type="number"
-                  step="0.25"
-                  min="0.25"
+                  type="text"
+                  inputMode="decimal"
                   value={hoursPerDay}
                   onChange={(e) => setHoursPerDay(e.target.value)}
-                  placeholder="bijv. 8"
+                  placeholder="bijv. 8 of 7,5"
                   required
                 />
+                <HoursQuickPicks value={hoursPerDay} onSelect={setHoursPerDay} />
                 {canSaveCreate && (
                   <p className="mt-1.5 text-xs text-slate-500">
-                    {sortedDates.length} dag{sortedDates.length === 1 ? '' : 'en'} × {hoursNum} uur ={' '}
+                    {sortedDates.length} dag{sortedDates.length === 1 ? '' : 'en'} ×{' '}
+                    {hoursNum.toLocaleString('nl-NL', { maximumFractionDigits: 2 })} uur ={' '}
                     <span className="font-medium text-deep-blue">
                       {(sortedDates.length * hoursNum).toLocaleString('nl-NL', {
                         maximumFractionDigits: 2,

@@ -8,6 +8,17 @@ import { useAuth } from '@/contexts/SupabaseAuthContext';
 import { useReferralCount } from '@/hooks/useReferralCount';
 import { INVOICE_LAYOUT_STYLES, resolveUsableLayoutId } from '@/lib/invoiceLayouts';
 
+function formatSafeDate(value, pattern, locale) {
+  if (!value) return '-';
+  const date = value instanceof Date ? value : new Date(value);
+  if (Number.isNaN(date.getTime())) return '-';
+  try {
+    return format(date, pattern, { locale });
+  } catch {
+    return '-';
+  }
+}
+
 const InvoicePreview = React.forwardRef(({ invoice }, ref) => {
   const { user } = useAuth();
   const { referralCount } = useReferralCount();
@@ -91,7 +102,7 @@ const InvoicePreview = React.forwardRef(({ invoice }, ref) => {
   return (
     <div
       ref={ref}
-      className={`${currentLayout.bg} ${currentLayout.fontFamily} ${currentLayout.padding} shadow-lg relative w-[210mm] h-[297mm] mx-auto my-4 md:my-0 box-border flex flex-col`}
+      className={`${currentLayout.bg} ${currentLayout.fontFamily} ${currentLayout.padding} shadow-lg relative w-[210mm] min-h-[297mm] mx-auto my-4 md:my-0 box-border flex flex-col overflow-visible`}
     >
       <div className="flex-grow flex flex-col">
         <div className={`flex flex-col md:flex-row justify-between items-start mb-4 md:mb-6 pb-3 ${currentLayout.borderColor} border-b`}>
@@ -130,13 +141,13 @@ const InvoicePreview = React.forwardRef(({ invoice }, ref) => {
               {invoice.invoiceName || labels.invoice}
             </h2>
             <p className={`${currentLayout.secondary} text-[10px] md:text-xs`}>
-              {labels.date}: {invoice.invoiceDate ? format(new Date(invoice.invoiceDate), 'd MMMM yyyy', { locale: dateLocale }) : '-'}
+              {labels.date}: {formatSafeDate(invoice.invoiceDate, 'd MMMM yyyy', dateLocale)}
             </p>
             <p className={`${currentLayout.secondary} text-[10px] md:text-xs`}>
               {labels.invoiceNumber}: {invoice.invoice_number || invoice.id || 'concept'}
             </p>
             <p className={`${currentLayout.secondary} font-semibold mt-0.5 md:mt-1 text-[10px] md:text-xs`}>
-              {labels.dueDate}: {invoice.dueDate ? format(new Date(invoice.dueDate), 'd MMMM yyyy', { locale: dateLocale }) : '-'}
+              {labels.dueDate}: {formatSafeDate(invoice.dueDate, 'd MMMM yyyy', dateLocale)}
             </p>
           </div>
         </div>
@@ -207,7 +218,7 @@ const InvoicePreview = React.forwardRef(({ invoice }, ref) => {
                         {log.taskDescription || '-'}
                         {log.date && (
                           <span className="block text-[9px] opacity-75">
-                            {format(new Date(log.date), 'd MMM yy', { locale: dateLocale })}
+                            {formatSafeDate(log.date, 'd MMM yy', dateLocale)}
                           </span>
                         )}
                       </td>
@@ -330,7 +341,7 @@ const InvoicePreview = React.forwardRef(({ invoice }, ref) => {
           </p>
           <p className={`${currentLayout.secondary} mt-0.5 md:mt-1`}>
             {labels.paymentDue}{' '}
-            {invoice.dueDate ? format(new Date(invoice.dueDate), 'd MMMM yyyy', { locale: dateLocale }) : '-'}
+            {formatSafeDate(invoice.dueDate, 'd MMMM yyyy', dateLocale)}
           </p>
           <p className={`${currentLayout.secondary} mt-1 md:mt-2 text-[9px] md:text-[10px]`}>{labels.thanks}</p>
         </div>

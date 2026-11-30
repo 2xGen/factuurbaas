@@ -9,13 +9,15 @@ import { useAuth } from '@/contexts/SupabaseAuthContext';
 import ShareFactuurBaas from '@/components/shared/ShareFactuurBaas';
 import {
   ArrowRight,
+  ArrowRightLeft,
   ChevronDown,
   Clock,
   Crown,
+  Euro,
   FilePlus2,
   FileText,
+  HeartHandshake,
   LayoutDashboard,
-  ListChecks,
   LogOut,
   Menu,
   Scale,
@@ -33,32 +35,104 @@ const guestNavLinks = [
   { name: 'Gidsen', href: '/blogs' },
 ];
 
-const boekhoudItems = [
+const boekhoudGroups = [
   {
-    name: 'Boekhouder vinden',
-    href: '/boekhouder-vinden',
-    description: 'Vind hulp bij je administratie en belastingaangifte.',
-    icon: Search,
+    label: 'Boekhouder inschakelen',
+    items: [
+      {
+        name: 'Boekhouder vinden',
+        href: '/boekhouder-vinden',
+        description: 'Vind een boekhouder die bij jouw onderneming past.',
+        icon: Search,
+      },
+      {
+        name: 'Wat kost een boekhouder?',
+        href: '/boekhouder-kosten',
+        description: 'Bekijk tarieven en bereken jouw boekhoudkosten.',
+        icon: Euro,
+      },
+      {
+        name: 'Boekhouding uitbesteden',
+        href: '/boekhouding-uitbesteden',
+        description: 'Ontdek welke administratieve taken je kunt uitbesteden.',
+        icon: HeartHandshake,
+      },
+      {
+        name: 'Overstappen van boekhouder',
+        href: '/boekhouder-overstappen',
+        description: 'Vind een alternatief voor je huidige boekhouder.',
+        icon: ArrowRightLeft,
+      },
+    ],
   },
   {
-    name: 'Boekhoudprogramma vergelijken',
-    href: '/boekhoudprogramma-vergelijken',
-    description: "Vergelijk boekhoudsoftware voor zzp'ers en kleine bedrijven.",
-    icon: Scale,
-  },
-  {
-    name: 'Boekhoudprogramma-check',
-    href: '/tools/boekhoudprogramma-check',
-    description: 'Ontdek welke oplossing bij jouw administratie past.',
-    icon: ListChecks,
+    label: 'Zelf boekhouden',
+    items: [
+      {
+        name: 'Boekhoudprogramma vergelijken',
+        href: '/boekhoudprogramma-vergelijken',
+        description: 'Vergelijk software voor jouw administratie.',
+        icon: Scale,
+      },
+    ],
   },
 ];
+
+const boekhoudItems = boekhoudGroups.flatMap((group) => group.items);
 
 function isBoekhoudPath(pathname) {
   return (
     pathname === '/boekhouden' ||
     pathname.startsWith('/boekhouden/') ||
+    pathname.startsWith('/boekhouder-') ||
+    pathname.startsWith('/boekhouding-') ||
     boekhoudItems.some((item) => pathname === item.href || pathname.startsWith(`${item.href}/`))
+  );
+}
+
+function BoekhoudMenuItems({ onNavigate, dense = false }) {
+  return (
+    <>
+      {boekhoudGroups.map((group, groupIndex) => (
+        <div key={group.label} className={groupIndex > 0 ? 'mt-1 border-t border-ink/5 pt-1' : ''}>
+          <p
+            className={`px-4 font-mono text-[10px] font-normal uppercase tracking-[0.16em] text-ink-400 ${
+              dense ? 'pb-1 pt-2' : 'pb-1.5 pt-2.5'
+            }`}
+          >
+            {group.label}
+          </p>
+          {group.items.map((item) => {
+            const Icon = item.icon;
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                role="menuitem"
+                className={`group block transition-colors hover:bg-paper-100 ${
+                  dense ? 'px-4 py-2.5' : 'px-4 py-3'
+                }`}
+                onClick={onNavigate}
+              >
+                <span className="flex items-start gap-3">
+                  <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-warm-orange/15 to-amber-500/10 text-warm-orange">
+                    <Icon className="h-4 w-4" strokeWidth={2} />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-[15px] font-medium text-ink group-hover:text-warm-orange">
+                      {item.name}
+                    </span>
+                    <span className="mt-0.5 block text-[13px] leading-snug text-ink-500">
+                      {item.description}
+                    </span>
+                  </span>
+                </span>
+              </Link>
+            );
+          })}
+        </div>
+      ))}
+    </>
   );
 }
 
@@ -230,37 +304,12 @@ export default function HeaderClient() {
               </div>
               {boekhoudOpen && (
                 <div className="absolute left-0 top-full z-50 pt-2">
-                <div
-                  role="menu"
-                  className="w-[22rem] overflow-hidden rounded-2xl border border-ink/10 bg-white py-1.5 shadow-[0_16px_40px_-20px_rgba(10,42,77,0.35)]"
-                >
-                  {boekhoudItems.map((item) => {
-                    const Icon = item.icon;
-                    return (
-                      <Link
-                        key={item.href}
-                        href={item.href}
-                        role="menuitem"
-                        className="group block px-4 py-3.5 transition-colors hover:bg-paper-100"
-                        onClick={() => setBoekhoudOpen(false)}
-                      >
-                        <span className="flex items-start gap-3">
-                          <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-warm-orange/15 to-amber-500/10 text-warm-orange">
-                            <Icon className="h-4 w-4" strokeWidth={2} />
-                          </span>
-                          <span className="min-w-0">
-                            <span className="block text-[15px] font-medium text-ink group-hover:text-warm-orange">
-                              {item.name}
-                            </span>
-                            <span className="mt-0.5 block text-[13px] leading-snug text-ink-500">
-                              {item.description}
-                            </span>
-                          </span>
-                        </span>
-                      </Link>
-                    );
-                  })}
-                </div>
+                  <div
+                    role="menu"
+                    className="max-h-[min(70vh,36rem)] w-[24rem] overflow-y-auto overflow-x-hidden rounded-2xl border border-ink/10 bg-white py-1 shadow-[0_16px_40px_-20px_rgba(10,42,77,0.35)]"
+                  >
+                    <BoekhoudMenuItems onNavigate={() => setBoekhoudOpen(false)} />
+                  </div>
                 </div>
               )}
             </div>
@@ -483,23 +532,27 @@ export default function HeaderClient() {
                       {link.name}
                     </Link>
                   ))}
-                  <Link
-                    href="/boekhouden"
-                    className="rounded-lg px-3 pt-3 pb-1 font-mono text-[11px] uppercase tracking-[0.16em] text-ink-400 hover:text-ink"
-                  >
+                  <p className="px-3 pt-3 pb-1 font-mono text-[11px] uppercase tracking-[0.16em] text-ink-400">
                     Boekhouden
-                  </Link>
-                  {boekhoudItems.map((item) => (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      className="rounded-lg px-3 py-3 hover:bg-slate-50"
-                    >
-                      <span className="block text-base text-slate-700">{item.name}</span>
-                      <span className="mt-0.5 block text-sm leading-snug text-slate-500">
-                        {item.description}
-                      </span>
-                    </Link>
+                  </p>
+                  {boekhoudGroups.map((group) => (
+                    <div key={group.label} className="mb-1">
+                      <p className="px-3 pb-1 pt-2 font-mono text-[10px] uppercase tracking-[0.16em] text-ink-400">
+                        {group.label}
+                      </p>
+                      {group.items.map((item) => (
+                        <Link
+                          key={item.href}
+                          href={item.href}
+                          className="rounded-lg px-3 py-2.5 hover:bg-slate-50"
+                        >
+                          <span className="block text-base text-slate-700">{item.name}</span>
+                          <span className="mt-0.5 block text-sm leading-snug text-slate-500">
+                            {item.description}
+                          </span>
+                        </Link>
+                      ))}
+                    </div>
                   ))}
                   {guestNavLinks.slice(3).map((link) => (
                     <Link
