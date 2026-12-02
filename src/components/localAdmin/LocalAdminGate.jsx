@@ -344,14 +344,16 @@ export function LocalAdminGate({ children }) {
     return (
       <div className="mx-auto max-w-3xl px-4 py-10 sm:py-14">
         <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-slate-400">Mijn account</p>
-        <h1 className="mt-2 font-heading text-3xl font-semibold text-deep-blue sm:text-4xl">Welkom terug</h1>
-        <p className="mt-3 text-base text-slate-600">Open je administratie of begin een nieuwe.</p>
+        <h1 className="mt-2 font-heading text-3xl font-semibold text-deep-blue sm:text-4xl">FactuurBaas is nu veiliger</h1>
+        <p className="mt-3 max-w-xl text-base text-slate-600">
+          Nieuwe facturen en klanten blijven in jouw bestand. Open dat bestand, begin opnieuw, of neem je bestaande administratie mee.
+        </p>
 
         {cloud ? (
           <div className="mt-8 rounded-2xl border border-slate-200 bg-white p-6">
             <p className="font-heading text-lg font-semibold text-deep-blue">Neem je administratie mee</p>
             <p className="mt-2 max-w-xl text-sm leading-relaxed text-slate-600">
-              Je bestaande administratie staat nog tijdelijk online. Zet deze over naar je eigen FactuurBaas-bestand.
+              Deze facturen en klanten staan nog tijdelijk online. Zet ze over naar je eigen FactuurBaas-bestand.
             </p>
             <p className="mt-4 text-sm font-medium text-deep-blue">
               {cloud.companyName || 'Jouw bestaande administratie'}
@@ -363,11 +365,8 @@ export function LocalAdminGate({ children }) {
             <Button className="mt-4" disabled={busy} onClick={bringCloudAdmin}>
               {busy ? 'Bezig…' : 'Mijn administratie meenemen'}
             </Button>
-            <p className="mt-4 text-sm font-medium text-deep-blue">Beschikbaar tot en met 28 februari 2027.</p>
-            <p className="mt-1 max-w-xl text-sm leading-relaxed text-slate-600">
-              Neem vóór 1 maart 2027 je bestaande administratie mee. Vanaf die datum verwijderen we de eerder online
-              opgeslagen administratieve gegevens. Je kunt daarna gewoon gratis blijven werken met je eigen
-              FactuurBaas-bestand.
+            <p className="mt-4 max-w-xl text-sm leading-relaxed text-slate-600">
+              Beschikbaar tot en met 28 februari 2027. Daarna verwijderen we deze online kopie. Je account blijft bestaan, en FactuurBaas blijft gratis.
             </p>
           </div>
         ) : null}
@@ -379,10 +378,9 @@ export function LocalAdminGate({ children }) {
         <div className="mt-8 flex gap-3 text-sm leading-relaxed text-slate-600">
           <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-deep-blue" />
           <div>
-            <p className="font-medium text-deep-blue">Jouw administratie. Jouw controle.</p>
+            <p className="font-medium text-deep-blue">Jouw administratie. Jouw bestand.</p>
             <p className="mt-1">
-              Je administratiebestand wordt lokaal geopend en bewerkt. Nieuwe administratieve gegevens worden niet
-              op onze servers opgeslagen.{' '}
+              Het bestand wordt op je eigen computer geopend. Nieuwe gegevens worden niet meer bij FactuurBaas opgeslagen.{' '}
               <a href="/administratiebestand" className="font-medium text-deep-blue underline decoration-deep-blue/30 underline-offset-4">
                 Hoe werkt mijn administratiebestand?
               </a>
