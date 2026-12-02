@@ -23,6 +23,7 @@ import { useToast } from '@/components/ui/use-toast';
 import { useAuth } from '@/contexts/SupabaseAuthContext';
 import { useUserInvoices } from '@/hooks/useUserInvoices';
 import { supabase } from '@/lib/customSupabaseClient';
+import { isLocalAdminEnabled, listLocal } from '@/lib/localAdmin/session';
 import {
   buildEmailShareUrl,
   buildLinkedInShareUrl,
@@ -153,6 +154,7 @@ export default function BaasStatusPage() {
   const [linkVisitCount, setLinkVisitCount] = useState(0);
   const [hasClient, setHasClient] = useState(false);
   const [profileComplete, setProfileComplete] = useState(false);
+  const [keptMilestones, setKeptMilestones] = useState({ invoice: false, client: false, profile: false });
   const [loadingMeta, setLoadingMeta] = useState(true);
   const [copied, setCopied] = useState(false);
 
@@ -168,10 +170,14 @@ export default function BaasStatusPage() {
         ensureReferralCode(supabase),
         countMyReferrals(supabase),
         getMyReferralVisitCount(supabase).catch(() => 0),
-        supabase.from('clients').select('id', { count: 'exact', head: true }).eq('user_id', user.id),
+        isLocalAdminEnabled()
+          ? Promise.resolve({ error: null, count: listLocal('clients').length })
+          : supabase.from('clients').select('id', { count: 'exact', head: true }).eq('user_id', user.id),
         supabase
           .from('profiles')
-          .select('company_name, company_address, company_kvk, company_street, company_city')
+          .select(
+            'company_name, company_address, company_kvk, company_street, company_city, baas_kept_invoice, baas_kept_client, baas_kept_profile'
+          )
           .eq('id', user.id)
           .maybeSingle(),
       ]);
@@ -184,13 +190,26 @@ export default function BaasStatusPage() {
         setHasClient((clientsRes.count || 0) > 0);
       }
 
-      const profile = profileRes.data;
+      let profile = profileRes.data;
+      if (profileRes.error) {
+        const fallback = await supabase
+          .from('profiles')
+          .select('company_name, company_address, company_kvk, company_street, company_city')
+          .eq('id', user.id)
+          .maybeSingle();
+        profile = fallback.data;
+      }
       const complete = Boolean(
         profile?.company_name &&
           (profile?.company_address || (profile?.company_street && profile?.company_city)) &&
           profile?.company_kvk
       );
-      setProfileComplete(complete);
+      setProfileComplete(complete || Boolean(profile?.baas_kept_profile));
+      setKeptMilestones({
+        invoice: Boolean(profile?.baas_kept_invoice),
+        client: Boolean(profile?.baas_kept_client),
+        profile: Boolean(profile?.baas_kept_profile),
+      });
     } catch (err) {
       console.warn('Baas status load failed:', err?.message || err);
       toast({
@@ -211,12 +230,12 @@ export default function BaasStatusPage() {
   const stats = useMemo(
     () => ({
       hasAccount: Boolean(user),
-      invoiceCount: userInvoices.length,
+      invoiceCount: Math.max(userInvoices.length, keptMilestones.invoice ? 1 : 0),
       referralCount,
-      hasClient,
+      hasClient: hasClient || keptMilestones.client,
       profileComplete,
     }),
-    [user, userInvoices.length, referralCount, hasClient, profileComplete]
+    [user, userInvoices.length, referralCount, hasClient, profileComplete, keptMilestones]
   );
 
   const level = useMemo(() => getBaasLevel(stats), [stats]);

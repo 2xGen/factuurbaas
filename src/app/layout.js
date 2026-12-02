@@ -2,7 +2,6 @@ import '@/app/globals.css';
 import { Geist, Geist_Mono, Newsreader } from 'next/font/google';
 import { Providers } from './providers';
 import ClientLayout from './ClientLayout';
-import { Analytics } from '@vercel/analytics/next';
 import { siteOpenGraphImages, SITE_OG_IMAGE } from '@/lib/siteOg';
 
 const fontSans = Geist({
@@ -90,7 +89,6 @@ export default function RootLayout({ children }) {
           <ClientLayout>
             {children}
           </ClientLayout>
-          <Analytics />
         </Providers>
       </body>
     </html>

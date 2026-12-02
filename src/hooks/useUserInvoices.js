@@ -13,6 +13,7 @@ import {
   invoicesToExportJson,
   upsertInvoice,
 } from '@/lib/invoicePersistence';
+import { subscribeAdmin, isLocalAdminEnabled } from '@/lib/localAdmin/session';
 
 export function useUserInvoices() {
   const router = useRouter();
@@ -60,6 +61,13 @@ export function useUserInvoices() {
       loginRedirect();
     }
   }, [user, authLoading, fetchInvoices, loginRedirect]);
+
+  useEffect(() => {
+    if (!isLocalAdminEnabled()) return undefined;
+    return subscribeAdmin(() => {
+      if (user?.id) fetchInvoices();
+    });
+  }, [user, fetchInvoices]);
 
   const onSaveInvoice = useCallback(
     async (updatedInvoice, activityDescription) => {

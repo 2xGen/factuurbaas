@@ -272,6 +272,10 @@ export const facturenBijhoudenArticle = {
         <li>Financiële overzichten bekijken.</li>
       </ul>
       <p>Zo heb je de belangrijkste informatie over je facturen bij elkaar.</p>
+      <p>
+        <TextLink href="/administratiebestand">Jouw administratie in eigen beheer</TextLink>: je opent een
+        bestand op je computer, werkt daarin en slaat het zelf op.
+      </p>
       <p>Je hebt geen betaald abonnement nodig om met de gratis beschikbare functies te beginnen.</p>
       <p>
         <strong>Maak je eerste factuur gratis</strong>

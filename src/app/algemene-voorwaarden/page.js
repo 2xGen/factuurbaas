@@ -13,11 +13,11 @@ export const metadata = {
 const sections = [
   { id: 'aanbieder', label: '1. Aanbieder en toepasselijkheid' },
   { id: 'dienst', label: '2. Beschrijving van de Dienst' },
-  { id: 'accounts', label: '3. Gratis gebruik en accounts' },
+  { id: 'accounts', label: '3. Gebruik zonder en met account' },
   { id: 'verantwoordelijkheid', label: '4. Verantwoordelijkheid van de gebruiker' },
   { id: 'berekeningen', label: '5. Financiële berekeningen' },
-  { id: 'opslag', label: '6. Gegevensopslag en beschikbaarheid' },
-  { id: 'toegang', label: '7. Toegang tot opgeslagen gegevens' },
+  { id: 'opslag', label: '6. Opslag, administratiebestanden en beschikbaarheid' },
+  { id: 'toegang', label: '7. Toegang tot gegevens' },
   { id: 'boekhouder', label: '8. Boekhouder vinden' },
   { id: 'baas-status', label: '9. Baas-status en referrals' },
   { id: 'toegestaan', label: '10. Toegestaan gebruik' },
@@ -25,7 +25,7 @@ const sections = [
   { id: 'advies', label: '12. Geen professioneel advies' },
   { id: 'aansprakelijkheid', label: '13. Aansprakelijkheid' },
   { id: 'privacy', label: '14. Privacy' },
-  { id: 'beeindiging', label: '15. Accountverwijdering' },
+  { id: 'beeindiging', label: '15. Accountverwijdering en beëindiging' },
   { id: 'wijzigingen-dienst', label: '16. Wijzigingen in de Dienst' },
   { id: 'wijzigingen', label: '17. Wijzigingen in de voorwaarden' },
   { id: 'recht', label: '18. Toepasselijk recht' },
@@ -51,7 +51,7 @@ export default function TermsAndConditionsPage() {
       eyebrowIcon={FileTextIcon}
       title="Algemene Voorwaarden"
       sections={sections}
-      meta={<span>Laatst bijgewerkt: 18 oktober 2026</span>}
+      meta={<span>Laatst bijgewerkt: 2 december 2026</span>}
     >
       <h2 id="aanbieder">1. Aanbieder en toepasselijkheid</h2>
       <p>FactuurBaas.nl is een online dienst van:</p>
@@ -143,36 +143,60 @@ export default function TermsAndConditionsPage() {
         aanvullende diensten aanbieden.
       </p>
       <p>Het beschikbare aanbod kan in de loop van de tijd veranderen.</p>
+      <h3>Administratiebestand</h3>
+      <p>
+        FactuurBaas biedt gebruikers de mogelijkheid om administratieve gegevens te verwerken en te beheren met behulp
+        van een persoonlijk FactuurBaas-bestand.
+      </p>
+      <p>
+        Dit bestand kan onder andere facturen, offertes, klantgegevens, bedrijfsgegevens, urenregistraties, inkomsten,
+        uitgaven en administratieve instellingen bevatten.
+      </p>
+      <p>
+        De inhoud van het administratiebestand wordt lokaal in de browser van de gebruiker verwerkt. Nieuwe
+        administratieve gegevens die via deze functionaliteit worden verwerkt, worden niet centraal opgeslagen in de
+        database van FactuurBaas.
+      </p>
+      <p>De gebruiker bepaalt zelf waar het administratiebestand wordt opgeslagen.</p>
 
-      <h2 id="accounts">3. Gratis gebruik en gebruikersaccounts</h2>
+      <h2 id="accounts">3. Gebruik zonder account en met account</h2>
       <p>De basisfunctionaliteiten van FactuurBaas zijn gratis beschikbaar.</p>
       <p>
         Bepaalde functies kunnen zonder account worden gebruikt, terwijl andere functies vereisen dat de gebruiker
         een account aanmaakt of inlogt.
       </p>
       <h3>3.1 Gebruik zonder account</h3>
+      <p>Gebruikers kunnen bepaalde functionaliteiten van FactuurBaas gebruiken zonder een account aan te maken.</p>
       <p>
-        Bij gebruik zonder account kunnen gebruikers bepaalde documenten of berekeningen maken zonder een persoonlijk
-        account aan te maken.
+        Dit omvat onder andere het maken en downloaden van facturen en het gebruik van beschikbare tools en
+        calculators.
       </p>
       <p>
         In deze gastmodus worden factuurgegevens niet door FactuurBaas opgeslagen als onderdeel van een blijvende
         online administratie.
       </p>
-      <h3>3.2 Gebruik met account</h3>
-      <p>Met een account kunnen gebruikers onder andere:</p>
+      <p>Gebruikers dienen gemaakte documenten zelf te downloaden en te bewaren.</p>
+      <h3>3.2 Gebruik met een account</h3>
+      <p>Een gratis FactuurBaas-account geeft toegang tot aanvullende functionaliteiten van de Dienst.</p>
+      <p>Dit kan onder andere betrekking hebben op:</p>
       <ul>
-        <li>Facturen en offertes bewaren.</li>
-        <li>Klantgegevens beheren.</li>
-        <li>Uren registreren.</li>
-        <li>Inkomsten en uitgaven bijhouden.</li>
-        <li>Financiële dashboards bekijken.</li>
-        <li>Bedrijfsgegevens en instellingen opslaan.</li>
-        <li>Gebruikmaken van Baas-status en bijbehorende functionaliteiten.</li>
+        <li>Het maken en beheren van facturen en offertes.</li>
+        <li>Klantenbeheer.</li>
+        <li>Urenregistratie.</li>
+        <li>Inkomsten- en uitgavenregistratie.</li>
+        <li>Financiële overzichten.</li>
+        <li>Aanvullende factuursjablonen.</li>
+        <li>Het Baas-statusprogramma.</li>
+        <li>Het gebruik van een persoonlijk administratiebestand.</li>
       </ul>
+      <p>Het account dient als toegang tot de Dienst en de bijbehorende accountfunctionaliteiten.</p>
       <p>
-        Gegevens die via accountfuncties worden opgeslagen, kunnen in onze database worden bewaard totdat de
-        gebruiker deze verwijdert, het account wordt beëindigd of een andere toepasselijke bewaartermijn geldt.
+        Nieuwe administratieve gegevens worden beheerd via het persoonlijke administratiebestand van de gebruiker en
+        niet opgeslagen als onderdeel van een centrale online administratie bij FactuurBaas.
+      </p>
+      <p>
+        Gegevens die nodig zijn voor het account, accountinstellingen, beveiliging en aanvullende
+        accountfunctionaliteiten kunnen wel worden opgeslagen in de technische systemen van FactuurBaas.
       </p>
       <h3>3.3 Accountbeveiliging</h3>
       <p>Gebruikers zijn verantwoordelijk voor het zorgvuldig omgaan met hun account en de gebruikte inlogmogelijkheden.</p>
@@ -226,6 +250,24 @@ export default function TermsAndConditionsPage() {
         FactuurBaas is een hulpmiddel voor administratieve werkzaamheden en neemt deze wettelijke verantwoordelijkheden
         niet over.
       </p>
+      <p>Bij het gebruik van een persoonlijk administratiebestand is de gebruiker verantwoordelijk voor:</p>
+      <ul>
+        <li>Het regelmatig opslaan van wijzigingen.</li>
+        <li>Het zorgvuldig bewaren van het administratiebestand.</li>
+        <li>Het maken van geschikte reservekopieën.</li>
+        <li>Het beschermen van het bestand tegen onbevoegde toegang.</li>
+        <li>Het gebruiken van de juiste en meest recente versie van het bestand.</li>
+        <li>Het controleren van de volledigheid en juistheid van administratieve gegevens.</li>
+        <li>Het naleven van toepasselijke wettelijke en fiscale bewaartermijnen.</li>
+      </ul>
+      <p>
+        Het aanmaken of wijzigen van gegevens binnen een geopende administratie betekent niet automatisch dat deze
+        wijzigingen permanent zijn opgeslagen.
+      </p>
+      <p>
+        De gebruiker dient gebruik te maken van de beschikbare opslag- en downloadfunctionaliteiten om wijzigingen te
+        bewaren.
+      </p>
 
       <h2 id="berekeningen">5. Financiële berekeningen en overzichten</h2>
       <p>FactuurBaas kan op basis van ingevoerde gegevens automatisch financiële berekeningen en overzichten samenstellen.</p>
@@ -260,51 +302,115 @@ export default function TermsAndConditionsPage() {
         advies in te winnen.
       </p>
 
-      <h2 id="opslag">6. Gegevensopslag en beschikbaarheid</h2>
+      <h2 id="opslag">6. Opslag, administratiebestanden en beschikbaarheid</h2>
+      <h3>6.1 Administratie in eigen beheer</h3>
+      <p>FactuurBaas biedt software waarmee gebruikers hun administratie kunnen verwerken en organiseren.</p>
+      <p>Nieuwe administratieve gegevens worden verwerkt in het persoonlijke administratiebestand van de gebruiker.</p>
+      <p>FactuurBaas biedt voor deze gegevens geen centrale online opslag, automatische synchronisatie of online reservekopie.</p>
       <p>
-        Wanneer gebruikers gegevens opslaan via hun account, worden deze bewaard in de technische systemen die
-        FactuurBaas voor de Dienst gebruikt.
+        De gebruiker bepaalt zelf waar het administratiebestand wordt bewaard, bijvoorbeeld op een eigen apparaat, een
+        externe gegevensdrager of een door de gebruiker gekozen opslagdienst.
       </p>
       <p>
-        Wij streven naar een betrouwbare en veilige dienstverlening, maar kunnen niet garanderen dat de Dienst op
-        ieder moment ononderbroken beschikbaar is.
+        Wanneer de gebruiker gebruikmaakt van een externe opslagdienst, zijn de voorwaarden en het privacybeleid van
+        die dienst van toepassing op die opslag.
+      </p>
+      <h3>6.2 Openen en opslaan van bestanden</h3>
+      <p>Gebruikers dienen hun administratiebestand te openen wanneer zij met hun bestaande administratie willen werken.</p>
+      <p>Wijzigingen dienen door de gebruiker te worden opgeslagen.</p>
+      <p>
+        Afhankelijk van de gebruikte browser, het apparaat en de beschikbare technische functionaliteiten kan een
+        bestaand bestand rechtstreeks worden bijgewerkt of kan een nieuwe versie worden gedownload.
       </p>
       <p>
-        Onderhoud, technische storingen, beveiligingsmaatregelen en omstandigheden bij externe dienstverleners kunnen
-        de beschikbaarheid tijdelijk beïnvloeden.
+        Niet-opgeslagen wijzigingen kunnen verloren gaan wanneer de gebruiker de browser, het tabblad of de Dienst
+        afsluit.
       </p>
-      <h3>Eigen administratie en back-ups</h3>
-      <p>Gebruikers blijven zelf verantwoordelijk voor het bewaren van hun wettelijk verplichte administratie.</p>
+      <h3>6.3 Reservekopieën en gegevensherstel</h3>
+      <p>FactuurBaas bewaart geen online reservekopie van nieuwe persoonlijke administratiebestanden.</p>
       <p>
-        Wij adviseren gebruikers om belangrijke facturen, offertes en andere administratieve gegevens regelmatig te
-        exporteren of afzonderlijk te bewaren.
+        Gebruikers dienen zelf passende reservekopieën te maken en belangrijke administratieve documenten afzonderlijk
+        te bewaren waar dit noodzakelijk of wenselijk is.
       </p>
       <p>
-        FactuurBaas mag niet worden beschouwd als de enige gegarandeerde bewaarplaats voor documenten waarvoor een
+        FactuurBaas kan een verloren, verwijderd, beschadigd of ontoegankelijk lokaal administratiebestand niet vanuit
+        een eigen online reservekopie herstellen.
+      </p>
+      <p>
+        FactuurBaas mag niet worden beschouwd als een gegarandeerde bewaarplaats voor documenten waarvoor een
         wettelijke bewaarplicht geldt.
       </p>
-
-      <h2 id="toegang">7. Toegang tot opgeslagen gegevens</h2>
+      <h3>6.4 Beschikbaarheid en compatibiliteit</h3>
+      <p>Wij streven naar een goede beschikbaarheid van de Dienst.</p>
       <p>
-        Gegevens die gebruikers binnen FactuurBaas opslaan, worden verwerkt in onze databases en technische systemen.
+        Wij garanderen niet dat alle functionaliteiten voortdurend beschikbaar zijn of op ieder apparaat,
+        besturingssysteem of iedere browser op dezelfde wijze functioneren.
       </p>
+      <p>Gebruikers wordt geadviseerd belangrijke bestanden en documenten tijdig op te slaan en te exporteren.</p>
+      <h3>6.5 Overgang van eerder online opgeslagen administratie</h3>
+      <p>
+        Administratieve gegevens die vóór de overgang naar het persoonlijke administratiebestand centraal bij
+        FactuurBaas zijn opgeslagen, blijven gedurende een tijdelijke overgangsperiode beschikbaar.
+      </p>
+      <p>
+        Gebruikers kunnen de beschikbare export- en migratiemogelijkheden gebruiken om deze gegevens mee te nemen naar
+        hun persoonlijke administratiebestand.
+      </p>
+      <p>
+        Nadat het administratiebestand is opgeslagen en de gebruiker uitdrukkelijk bevestigt dat het bestand is
+        gecontroleerd, kan de gebruiker de eerder online opgeslagen administratie eerder laten verwijderen. Een
+        download op zich leidt niet tot verwijdering. Wie deze keuze niet maakt, houdt toegang tot die gegevens tot
+        het einde van de overgangsperiode. Het account, de inloggegevens en de Baas-status blijven bestaan.
+      </p>
+      <p>De overgangsperiode loopt tot en met 28 februari 2027.</p>
+      <p>
+        Vanaf 1 maart 2027 begint FactuurBaas met het verwijderen van de eerder online opgeslagen administratieve
+        gegevens volgens de toepasselijke verwijderprocedures.
+      </p>
+      <p>
+        Gegevens kunnen langer worden bewaard voor zover dit wettelijk vereist of anderszins rechtmatig noodzakelijk
+        is. Technische reservekopieën kunnen gedurende een beperkte periode nog gegevens bevatten overeenkomstig de
+        toepasselijke bewaartermijnen. Een voltooide verwijdering wordt niet ongedaan gemaakt door zo&apos;n
+        reservekopie terug te zetten.
+      </p>
+      <p>
+        Het beëindigen van de centrale opslag van administratieve gegevens leidt op zichzelf niet tot beëindiging van
+        het FactuurBaas-account.
+      </p>
+
+      <h2 id="toegang">7. Toegang tot gegevens</h2>
+      <h3>7.1 Persoonlijke administratiebestanden</h3>
+      <p>De inhoud van persoonlijke administratiebestanden wordt lokaal in de browser van de gebruiker verwerkt.</p>
+      <p>
+        FactuurBaas beschikt via de centrale database niet over een kopie van nieuwe administratieve gegevens uit deze
+        bestanden.
+      </p>
+      <p>
+        Wanneer een gebruiker uit eigen beweging gegevens of bestanden verstrekt, bijvoorbeeld bij een
+        ondersteuningsverzoek, kunnen deze gegevens worden verwerkt voor de afhandeling van dat verzoek.
+      </p>
+      <h3>7.2 Centraal opgeslagen gegevens</h3>
       <p>
         Voor het beheer, onderhoud, de beveiliging en ondersteuning van de Dienst kunnen bevoegde beheerders technisch
-        toegang hebben tot opgeslagen gegevens.
+        toegang hebben tot gegevens die daadwerkelijk in de technische systemen van FactuurBaas worden bewaard.
       </p>
       <p>
-        Deze toegang is beperkt tot de eigenaar van FactuurBaas en personen die uitdrukkelijk zijn gemachtigd en voor
-        hun werkzaamheden toegang nodig hebben.
+        Dit kan betrekking hebben op accountgegevens en administratieve gegevens die vóór de overgang naar het
+        persoonlijke administratiebestand centraal zijn opgeslagen.
       </p>
       <p>
-        Personen die namens FactuurBaas toegang krijgen tot vertrouwelijke gegevens, dienen gebonden te zijn aan
+        Toegang wordt beperkt tot personen die daarvoor bevoegd zijn en deze toegang voor hun werkzaamheden nodig
+        hebben.
+      </p>
+      <p>
+        Personen die namens FactuurBaas toegang krijgen tot vertrouwelijke gegevens dienen gebonden te zijn aan
         passende geheimhoudingsverplichtingen.
       </p>
       <p>FactuurBaas bekijkt individuele administraties niet routinematig.</p>
       <p>
         Meer informatie over de verwerking van persoonsgegevens is beschikbaar in ons{' '}
         <Link href="/privacybeleid" className={docLink}>
-          Privacybeleid
+          privacybeleid
         </Link>
         .
       </p>
@@ -446,7 +552,17 @@ export default function TermsAndConditionsPage() {
         <li>Storingen bij externe technische dienstverleners.</li>
         <li>Verlies van gegevens dat redelijkerwijs niet kon worden voorkomen ondanks passende maatregelen.</li>
         <li>Handelingen of nalatigheden van externe zakelijke dienstverleners.</li>
+        <li>Het niet of niet tijdig opslaan van wijzigingen door de gebruiker.</li>
+        <li>Het verlies, verwijderen of overschrijven van persoonlijke administratiebestanden door de gebruiker of derden.</li>
+        <li>Het ontbreken van geschikte reservekopieën bij de gebruiker.</li>
+        <li>Onbevoegde toegang tot bestanden op apparaten of opslaglocaties die door de gebruiker worden beheerd.</li>
+        <li>Het gebruik van een verouderde of onjuiste versie van een administratiebestand.</li>
+        <li>Storingen of gegevensverlies bij door de gebruiker gekozen externe opslagdiensten.</li>
       </ul>
+      <p>
+        Deze bepalingen sluiten geen aansprakelijkheid uit die voortvloeit uit aan FactuurBaas toerekenbare
+        tekortkomingen voor zover uitsluiting daarvan wettelijk niet is toegestaan.
+      </p>
       <p>
         Voor zover wettelijk toegestaan, sluiten wij aansprakelijkheid voor indirecte schade, gevolgschade,
         winstderving en gemiste zakelijke kansen uit.
@@ -459,68 +575,95 @@ export default function TermsAndConditionsPage() {
       <p>Eventuele aansprakelijkheid wordt beoordeeld volgens het toepasselijke recht en de omstandigheden van het geval.</p>
 
       <h2 id="privacy">14. Privacy en verwerking van persoonsgegevens</h2>
-      <p>FactuurBaas verwerkt persoonsgegevens in overeenstemming met het toepasselijke privacyrecht.</p>
-      <p>Meer informatie over welke gegevens wij verwerken, de doeleinden, bewaartermijnen en rechten van betrokkenen is beschikbaar in ons:</p>
       <p>
-        <Link href="/privacybeleid" className={docLink}>
-          Privacybeleid
-        </Link>
+        Meer informatie over de verwerking van persoonsgegevens door FactuurBaas, waaronder de doeleinden,
+        rechtsgronden, bewaartermijnen en rechten van betrokkenen, is beschikbaar in ons privacybeleid.
       </p>
       <p>
-        Wanneer FactuurBaas persoonsgegevens namens zakelijke gebruikers verwerkt, kunnen aanvullende afspraken van
-        toepassing zijn zoals opgenomen in onze:
+        Persoonlijke administratiebestanden worden lokaal in de browser verwerkt en niet als nieuwe centrale
+        administratie bij FactuurBaas opgeslagen.
       </p>
       <p>
-        <Link href="/verwerkersovereenkomst" className={docLink}>
-          Verwerkersovereenkomst (DPA)
-        </Link>
+        Wanneer FactuurBaas persoonsgegevens namens zakelijke gebruikers verwerkt, zijn voor zover van toepassing de
+        afspraken uit onze verwerkersovereenkomst van toepassing.
       </p>
-      <p>Informatie over de beveiliging van de Dienst is beschikbaar op:</p>
       <p>
-        <Link href="/veiligheid" className={docLink}>
-          Veiligheid
-        </Link>
+        Dit kan onder andere betrekking hebben op de tijdelijke verwerking en bewaring van eerder online opgeslagen
+        administratieve gegevens.
       </p>
+      <p>Meer informatie is beschikbaar op:</p>
+      <ul>
+        <li>
+          <Link href="/privacybeleid" className={docLink}>
+            Privacybeleid
+          </Link>
+        </li>
+        <li>
+          <Link href="/verwerkersovereenkomst" className={docLink}>
+            Verwerkersovereenkomst
+          </Link>
+        </li>
+        <li>
+          <Link href="/veiligheid" className={docLink}>
+            Veiligheid
+          </Link>
+        </li>
+        <li>
+          <Link href="/administratiebestand" className={docLink}>
+            Jouw administratiebestand
+          </Link>
+        </li>
+      </ul>
       <p>
         Een ondertekende verwerkersovereenkomst kan waar nodig worden aangevraagd via <MailLink />.
       </p>
 
       <h2 id="beeindiging">15. Accountverwijdering en beëindiging</h2>
+      <h3>15.1 Account beëindigen</h3>
       <p>
         Gebruikers kunnen hun account beëindigen via de beschikbare accountinstellingen of door contact op te nemen
         met FactuurBaas.
       </p>
-      <h3>Gegevens exporteren</h3>
+      <h3>15.2 Gegevens bewaren en exporteren</h3>
+      <p>Gebruikers wordt geadviseerd hun persoonlijke administratiebestand op te slaan voordat zij hun account verwijderen.</p>
       <p>
-        Gebruikers kunnen de beschikbare exportfunctionaliteit gebruiken om hun gegevens te bewaren, waaronder de
-        JSON-export via hun profiel.
+        Voor zover eerder online opgeslagen administratieve gegevens nog beschikbaar zijn, kunnen gebruikers de
+        beschikbare exportfunctionaliteiten gebruiken om deze gegevens te bewaren. Na controle van het opgeslagen
+        bestand kunnen zij die online administratie ook eerder laten verwijderen. Zonder die bevestiging blijft de
+        online administratie beschikbaar tot en met 28 februari 2027.
       </p>
-      <p>Wij adviseren om belangrijke administratieve gegevens te exporteren voordat een account wordt verwijderd.</p>
-      <h3>Gegevens verwijderen</h3>
+      <p>Het beëindigen van een account kan de toegang tot accountgebonden functionaliteiten van FactuurBaas beëindigen.</p>
+      <h3>15.3 Verwijdering van centraal opgeslagen gegevens</h3>
       <p>
-        Bij het verwijderen van een account worden de bijbehorende opgeslagen gegevens verwijderd of geanonimiseerd
-        volgens de toepasselijke verwijderprocedure, tenzij een wettelijke verplichting of andere geldige reden
-        verdere bewaring vereist.
+        Bij het verwijderen van een account worden de bijbehorende centraal opgeslagen gegevens verwijderd of
+        geanonimiseerd volgens de toepasselijke verwijderprocedure, tenzij een wettelijke verplichting of andere
+        geldige reden verdere bewaring vereist.
       </p>
       <p>Dit kan onder andere betrekking hebben op:</p>
       <ul>
-        <li>Facturen</li>
-        <li>Offertes</li>
-        <li>Klanten</li>
-        <li>Urenregistraties</li>
-        <li>Inkomsten en uitgaven</li>
-        <li>Bedrijfsinstellingen</li>
-        <li>Profielgegevens</li>
-        <li>Logo&apos;s</li>
-        <li>Baas-statusgegevens</li>
+        <li>Profiel- en accountgegevens.</li>
+        <li>Accountinstellingen.</li>
+        <li>Baas-statusgegevens.</li>
+        <li>Eerder centraal opgeslagen administratieve gegevens.</li>
+        <li>Eerder centraal opgeslagen logo&apos;s en bedrijfsgegevens.</li>
       </ul>
       <p>Wij kunnen een bevestigingsmail sturen wanneer een account wordt verwijderd.</p>
-      <h3>Beëindiging door FactuurBaas</h3>
+      <h3>15.4 Persoonlijke administratiebestanden</h3>
+      <p>
+        Het verwijderen van een FactuurBaas-account leidt niet tot het verwijderen van administratiebestanden die de
+        gebruiker zelf heeft opgeslagen.
+      </p>
+      <p>
+        FactuurBaas heeft geen beheer over dergelijke bestanden op het apparaat van de gebruiker of bij een door de
+        gebruiker gekozen opslagdienst.
+      </p>
+      <h3>15.5 Beëindiging door FactuurBaas</h3>
       <p>
         Wij kunnen de toegang tot een account beperken of beëindigen wanneer sprake is van ernstig misbruik, schending
         van deze voorwaarden of een wettelijke verplichting.
       </p>
       <p>Waar redelijkerwijs mogelijk informeren wij de gebruiker hierover.</p>
+      <p>Dwingendrechtelijke rechten van gebruikers blijven van toepassing.</p>
 
       <h2 id="wijzigingen-dienst">16. Wijzigingen in de Dienst</h2>
       <p>FactuurBaas ontwikkelt zich voortdurend.</p>

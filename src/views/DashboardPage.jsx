@@ -215,13 +215,16 @@ export default function DashboardPage() {
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
               <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-slate-400">
-                Mijn facturen
+                Jouw administratie, in jouw beheer.
               </p>
               <h1 className="mt-1 font-heading text-xl font-bold tracking-tight text-deep-blue sm:text-2xl">
                 {greeting}, {firstName}
               </h1>
               <p className="mt-1 max-w-xl text-sm leading-relaxed text-slate-500">
-                Gefactureerd, betaald en openstaand over al je facturen. Een factuur telt helemaal mee.
+                Gefactureerd, betaald en openstaand over al je facturen. Een factuur telt helemaal mee.{' '}
+                <Link href="/administratiebestand" className="font-medium text-deep-blue underline decoration-deep-blue/30 underline-offset-2">
+                  Hoe werkt mijn administratiebestand?
+                </Link>
               </p>
             </div>
             <Link

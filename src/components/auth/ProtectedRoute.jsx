@@ -4,6 +4,7 @@ import React, { useEffect } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { useAuth } from '@/contexts/SupabaseAuthContext';
 import AppShell from '@/components/app/AppShell';
+import { LocalAdminGate } from '@/components/localAdmin/LocalAdminGate';
 
 const ProtectedRoute = ({ children }) => {
   const router = useRouter();
@@ -27,7 +28,11 @@ const ProtectedRoute = ({ children }) => {
   if (!user) {
     return null;
   }
-  return <AppShell>{children}</AppShell>;
+  return (
+    <AppShell>
+      <LocalAdminGate>{children}</LocalAdminGate>
+    </AppShell>
+  );
 };
 
 export default ProtectedRoute;

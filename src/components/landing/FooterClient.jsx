@@ -19,7 +19,7 @@ export default function FooterClient() {
               FactuurBaas
             </h3>
             <p className="max-w-xs text-[13px] leading-relaxed text-ink-500">
-              FactuurBaas is voor Nederlandse zzp&apos;ers die gratis een factuur willen maken en bewaren.
+              Onze software. Jouw administratie. Gratis factureren voor Nederlandse zzp&apos;ers, zonder je administratie uit handen te geven.
             </p>
             <FooterAppInstallLink />
           </div>
@@ -57,6 +57,7 @@ export default function FooterClient() {
           <div>
             <h3 className="mb-4 font-mono text-[11px] font-normal uppercase tracking-[0.16em] text-ink-400">Meer Info</h3>
             <ul className="space-y-1.5">
+              <li><Link href="/administratiebestand" className="text-[13px] transition-colors hover:text-ink">Jouw administratiebestand</Link></li>
               <li><Link href="/veiligheid" className="text-[13px] transition-colors hover:text-ink">Veiligheid</Link></li>
               <li><Link href="/privacybeleid" className="text-[13px] transition-colors hover:text-ink">Privacybeleid</Link></li>
               <li><Link href="/verwerkersovereenkomst" className="text-[13px] transition-colors hover:text-ink">Verwerkersovereenkomst</Link></li>

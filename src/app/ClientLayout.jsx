@@ -7,6 +7,7 @@ import OnboardingPrompt from '@/components/onboarding/OnboardingPrompt';
 import ReferralCapture from '@/components/referral/ReferralCapture';
 import { CookieConsentProvider } from '@/contexts/CookieConsentContext';
 import CookieBanner from '@/components/cookies/CookieBanner';
+import ConsentAwareAnalytics from '@/components/cookies/ConsentAwareAnalytics';
 import InstallAppBanner from '@/components/pwa/InstallAppBanner';
 import ServiceWorkerRegister from '@/components/pwa/ServiceWorkerRegister';
 import { PageViewLogger } from './PageViewLogger';
@@ -43,6 +44,7 @@ export default function ClientLayout({ children }) {
         {!hideFooter && <FooterClient />}
         <InstallAppBanner />
         <CookieBanner />
+        <ConsentAwareAnalytics />
         <OnboardingPrompt />
       </div>
     </CookieConsentProvider>

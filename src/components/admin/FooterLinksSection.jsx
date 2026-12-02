@@ -1,6 +1,5 @@
 'use client';
 import React, { useState, useEffect, useCallback } from 'react';
-import { supabase } from '@/lib/supabaseClient';
 import { useToast } from "@/components/ui/use-toast";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -21,12 +20,10 @@ const FooterLinksSection = () => {
   const fetchManagedLinks = useCallback(async () => {
     setIsLoadingManagedLinks(true);
     try {
-      const { data, error } = await supabase
-        .from('managed_blog_links')
-        .select('*')
-        .order('created_at', { ascending: false });
-      if (error) throw error;
-      setManagedLinks(data || []);
+      const res = await fetch('/api/admin/cms/managed-links', { credentials: 'same-origin' });
+      const payload = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(payload.error || 'Laden mislukt');
+      setManagedLinks(payload.data || []);
     } catch (error) {
       toast({ title: "Fout bij laden footer blog links", description: error.message, variant: "destructive" });
     } finally {
@@ -44,12 +41,15 @@ const FooterLinksSection = () => {
       return;
     }
     try {
-      const { data, error } = await supabase
-        .from('managed_blog_links')
-        .insert([{ title: newLinkTitle, url: newLinkUrl }])
-        .select();
-      if (error) throw error;
-      setManagedLinks(prev => [data[0], ...prev]);
+      const res = await fetch('/api/admin/cms/managed-links', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ title: newLinkTitle, url: newLinkUrl }),
+      });
+      const payload = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(payload.error || 'Toevoegen mislukt');
+      setManagedLinks((prev) => [payload.data, ...prev]);
       setNewLinkTitle('');
       setNewLinkUrl('');
       toast({ title: "Blog Link Toegevoegd", description: "Link succesvol opgeslagen voor footer." });
@@ -64,13 +64,19 @@ const FooterLinksSection = () => {
       return;
     }
     try {
-      const { data, error } = await supabase
-        .from('managed_blog_links')
-        .update({ title: editingLink.title, url: editingLink.url, updated_at: new Date().toISOString() })
-        .eq('id', editingLink.id)
-        .select();
-      if (error) throw error;
-      setManagedLinks(prev => prev.map(link => (link.id === data[0].id ? data[0] : link)));
+      const res = await fetch('/api/admin/cms/managed-links', {
+        method: 'PATCH',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          id: editingLink.id,
+          title: editingLink.title,
+          url: editingLink.url,
+        }),
+      });
+      const payload = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(payload.error || 'Bijwerken mislukt');
+      setManagedLinks((prev) => prev.map((link) => (link.id === payload.data.id ? payload.data : link)));
       setEditingLink(null);
       toast({ title: "Blog Link Bijgewerkt", description: "Link succesvol bijgewerkt." });
     } catch (error) {
@@ -80,9 +86,13 @@ const FooterLinksSection = () => {
 
   const handleDeleteManagedLink = async (linkId) => {
     try {
-      const { error } = await supabase.from('managed_blog_links').delete().eq('id', linkId);
-      if (error) throw error;
-      setManagedLinks(prev => prev.filter(link => link.id !== linkId));
+      const res = await fetch(`/api/admin/cms/managed-links?id=${encodeURIComponent(linkId)}`, {
+        method: 'DELETE',
+        credentials: 'same-origin',
+      });
+      const payload = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(payload.error || 'Verwijderen mislukt');
+      setManagedLinks((prev) => prev.filter((link) => link.id !== linkId));
       toast({ title: "Blog Link Verwijderd" });
     } catch (error) {
       toast({ title: "Fout bij verwijderen link", description: error.message, variant: "destructive" });

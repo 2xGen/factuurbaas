@@ -7,6 +7,12 @@ import {
 } from '@/lib/logoStorage';
 import { calculateInvoiceBreakdown } from '@/lib/invoiceUtils';
 import { nextInvoiceNumberFromExisting } from '@/lib/factuurnummerGenerator';
+import {
+  isLocalAdminEnabled,
+  listLocal,
+  removeLocal,
+  upsertLocal,
+} from '@/lib/localAdmin/session';
 
 const UUID_RE =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -215,6 +221,12 @@ export function invoiceToRow(invoice, userId, { includeId = true } = {}) {
 }
 
 export async function fetchNextInvoiceNumber(client, userId, now = new Date()) {
+  if (isLocalAdminEnabled()) {
+    const existing = listLocal('invoices').map((inv) => ({
+      invoice_number: inv.invoice_number || inv.invoiceNumber,
+    }));
+    return nextInvoiceNumberFromExisting(existing, now);
+  }
   const { data, error } = await client
     .from('invoices')
     .select('invoice_number')
@@ -223,7 +235,17 @@ export async function fetchNextInvoiceNumber(client, userId, now = new Date()) {
   return nextInvoiceNumberFromExisting(data || [], now);
 }
 
+function presentInvoice(item) {
+  if (!item) return null;
+  if (item.companyDetails || item.receiverDetails) return item;
+  if (item.company_details || item.invoice_number || item.user_id) return rowToInvoice(item);
+  return item;
+}
+
 export async function fetchUserInvoices(supabase, userId) {
+  if (isLocalAdminEnabled()) {
+    return listLocal('invoices').map(presentInvoice);
+  }
   const { data, error } = await supabase
     .from('invoices')
     .select('*')
@@ -236,6 +258,9 @@ export async function fetchUserInvoices(supabase, userId) {
 }
 
 export async function fetchInvoiceById(supabase, userId, invoiceId) {
+  if (isLocalAdminEnabled()) {
+    return presentInvoice(listLocal('invoices').find((inv) => inv.id === invoiceId) || null);
+  }
   const { data, error } = await supabase
     .from('invoices')
     .select('*')
@@ -248,6 +273,20 @@ export async function fetchInvoiceById(supabase, userId, invoiceId) {
 }
 
 export async function upsertInvoice(supabase, userId, invoice, activityDescription) {
+  if (isLocalAdminEnabled()) {
+    const withLog = {
+      ...invoice,
+      activity_log: [...(invoice.activity_log || invoice.activityLog || [])],
+    };
+    if (activityDescription) {
+      withLog.activity_log.push({
+        date: new Date().toISOString(),
+        description: activityDescription,
+        user: 'local',
+      });
+    }
+    return presentInvoice(upsertLocal('invoices', withLog));
+  }
   const withLog = {
     ...invoice,
     activity_log: [...(invoice.activity_log || invoice.activityLog || [])],
@@ -297,6 +336,10 @@ export async function upsertInvoice(supabase, userId, invoice, activityDescripti
 }
 
 export async function deleteInvoice(supabase, userId, invoiceId) {
+  if (isLocalAdminEnabled()) {
+    removeLocal('invoices', invoiceId);
+    return;
+  }
   const { error } = await supabase
     .from('invoices')
     .delete()

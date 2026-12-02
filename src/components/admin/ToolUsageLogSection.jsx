@@ -1,6 +1,5 @@
 'use client';
 import React, { useState, useEffect, useCallback } from 'react';
-import { supabase } from '@/lib/supabaseClient';
 import { useToast } from '@/components/ui/use-toast';
 import {
   Card,
@@ -47,19 +46,16 @@ export default function ToolUsageLogSection({
   const fetchData = useCallback(async () => {
     setIsLoading(true);
     try {
-      const { data: logs, error: logsError } = await supabase
-        .from(table)
-        .select('id, created_at')
-        .order('created_at', { ascending: false })
-        .limit(100);
+      const params = new URLSearchParams({ table, statsRpc: statsRpc || '' });
+      const res = await fetch(`/api/admin/tool-usage?${params.toString()}`, {
+        credentials: 'same-origin',
+      });
+      const payload = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(payload.error || 'Kon statistieken niet laden');
 
-      if (logsError) throw logsError;
-      setRecentLogs(logs || []);
+      setRecentLogs(payload.logs || []);
 
-      const { data: statsData, error: statsError } = await supabase.rpc(statsRpc);
-      if (statsError) throw statsError;
-
-      const newStats = (statsData || []).reduce(
+      const newStats = (payload.stats || []).reduce(
         (acc, item) => {
           acc[item.period] = item.count;
           return acc;

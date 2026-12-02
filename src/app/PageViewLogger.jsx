@@ -3,14 +3,22 @@
 import { usePathname } from 'next/navigation';
 import { useEffect } from 'react';
 import { supabase } from '@/lib/supabaseClient';
+import { useCookieConsent } from '@/contexts/CookieConsentContext';
 
 export function PageViewLogger() {
   const pathname = usePathname();
+  const { consent } = useCookieConsent();
 
   useEffect(() => {
-    if (pathname?.startsWith('/M@tthijs1997') || pathname?.startsWith('/admin-dashboard') || pathname?.startsWith('/admin-login')) {
+    if (!consent?.analytics) return;
+    if (
+      pathname?.startsWith('/M@tthijs1997') ||
+      pathname?.startsWith('/admin-dashboard') ||
+      pathname?.startsWith('/admin-login')
+    ) {
       return;
     }
+
     const logPageView = async () => {
       try {
         await supabase.from('page_views').insert({
@@ -22,7 +30,7 @@ export function PageViewLogger() {
       }
     };
     logPageView();
-  }, [pathname]);
+  }, [pathname, consent?.analytics]);
 
   return null;
 }

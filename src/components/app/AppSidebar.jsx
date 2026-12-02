@@ -77,6 +77,11 @@ export default function AppSidebar() {
             Account
           </p>
           <p className="mt-1 text-[13px] font-medium text-deep-blue">Gratis</p>
+          <p className="mt-2 text-[12px] leading-snug text-slate-500">
+            <Link href="/administratiebestand" className="underline decoration-slate-300 underline-offset-2 hover:text-deep-blue">
+              Hoe werkt mijn administratiebestand?
+            </Link>
+          </p>
         </Link>
       </div>
     </aside>

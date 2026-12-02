@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useRef } from 'react';
+import Link from 'next/link';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import {
   ArrowRight,
@@ -86,12 +87,20 @@ function AppWindow() {
             })}
           </ul>
           <div className="mt-8 rounded-lg border border-dashed border-ink/15 px-3 py-3">
-            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-400">Account</p>
-            <p className="mt-1 text-[13px] font-medium">Gratis</p>
+            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-400">Bestand</p>
+            <p className="mt-1 truncate text-[13px] font-medium">Mijn-bedrijf.factuurbaas</p>
+            <p className="mt-0.5 text-[11px] text-ink-400">Opgeslagen op je computer</p>
           </div>
         </aside>
 
         <div className="bg-paper-50/40 p-4 sm:p-7">
+          <div className="mb-4 flex items-center justify-between gap-3 rounded-lg border border-ink/[0.07] bg-white px-3 py-2 text-[12px]">
+            <span className="flex min-w-0 items-center gap-2">
+              <FileText className="h-3.5 w-3.5 shrink-0 text-ember" />
+              <span className="truncate font-medium">Mijn-bedrijf.factuurbaas</span>
+            </span>
+            <span className="shrink-0 text-ink-400">Opgeslagen op je computer</span>
+          </div>
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
               <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-400">FactuurBaas</p>
@@ -210,16 +219,21 @@ export default function DashboardMockupSection() {
           </Reveal>
           <Reveal delay={0.1}>
             <p className="max-w-md text-base leading-relaxed text-white/65 sm:text-lg lg:ml-auto">
-              Maak en bewaar facturen, houd bij welke betaald zijn en zie direct welke betalingen
-              nog openstaan. Gratis, zonder ingewikkeld boekhoudprogramma.
+              Met een gratis account beheer je facturen, klanten en betalingen vanuit één overzicht. Je bewaart ze
+              in je eigen FactuurBaas-bestand, niet op onze servers.
             </p>
             <ul className="mt-5 flex flex-wrap gap-2 text-[13px] text-white/80 lg:justify-end">
-              {['Klantgegevens bewaren', 'Facturen hergebruiken', 'Openstaande betalingen'].map((item) => (
+              {['Klanten beheren', 'Facturen hergebruiken', 'Openstaande betalingen'].map((item) => (
                 <li key={item} className="rounded-full border border-white/15 px-3 py-1">
                   {item}
                 </li>
               ))}
             </ul>
+            <p className="mt-4 text-sm lg:text-right">
+              <Link href="/administratiebestand" className="text-white/80 underline decoration-white/30 underline-offset-4 hover:text-white">
+                Hoe werkt mijn administratiebestand?
+              </Link>
+            </p>
           </Reveal>
         </div>
 

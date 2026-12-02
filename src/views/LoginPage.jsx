@@ -437,6 +437,11 @@ export default function LoginPage() {
                 Na het aanmaken sturen we een bevestigingsmail. Pas daarna kun je inloggen.
               </p>
             )}
+            <p className="text-center text-xs leading-relaxed text-ink-400">
+              <Link href="/administratiebestand" className="underline decoration-ink/20 underline-offset-4 hover:text-ink">
+                Hoe werkt mijn administratiebestand?
+              </Link>
+            </p>
           </div>
         )}
           </motion.div>
@@ -452,12 +457,16 @@ export default function LoginPage() {
 
         <div className="motion-safe:animate-rise">
           <img src="/crown-favicon.svg" alt="" aria-hidden className="h-9 w-9" />
-          <p className="mt-8 max-w-[18ch] font-display text-[2.6rem] font-normal leading-[1.04] tracking-[-0.03em] xl:text-[3.1rem]">
-            Sla facturen veilig op en bekijk je <em className="text-ember-100">administratie</em> in één
-            overzicht.
+          <p className="mt-8 max-w-[16ch] font-display text-[2.6rem] font-normal leading-[1.04] tracking-[-0.03em] xl:text-[3.1rem]">
+            Maak een gratis account. Houd je gegevens in <em className="text-ember-100">eigen beheer</em>.
           </p>
           <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.18em] text-white/55">
             Gratis met Google of met e-mail en wachtwoord
+          </p>
+          <p className="mt-4 text-sm text-white/70">
+            <Link href="/administratiebestand" className="underline decoration-white/30 underline-offset-4 hover:text-white">
+              Hoe werkt mijn administratiebestand?
+            </Link>
           </p>
         </div>
 

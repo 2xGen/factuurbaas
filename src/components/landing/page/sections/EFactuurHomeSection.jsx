@@ -20,9 +20,19 @@ export default function EFactuurHomeSection() {
               Ook gratis een UBL-factuur maken
             </h2>
             <p className="mt-4 max-w-xl text-base leading-relaxed text-ink-500 sm:text-lg">
-              Maak je factuur niet alleen als PDF, maar ook als gestructureerd UBL/XML-bestand. Handig wanneer je klant
-              facturen automatisch verwerkt in boekhoudsoftware.
+              Met FactuurBaas download je jouw factuur niet alleen als PDF, maar ook als gestructureerd
+              UBL/XML-bestand. Handig wanneer je klant facturen automatisch verwerkt in boekhoudsoftware.
             </p>
+            <ul className="mt-5 space-y-1.5 text-sm text-ink-500">
+              {['Professionele PDF-factuur', 'Gestructureerd UBL/XML-bestand', 'Gratis downloaden', 'Geen account nodig'].map(
+                (item) => (
+                  <li key={item} className="flex gap-2">
+                    <span className="mt-2 h-px w-3 shrink-0 bg-ember" aria-hidden />
+                    {item}
+                  </li>
+                )
+              )}
+            </ul>
             <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
               <Link
                 href="/ubl-factuur-maken"

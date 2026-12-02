@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { supabase } from '@/lib/supabaseClient';
 import { useToast } from "@/components/ui/use-toast";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -22,12 +21,10 @@ const BlogListingsSection = () => {
   const fetchBlogListings = useCallback(async () => {
     setIsLoadingBlogListings(true);
     try {
-      const { data, error } = await supabase
-        .from('blog_post_listings')
-        .select('*')
-        .order('created_at', { ascending: false });
-      if (error) throw error;
-      setBlogListings(data || []);
+      const res = await fetch('/api/admin/cms/blog-listings', { credentials: 'same-origin' });
+      const payload = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(payload.error || 'Laden mislukt');
+      setBlogListings(payload.data || []);
     } catch (error) {
       toast({ title: "Fout bij laden blog listings", description: error.message, variant: "destructive" });
     } finally {
@@ -50,17 +47,20 @@ const BlogListingsSection = () => {
     }
 
     try {
-      const { data, error } = await supabase
-        .from('blog_post_listings')
-        .insert([{ 
-          title: newListingTitle, 
-          image_url: newListingImageUrl || null, 
+      const res = await fetch('/api/admin/cms/blog-listings', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          title: newListingTitle,
+          image_url: newListingImageUrl || null,
           external_url: newListingExternalUrl,
-          is_published: true 
-        }])
-        .select();
-      if (error) throw error;
-      setBlogListings(prev => [data[0], ...prev]);
+          is_published: true,
+        }),
+      });
+      const payload = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(payload.error || 'Toevoegen mislukt');
+      setBlogListings((prev) => [payload.data, ...prev]);
       setNewListingTitle('');
       setNewListingImageUrl('');
       setNewListingExternalUrl('');
@@ -81,19 +81,21 @@ const BlogListingsSection = () => {
     }
 
     try {
-      const { data, error } = await supabase
-        .from('blog_post_listings')
-        .update({ 
-          title: editingListing.title, 
+      const res = await fetch('/api/admin/cms/blog-listings', {
+        method: 'PATCH',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          id: editingListing.id,
+          title: editingListing.title,
           image_url: editingListing.image_url || null,
           external_url: editingListing.external_url,
           is_published: editingListing.is_published,
-          updated_at: new Date().toISOString()
-        })
-        .eq('id', editingListing.id)
-        .select();
-      if (error) throw error;
-      setBlogListings(prev => prev.map(item => (item.id === data[0].id ? data[0] : item)));
+        }),
+      });
+      const payload = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(payload.error || 'Bijwerken mislukt');
+      setBlogListings((prev) => prev.map((item) => (item.id === payload.data.id ? payload.data : item)));
       setEditingListing(null);
       toast({ title: "Blog Listing Bijgewerkt", description: "Listing succesvol bijgewerkt." });
     } catch (error) {
@@ -103,9 +105,13 @@ const BlogListingsSection = () => {
 
   const handleDeleteBlogListing = async (listingId) => {
     try {
-      const { error } = await supabase.from('blog_post_listings').delete().eq('id', listingId);
-      if (error) throw error;
-      setBlogListings(prev => prev.filter(item => item.id !== listingId));
+      const res = await fetch(`/api/admin/cms/blog-listings?id=${encodeURIComponent(listingId)}`, {
+        method: 'DELETE',
+        credentials: 'same-origin',
+      });
+      const payload = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(payload.error || 'Verwijderen mislukt');
+      setBlogListings((prev) => prev.filter((item) => item.id !== listingId));
       toast({ title: "Blog Listing Verwijderd" });
     } catch (error) {
       toast({ title: "Fout bij verwijderen listing", description: error.message, variant: "destructive" });
@@ -114,13 +120,15 @@ const BlogListingsSection = () => {
 
   const togglePublishStatus = async (listing) => {
     try {
-      const { data, error } = await supabase
-        .from('blog_post_listings')
-        .update({ is_published: !listing.is_published, updated_at: new Date().toISOString() })
-        .eq('id', listing.id)
-        .select();
-      if (error) throw error;
-      setBlogListings(prev => prev.map(item => (item.id === data[0].id ? data[0] : item)));
+      const res = await fetch('/api/admin/cms/blog-listings', {
+        method: 'PATCH',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: listing.id, is_published: !listing.is_published }),
+      });
+      const payload = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(payload.error || 'Status wijzigen mislukt');
+      setBlogListings((prev) => prev.map((item) => (item.id === payload.data.id ? payload.data : item)));
       toast({ title: "Publicatiestatus gewijzigd" });
     } catch (error) {
       toast({ title: "Fout bij wijzigen status", description: error.message, variant: "destructive" });

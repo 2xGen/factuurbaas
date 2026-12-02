@@ -75,7 +75,7 @@ const ReminderDialog = ({ isOpen, onClose, invoice, onActionLog, user }) => {
       if (onActionLog && invoice && invoice.id) {
         onActionLog(invoice, `Herinnering template (${selectedTemplate}) gekopieerd.`);
       } else if (!invoice || !invoice.id) {
-        console.warn("Attempted to log reminder copy for an invoice without an ID.", invoice);
+        console.warn('Attempted to log reminder copy for an invoice without an ID.');
       }
       onClose();
     } catch (err) {

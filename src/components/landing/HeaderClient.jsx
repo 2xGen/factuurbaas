@@ -6,7 +6,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/contexts/SupabaseAuthContext';
-import ShareFactuurBaas from '@/components/shared/ShareFactuurBaas';
+import AnnouncementBanner from '@/components/landing/AnnouncementBanner';
 import {
   ArrowRight,
   ArrowRightLeft,
@@ -238,7 +238,7 @@ export default function HeaderClient() {
       }`}
     >
       <div ref={headerRef}>
-      <ShareFactuurBaas variant="banner" />
+      <AnnouncementBanner />
 
       <div className="container mx-auto flex h-16 items-center justify-between px-4 sm:h-18 sm:px-6 lg:h-20">
         <Link href={homeHref} className="flex min-w-0 items-center gap-2.5">

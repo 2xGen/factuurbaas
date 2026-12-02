@@ -30,8 +30,7 @@ const CallToActionSection = () => {
           Maak je volgende factuur <em className="text-ember-100">nog sneller.</em>
         </h2>
         <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-white/65 sm:text-lg">
-          Bewaar je klantgegevens, maak nieuwe facturen vanuit eerdere facturen en houd eenvoudig bij
-          welke betalingen nog openstaan.
+          Beheer klanten, hergebruik facturen en houd openstaande betalingen bij in je eigen administratiebestand.
         </p>
         <div className="mt-10 flex flex-col items-center gap-5">
           <Link

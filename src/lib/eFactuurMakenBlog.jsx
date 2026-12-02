@@ -214,7 +214,8 @@ export const eFactuurMakenArticle = {
       <p>Met FactuurBaas kun je een losse factuur maken en downloaden zonder registratie.</p>
       <p>Je vult je gegevens in, controleert de factuur en kiest het gewenste bestandsformaat.</p>
       <p>
-        Wil je vaker factureren? Dan kun je optioneel een gratis account aanmaken om je klantgegevens en facturen te bewaren, eerdere facturen opnieuw te gebruiken en openstaande betalingen bij te houden.
+        Wil je vaker factureren? Dan kun je optioneel een gratis account aanmaken. Je administratie blijft in{' '}
+        <TextLink href="/administratiebestand">jouw administratie in eigen beheer</TextLink>.
       </p>
       <p>Voor het maken van een losse e-factuur is een account niet verplicht.</p>
       <CtaButton label="Gratis elektronisch factureren" />

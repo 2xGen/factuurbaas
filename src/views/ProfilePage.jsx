@@ -251,7 +251,7 @@ const ProfilePage = () => {
       downloadAccountExportJson(payload);
       toast({
         title: 'Export klaar',
-        description: 'Je accountgegevens zijn gedownload als JSON.',
+        description: 'Je accountgegevens zijn gedownload als JSON. De online administratie blijft staan tot je die zelf verwijdert.',
       });
     } catch (err) {
       toast({
@@ -424,8 +424,8 @@ const ProfilePage = () => {
           <h2 className="font-semibold text-deep-blue">Je gegevens exporteren</h2>
           <p className="mt-2 text-sm text-slate-600">
             Download een JSON-bestand met je profiel, facturen, offertes, klanten, inkomsten, uitgaven,
-            uren en bedrijfsinstellingen (uurtarief, jaardoel). Facturen en offertes kun je ook als CSV
-            downloaden op hun eigen pagina’s.
+            uren en bedrijfsinstellingen (uurtarief, jaardoel). Dit downloaden verwijdert niets. Je kunt
+            de online administratie later zelf verwijderen nadat je een administratiebestand hebt gecontroleerd.
           </p>
           <Button
             type="button"

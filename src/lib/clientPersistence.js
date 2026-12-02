@@ -1,5 +1,11 @@
 import { supabase } from '@/lib/customSupabaseClient';
 import { formatReceiverAddress } from '@/lib/invoiceConfig';
+import {
+  isLocalAdminEnabled,
+  listLocal,
+  removeLocal,
+  upsertLocal,
+} from '@/lib/localAdmin/session';
 
 const UUID_RE =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -162,6 +168,9 @@ export function emptyClient() {
 }
 
 export async function fetchUserClients(client = supabase, userId) {
+  if (isLocalAdminEnabled()) {
+    return listLocal('clients').map((row) => (row.company_name != null && !row.companyName ? rowToClient(row) : row));
+  }
   const { data, error } = await client
     .from('clients')
     .select('*')
@@ -174,6 +183,11 @@ export async function fetchUserClients(client = supabase, userId) {
 }
 
 export async function fetchClientById(client = supabase, userId, clientId) {
+  if (isLocalAdminEnabled()) {
+    const row = listLocal('clients').find((item) => item.id === clientId);
+    if (!row) return null;
+    return row.company_name != null && !row.companyName ? rowToClient(row) : row;
+  }
   if (!isPersistedClientId(clientId)) return null;
   const { data, error } = await client
     .from('clients')
@@ -187,6 +201,9 @@ export async function fetchClientById(client = supabase, userId, clientId) {
 }
 
 export async function upsertClient(client = supabase, userId, clientData) {
+  if (isLocalAdminEnabled()) {
+    return upsertLocal('clients', clientData);
+  }
   const isUpdate = isPersistedClientId(clientData?.id);
   const payload = clientToRow(clientData, userId, { includeId: false });
 
@@ -208,6 +225,10 @@ export async function upsertClient(client = supabase, userId, clientData) {
 }
 
 export async function deleteClient(client = supabase, userId, clientId) {
+  if (isLocalAdminEnabled()) {
+    removeLocal('clients', clientId);
+    return;
+  }
   const { error } = await client.from('clients').delete().eq('user_id', userId).eq('id', clientId);
   if (error) throw error;
 }

@@ -41,9 +41,18 @@ const BlockContentSerializers = {
   },
   marks: {
     link: ({ children, value }) => {
-      const rel = !value.href.startsWith('/') ? 'noreferrer noopener' : undefined;
+      const href = String(value?.href || '');
+      const safe =
+        href.startsWith('/') ||
+        href.startsWith('https://') ||
+        href.startsWith('http://') ||
+        href.startsWith('mailto:');
+      if (!safe) {
+        return <span className="text-sky-600 underline">{children}</span>;
+      }
+      const rel = !href.startsWith('/') ? 'noreferrer noopener' : undefined;
       return (
-        <a href={value.href} rel={rel} className="text-sky-600 hover:text-sky-800 underline transition-colors">
+        <a href={href} rel={rel} className="text-sky-600 hover:text-sky-800 underline transition-colors">
           {children}
         </a>
       );

@@ -130,10 +130,11 @@ export function PageHeader({
   containerClassName,
   size = 'xl',
   align = 'center',
+  pin = false,
 }) {
   const rise = (ms) => ({ animationDelay: `${ms}ms` });
   return (
-    <header className={cn('grain relative isolate overflow-hidden bg-paper text-ink', className)}>
+    <header className={cn('grain relative isolate bg-paper text-ink', pin ? 'overflow-visible' : 'overflow-hidden', className)}>
       <div className="bg-ledger mask-fade-y pointer-events-none absolute inset-0 -z-10" aria-hidden />
       <div
         className="pointer-events-none absolute -right-40 -top-48 -z-10 h-[34rem] w-[34rem] rounded-full bg-[radial-gradient(circle,rgba(210,96,26,0.12),transparent_65%)]"
@@ -152,7 +153,7 @@ export function PageHeader({
             aside && (align === 'start' ? 'items-start' : 'items-center')
           )}
         >
-          <div>
+          <div className={pin ? 'lg:sticky lg:top-[calc(var(--header-height,5rem)+1.25rem)] lg:z-10 lg:self-start lg:bg-paper' : undefined}>
             {eyebrow && (
               <div className="motion-safe:animate-rise" style={rise(40)}>
                 <EyebrowPill icon={eyebrowIcon}>{eyebrow}</EyebrowPill>
@@ -181,7 +182,7 @@ export function PageHeader({
             )}
           </div>
           {aside && (
-            <div className="motion-safe:animate-rise" style={rise(260)}>
+            <div className={pin ? undefined : 'motion-safe:animate-rise'} style={pin ? undefined : rise(260)}>
               {aside}
             </div>
           )}

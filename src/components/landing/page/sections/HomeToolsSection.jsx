@@ -8,26 +8,26 @@ import { LandingSection, SectionHeader } from '@/components/landing/LandingSecti
 
 const featuredTools = [
   {
-    label: 'BTW berekenen',
-    description: 'Bereken bedragen inclusief of exclusief btw.',
+    label: 'Btw berekenen',
+    description: 'Bereken eenvoudig bedragen inclusief of exclusief btw.',
     href: '/tools/btw-calculator',
     icon: Calculator,
   },
   {
     label: 'Uurtarief bepalen',
-    description: 'Bereken je uurtarief op basis van inkomen en kosten.',
+    description: 'Bereken welk uurtarief past bij je gewenste inkomen, kosten en beschikbare uren.',
     href: '/tools/uurtarief-calculator',
     icon: Clock,
   },
   {
     label: 'Offertes maken',
-    description: 'Maak professionele offertes en zet ze om naar een factuur.',
+    description: 'Maak een professionele offerte voor je volgende opdracht.',
     href: '/tools/offerte-maker',
     icon: FileText,
   },
   {
     label: 'Betaaltermijnen berekenen',
-    description: 'Bereken de vervaldatum van je factuur in seconden.',
+    description: 'Bereken binnen enkele seconden de vervaldatum van je factuur.',
     href: '/tools/betaaltermijn-calculator',
     icon: Receipt,
   },
@@ -40,7 +40,7 @@ const featuredTools = [
   },
   {
     label: 'Boekhoudprogramma-check',
-    description: 'Ontdek of een factuurtool of boekhoudsoftware bij jouw administratie past.',
+    description: 'Ontdek of een gratis factuurprogramma of uitgebreide boekhoudsoftware beter bij jouw onderneming past.',
     href: '/tools/boekhoudprogramma-check',
     icon: ListChecks,
     cta: 'Doe de check',
@@ -62,7 +62,7 @@ export default function HomeToolsSection() {
       <SectionHeader
         eyebrow="Tools"
         title="Gratis tools voor ondernemers"
-        description="Naast facturen maken helpen we je met handige calculators en generators. Geen account nodig."
+        description="Naast facturen maken helpen we je met handige calculators, generators en vergelijkers. Gewoon gratis, zonder account."
       />
 
       <div className="grid gap-4 sm:grid-cols-2 lg:gap-5">

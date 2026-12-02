@@ -121,7 +121,7 @@ const CompanyDetailsForm = ({
           type="file"
           ref={fileInputRef}
           onChange={onLogoUpload}
-          accept="image/*"
+              accept="image/png,image/jpeg,image/webp"
           className="hidden"
         />
         {logo ? (

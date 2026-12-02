@@ -1,5 +1,11 @@
 import { supabase } from '@/lib/customSupabaseClient';
 import { computeVatBreakdown } from '@/lib/expensePersistence';
+import {
+  isLocalAdminEnabled,
+  listLocal,
+  removeLocal,
+  upsertLocal,
+} from '@/lib/localAdmin/session';
 
 const UUID_RE =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -66,6 +72,11 @@ export function incomeToRow(income, userId) {
 }
 
 export async function fetchUserIncomes(client = supabase, userId) {
+  if (isLocalAdminEnabled()) {
+    return listLocal('incomes').map((row) =>
+      row.income_date && row.incomeDate == null ? rowToIncome(row) : row
+    );
+  }
   const { data, error } = await client
     .from('incomes')
     .select('*')
@@ -84,6 +95,10 @@ export async function upsertIncome(client = supabase, userId, income) {
   const amount = Number(income.amountExcl);
   if (!Number.isFinite(amount) || amount < 0) {
     throw new Error('Vul een geldig bedrag in (excl. btw).');
+  }
+
+  if (isLocalAdminEnabled()) {
+    return upsertLocal('incomes', income);
   }
 
   const payload = incomeToRow(income, userId);
@@ -106,6 +121,10 @@ export async function upsertIncome(client = supabase, userId, income) {
 }
 
 export async function deleteIncome(client = supabase, userId, incomeId) {
+  if (isLocalAdminEnabled()) {
+    removeLocal('incomes', incomeId);
+    return;
+  }
   const { error } = await client.from('incomes').delete().eq('id', incomeId).eq('user_id', userId);
   if (error) throw error;
 }

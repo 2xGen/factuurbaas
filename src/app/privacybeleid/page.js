@@ -49,7 +49,7 @@ export default function PrivacyPolicyPage() {
       sections={sections}
       meta={
         <>
-          <span>Laatst bijgewerkt: 18 oktober 2026</span>
+          <span>Laatst bijgewerkt: 2 december 2026</span>
           <Link href="/verwerkersovereenkomst" className={btn.link}>
             Verwerkersovereenkomst
           </Link>
@@ -511,6 +511,17 @@ export default function PrivacyPolicyPage() {
       <p>
         Je blijft als ondernemer zelf verantwoordelijk voor het bewaren van je eigen administratie
         overeenkomstig de wettelijke bewaarplichten die voor jou gelden.
+      </p>
+      <p>
+        Eerder online opgeslagen administratie blijft beschikbaar tot en met 28 februari 2027, tenzij je die eerder
+        zelf laat verwijderen. Verwijderen gebeurt alleen nadat je een administratiebestand hebt opgeslagen en
+        uitdrukkelijk bevestigt dat je het hebt gecontroleerd. Een download op zich verwijdert niets. Je account,
+        inloggegevens en Baas-status blijven daarbij bestaan.
+      </p>
+      <p>
+        Van een voltooide verwijdering bewaren wij alleen het account, het tijdstip en de status. Wij bewaren geen
+        kopie van de verwijderde administratie. Technische back-ups worden niet gebruikt om een voltooide verwijdering
+        terug te zetten en worden volgens de normale bewaartermijn opgeschoond.
       </p>
       <h3>Boekhouderaanvragen</h3>
       <p>

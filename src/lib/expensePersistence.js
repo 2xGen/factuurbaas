@@ -1,4 +1,11 @@
 import { supabase } from '@/lib/customSupabaseClient';
+import {
+  isLocalAdminEnabled,
+  listLocal,
+  removeLocal,
+  removeLocalWhere,
+  upsertLocal,
+} from '@/lib/localAdmin/session';
 
 const UUID_RE =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -177,6 +184,11 @@ export function expenseToRow(expense, userId, { expenseDate, recurrenceGroupId }
 }
 
 export async function fetchUserExpenses(client = supabase, userId) {
+  if (isLocalAdminEnabled()) {
+    return listLocal('expenses').map((row) =>
+      row.expense_date && row.expenseDate == null ? rowToExpense(row) : row
+    );
+  }
   const { data, error } = await client
     .from('expenses')
     .select('*')
@@ -200,6 +212,11 @@ export async function upsertExpense(client = supabase, userId, expense) {
   const amount = Number(expense.amountExcl);
   if (!Number.isFinite(amount) || amount < 0) {
     throw new Error('Vul een geldig bedrag in (excl. btw).');
+  }
+
+  if (isLocalAdminEnabled()) {
+    const saved = upsertLocal('expenses', expense);
+    return { expenses: [saved], primary: saved };
   }
 
   const isUpdate = isPersistedExpenseId(expense?.id);
@@ -251,6 +268,10 @@ export async function upsertExpense(client = supabase, userId, expense) {
 }
 
 export async function deleteExpense(client = supabase, userId, expenseId) {
+  if (isLocalAdminEnabled()) {
+    removeLocal('expenses', expenseId);
+    return;
+  }
   const { error } = await client
     .from('expenses')
     .delete()
@@ -261,6 +282,14 @@ export async function deleteExpense(client = supabase, userId, expenseId) {
 
 export async function deleteExpenseSeries(client = supabase, userId, recurrenceGroupId) {
   if (!recurrenceGroupId) throw new Error('Geen reeks geselecteerd.');
+  if (isLocalAdminEnabled()) {
+    removeLocalWhere(
+      'expenses',
+      (row) =>
+        row.recurrenceGroupId === recurrenceGroupId || row.recurrence_group_id === recurrenceGroupId
+    );
+    return;
+  }
   const { error } = await client
     .from('expenses')
     .delete()

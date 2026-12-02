@@ -1,6 +1,7 @@
 import React from "react";
 import HeroSection from "@/components/landing/page/sections/HeroSection";
 import DashboardMockupSection from "@/components/landing/page/sections/DashboardMockupSection";
+import HomePrivacySection from "@/components/landing/page/sections/HomePrivacySection";
 import WhyFreeHomeSection from "@/components/landing/page/sections/WhyFreeHomeSection";
 import HomeToolsSection from "@/components/landing/page/sections/HomeToolsSection";
 import CallToActionSection from "@/components/landing/page/sections/CallToActionSection";
@@ -9,24 +10,24 @@ import EFactuurHomeSection from "@/components/landing/page/sections/EFactuurHome
 import { siteOpenGraphImages, SITE_OG_IMAGE } from '@/lib/siteOg';
 
 export const metadata = {
-  title: 'Gratis Factuur Maken – Geen Account | FactuurBaas',
+  title: 'Gratis Factuur Maken Zonder Account | FactuurBaas',
   description:
-    "Gratis factuur maken zonder account. Maak online een professionele factuur en download direct als PDF. Geen abonnement. Voor zzp'ers en kleine ondernemers.",
+    'Maak gratis een professionele factuur zonder account of abonnement. Download als PDF of UBL/XML en beheer je administratie in eigen beheer met FactuurBaas.',
   keywords:
-    'gratis factuur maken, factuur maken gratis, factuur maken zonder account, online factuur maken, factuur maken online, gratis factuur maken online, factuur maken zzp',
+    'gratis factuur maken, factuur maken gratis, factuur maken zonder account, online factuur maken, gratis factuurprogramma, factuurprogramma voor zzp, factuurprogramma zonder abonnement, online factureren',
   openGraph: {
-    title: 'Gratis Factuur Maken – Geen Account | FactuurBaas',
+    title: 'Gratis Factuur Maken Zonder Account | FactuurBaas',
     description:
-      'Gratis factuur maken zonder account. Maak online een professionele factuur en download direct als PDF.',
+      'Maak gratis een professionele factuur zonder account of abonnement. Download als PDF of UBL/XML en beheer je administratie in eigen beheer.',
     url: 'https://factuurbaas.nl',
     type: 'website',
     images: siteOpenGraphImages,
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Gratis Factuur Maken – Geen Account | FactuurBaas',
+    title: 'Gratis Factuur Maken Zonder Account | FactuurBaas',
     description:
-      'Gratis factuur maken zonder account. Maak online een professionele factuur en download direct als PDF.',
+      'Maak gratis een professionele factuur zonder account of abonnement. Download als PDF of UBL/XML.',
     images: [SITE_OG_IMAGE],
   },
   alternates: { canonical: 'https://factuurbaas.nl' },
@@ -37,6 +38,7 @@ export default function HomePage() {
     <>
       <HeroSection />
       <DashboardMockupSection />
+      <HomePrivacySection />
       <WhyFreeHomeSection />
       <HomeToolsSection />
       <CallToActionSection />

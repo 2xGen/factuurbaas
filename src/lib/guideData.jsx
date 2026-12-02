@@ -9216,6 +9216,13 @@ jan@klant.nl`}
           In dit artikel lees je stap voor stap hoe je je boekhouding als zzp&apos;er zelf kunt doen, wat je nodig hebt
           en wanneer het verstandig kan zijn om software of een boekhouder in te schakelen.
         </p>
+        <p>
+          Facturen en klanten kun je bij FactuurBaas in{' '}
+          <Link href="/administratiebestand" className="text-warm-orange hover:underline">
+            jouw administratie in eigen beheer
+          </Link>{' '}
+          zetten: een bestand op je eigen computer.
+        </p>
 
         <h2>Kun je als zzp&apos;er zelf je boekhouding doen?</h2>
         <p>Ja. Je mag als zzp&apos;er zelf je administratie bijhouden.</p>

@@ -1,4 +1,11 @@
 import { supabase } from '@/lib/customSupabaseClient';
+import {
+  isLocalAdminEnabled,
+  listLocal,
+  patchLocal,
+  removeLocal,
+  upsertLocal,
+} from '@/lib/localAdmin/session';
 
 const UUID_RE =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -60,6 +67,13 @@ export function timeEntryToRow(entry, userId) {
 }
 
 export async function fetchUserTimeEntries(client = supabase, userId, { includeInvoiced = true } = {}) {
+  if (isLocalAdminEnabled()) {
+    let rows = listLocal('timeEntries').map((row) =>
+      row.entry_date && row.entryDate == null ? rowToTimeEntry(row) : row
+    );
+    if (!includeInvoiced) rows = rows.filter((row) => !row.invoicedAt && !row.invoiced_at);
+    return rows;
+  }
   let query = client
     .from('time_entries')
     .select('*')
@@ -80,6 +94,9 @@ export async function upsertTimeEntry(client = supabase, userId, entry) {
   const hours = Number(entry.hours);
   if (!Number.isFinite(hours) || hours <= 0) {
     throw new Error('Vul een geldig aantal uren in (groter dan 0).');
+  }
+  if (isLocalAdminEnabled()) {
+    return upsertLocal('timeEntries', { ...entry, hours });
   }
 
   const payload = timeEntryToRow(entry, userId);
@@ -108,6 +125,9 @@ export async function insertTimeEntries(client = supabase, userId, entries) {
   if (!list.length) {
     throw new Error('Voeg minstens één dag met uren toe.');
   }
+  if (isLocalAdminEnabled()) {
+    return list.map((entry) => upsertLocal('timeEntries', { ...entry, hours: Number(entry.hours) }));
+  }
 
   const payloads = list.map((entry) => timeEntryToRow(entry, userId));
   const { data, error } = await client.from('time_entries').insert(payloads).select('*');
@@ -116,6 +136,10 @@ export async function insertTimeEntries(client = supabase, userId, entries) {
 }
 
 export async function deleteTimeEntry(client = supabase, userId, entryId) {
+  if (isLocalAdminEnabled()) {
+    removeLocal('timeEntries', entryId);
+    return;
+  }
   const { error } = await client
     .from('time_entries')
     .delete()
@@ -157,6 +181,23 @@ function toIsoDateLocal(d) {
 /** Sum hours logged in the current calendar month. */
 export async function fetchHoursThisMonth(client = supabase, userId) {
   const { start, end } = monthDateBounds();
+  if (isLocalAdminEnabled()) {
+    const rows = listLocal('timeEntries');
+    let totalHours = 0;
+    let openHours = 0;
+    for (const row of rows) {
+      const date = row.entryDate || row.entry_date;
+      if (!date || date < start || date > end) continue;
+      const h = Number(row.hours) || 0;
+      totalHours += h;
+      if (!row.invoicedAt && !row.invoiced_at) openHours += h;
+    }
+    return {
+      totalHours,
+      openHours,
+      monthLabel: new Date().toLocaleDateString('nl-NL', { month: 'long', year: 'numeric' }),
+    };
+  }
   const { data, error } = await client
     .from('time_entries')
     .select('hours, invoiced_at')
@@ -182,26 +223,39 @@ export async function fetchHoursThisMonth(client = supabase, userId) {
 }
 
 export async function markTimeEntriesInvoiced(client = supabase, userId, entryIds) {
-  const ids = (entryIds || []).filter(isPersistedTimeEntryId);
+  const ids = (entryIds || []).filter(Boolean);
   if (!ids.length) return;
+  if (isLocalAdminEnabled()) {
+    const now = new Date().toISOString();
+    ids.forEach((id) => patchLocal('timeEntries', id, { invoicedAt: now, invoiced_at: now }));
+    return;
+  }
+  const persisted = ids.filter(isPersistedTimeEntryId);
+  if (!persisted.length) return;
 
   const { error } = await client
     .from('time_entries')
     .update({ invoiced_at: new Date().toISOString(), updated_at: new Date().toISOString() })
     .eq('user_id', userId)
-    .in('id', ids);
+    .in('id', persisted);
   if (error) throw error;
 }
 
 export async function unmarkTimeEntriesInvoiced(client = supabase, userId, entryIds) {
-  const ids = (entryIds || []).filter(isPersistedTimeEntryId);
+  const ids = (entryIds || []).filter(Boolean);
   if (!ids.length) return;
+  if (isLocalAdminEnabled()) {
+    ids.forEach((id) => patchLocal('timeEntries', id, { invoicedAt: null, invoiced_at: null }));
+    return;
+  }
+  const persisted = ids.filter(isPersistedTimeEntryId);
+  if (!persisted.length) return;
 
   const { error } = await client
     .from('time_entries')
     .update({ invoiced_at: null, updated_at: new Date().toISOString() })
     .eq('user_id', userId)
-    .in('id', ids);
+    .in('id', persisted);
   if (error) throw error;
 }
 

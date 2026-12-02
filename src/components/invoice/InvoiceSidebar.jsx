@@ -137,6 +137,10 @@ const InvoiceSidebar = ({ invoice, previewRef, onSave, isSaving, isLoggedIn, onI
         )}
 
         <p className="text-xs leading-relaxed text-slate-500">
+          <Link href="/administratiebestand" className="font-semibold text-deep-blue hover:underline">
+            Hoe werkt mijn administratiebestand?
+          </Link>
+          <br />
           Ook hulp nodig met je boekhouding?{' '}
           <Link href="/boekhouder-vinden" className="font-semibold text-warm-orange hover:underline">
             Vind gratis een boekhouder

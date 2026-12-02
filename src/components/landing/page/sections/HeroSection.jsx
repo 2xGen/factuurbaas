@@ -8,7 +8,7 @@ import HeroInvoice from '@/components/landing/page/HeroInvoice';
 
 const TRUST = [
   { icon: MapPin, label: 'Gemaakt voor Nederland' },
-  { icon: ShieldCheck, label: 'Accountgegevens in de EU' },
+  { icon: ShieldCheck, label: 'Privacyvriendelijk factureren' },
   { icon: FileDown, label: 'PDF & UBL/XML' },
   { icon: Euro, label: 'Geen abonnement' },
 ];
@@ -37,7 +37,7 @@ const HeroSection = () => {
                 <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-500 motion-safe:animate-pulse-dot" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
               </span>
-              Gratis factuur maken
+              Gratis. Eenvoudig. In eigen beheer.
             </p>
 
             <h1
@@ -72,10 +72,13 @@ const HeroSection = () => {
               style={rise(180)}
             >
               <p>
-                Maak een professionele factuur en download hem direct als PDF of UBL/XML.{' '}
-                <span className="text-ink">Gratis, zonder account of abonnement.</span>
+                Maak binnen enkele minuten een professionele factuur en download deze direct als PDF of UBL/XML.
+                Gratis, zonder account of abonnement.
               </p>
-              <p>Met een gratis account bewaar je facturen, zie je wat betaald is en wat nog openstaat.</p>
+              <p>
+                Vaker factureren? Beheer je facturen, klanten en administratie gratis met je eigen
+                FactuurBaas-bestand.
+              </p>
             </div>
 
             <div
@@ -96,6 +99,11 @@ const HeroSection = () => {
                 Bekijk voorbeelden
               </Link>
             </div>
+            <p className="mt-5 text-sm text-ink-500">
+              <Link href="/administratiebestand" className="text-ink underline decoration-ink/20 underline-offset-4 hover:decoration-ember">
+                Gratis factureren, zonder je administratie uit handen te geven.
+              </Link>
+            </p>
           </div>
 
           <div className="min-w-0 lg:pl-4">

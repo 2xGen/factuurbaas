@@ -390,7 +390,7 @@ values (
   'user-logos',
   false,
   2097152,
-  array['image/png', 'image/jpeg', 'image/webp', 'image/svg+xml']
+  array['image/png', 'image/jpeg', 'image/webp']
 )
 on conflict (id) do update set
   public = excluded.public,
@@ -723,15 +723,12 @@ drop policy if exists "blog_listings_public_read" on public.blog_post_listings;
 create policy "blog_listings_public_read"
   on public.blog_post_listings for select
   to anon, authenticated
-  using (is_published = true or true);
+  using (is_published = true);
 
--- Authenticated full CRUD for admin (admin UI uses anon key + admin sessionStorage;
--- tighten later with a dedicated admin role if needed)
+-- Writes only via service role (admin cookie → /api/admin/cms/*)
 drop policy if exists "blog_listings_auth_all" on public.blog_post_listings;
-create policy "blog_listings_auth_all"
-  on public.blog_post_listings for all
-  to authenticated
-  using (true) with check (true);
+grant select on table public.blog_post_listings to anon, authenticated;
+grant all on table public.blog_post_listings to service_role;
 
 create table if not exists public.managed_blog_links (
   id uuid primary key default gen_random_uuid(),
@@ -750,10 +747,8 @@ create policy "managed_links_public_read"
   using (true);
 
 drop policy if exists "managed_links_auth_all" on public.managed_blog_links;
-create policy "managed_links_auth_all"
-  on public.managed_blog_links for all
-  to authenticated
-  using (true) with check (true);
+grant select on table public.managed_blog_links to anon, authenticated;
+grant all on table public.managed_blog_links to service_role;
 
 -- Optional public image buckets (guide/blog images can stay on old project URLs)
 insert into storage.buckets (id, name, public)

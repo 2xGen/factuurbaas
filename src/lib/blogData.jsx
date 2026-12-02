@@ -4158,7 +4158,7 @@ export const articles = [
         </p>
         <div className="my-8 text-center not-prose">
           <Button asChild variant="outline" className="font-bold py-3 px-6 rounded-lg text-lg">
-            <a href="https://www.jortt.nl/" target="_blank" rel="noopener noreferrer">
+            <a href={JORTT_URL} target="_blank" rel="noopener noreferrer sponsored">
               Bekijk Jortt →
             </a>
           </Button>

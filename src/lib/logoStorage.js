@@ -99,12 +99,19 @@ export async function uploadLogoDataUrl(supabase, userId, dataUrl, fileBaseName 
 
   const res = await fetch(dataUrl);
   const blob = await res.blob();
-  const ext = (blob.type.split('/')[1] || 'png').replace(/[^a-z0-9]/gi, '') || 'png';
+  const mime = (blob.type || '').toLowerCase();
+  if (mime.includes('svg') || mime === 'image/svg+xml') {
+    throw new Error('SVG-logo’s zijn niet toegestaan. Gebruik PNG, JPEG of WebP.');
+  }
+  if (mime && !['image/png', 'image/jpeg', 'image/jpg', 'image/webp'].includes(mime)) {
+    throw new Error('Alleen PNG, JPEG of WebP-logo’s zijn toegestaan.');
+  }
+  const ext = (mime.split('/')[1] || 'png').replace('jpeg', 'jpg').replace(/[^a-z0-9]/gi, '') || 'png';
   const path = `${userId}/${fileBaseName}.${ext}`;
 
   const { error } = await supabase.storage.from(LOGO_BUCKET).upload(path, blob, {
     upsert: true,
-    contentType: blob.type || `image/${ext}`,
+    contentType: mime || `image/${ext}`,
   });
   if (error) throw error;
   return path;

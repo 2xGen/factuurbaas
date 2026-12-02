@@ -6,6 +6,13 @@ import {
   uploadLogoDataUrl,
 } from '@/lib/logoStorage';
 import { calculateQuoteBreakdown } from '@/lib/quoteUtils';
+import {
+  isLocalAdminEnabled,
+  listLocal,
+  patchLocal,
+  removeLocal,
+  upsertLocal,
+} from '@/lib/localAdmin/session';
 
 const UUID_RE =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -180,6 +187,11 @@ export function quoteToRow(quote, userId, { includeId = true } = {}) {
 }
 
 export async function fetchUserQuotes(supabase, userId) {
+  if (isLocalAdminEnabled()) {
+    return listLocal('quotes').map((row) =>
+      row.client_details || row.quote_number ? rowToQuote(row) : row
+    );
+  }
   const { data, error } = await supabase
     .from('quotes')
     .select('*')
@@ -192,6 +204,11 @@ export async function fetchUserQuotes(supabase, userId) {
 }
 
 export async function fetchQuoteById(supabase, userId, quoteId) {
+  if (isLocalAdminEnabled()) {
+    const row = listLocal('quotes').find((item) => item.id === quoteId);
+    if (!row) return null;
+    return row.client_details || row.quote_number ? rowToQuote(row) : row;
+  }
   const { data, error } = await supabase
     .from('quotes')
     .select('*')
@@ -204,6 +221,9 @@ export async function fetchQuoteById(supabase, userId, quoteId) {
 }
 
 export async function upsertQuote(supabase, userId, quote, activityDescription) {
+  if (isLocalAdminEnabled()) {
+    return upsertLocal('quotes', quote);
+  }
   const withLog = {
     ...quote,
     activity_log: [...(quote.activity_log || quote.activityLog || [])],
@@ -248,6 +268,10 @@ export async function upsertQuote(supabase, userId, quote, activityDescription) 
 }
 
 export async function deleteQuote(supabase, userId, quoteId) {
+  if (isLocalAdminEnabled()) {
+    removeLocal('quotes', quoteId);
+    return;
+  }
   const { error } = await supabase
     .from('quotes')
     .delete()
@@ -258,6 +282,20 @@ export async function deleteQuote(supabase, userId, quoteId) {
 
 /** Slim fetch for dashboard signals (no logo resolve). */
 export async function fetchQuoteDashboardRows(supabase, userId) {
+  if (isLocalAdminEnabled()) {
+    return listLocal('quotes').map((row) => ({
+      id: row.id,
+      quoteNumber: row.quoteNumber || row.quote_number || '',
+      status: row.status || 'concept',
+      validUntil: row.validUntil || (row.valid_until ? new Date(row.valid_until) : null),
+      clientName:
+        row.clientName ||
+        row.client_details?.companyName ||
+        row.clientDetails?.companyName ||
+        '',
+      totalIncl: Number(row.totalIncl ?? row.total_incl) || 0,
+    }));
+  }
   const { data, error } = await supabase
     .from('quotes')
     .select('id, quote_number, status, valid_until, client_details, total_incl')
@@ -280,7 +318,12 @@ export async function fetchQuoteDashboardRows(supabase, userId) {
 
 /** Slim status update for dashboard / list actions. */
 export async function updateQuoteStatus(supabase, userId, quoteId, status) {
-  if (!isPersistedQuoteId(quoteId) || !status) return;
+  if (!quoteId || !status) return;
+  if (isLocalAdminEnabled()) {
+    patchLocal('quotes', quoteId, { status });
+    return;
+  }
+  if (!isPersistedQuoteId(quoteId)) return;
   const { error } = await supabase
     .from('quotes')
     .update({
@@ -294,7 +337,12 @@ export async function updateQuoteStatus(supabase, userId, quoteId, status) {
 
 /** Mark quote as converted after invoice save. */
 export async function markQuoteConverted(supabase, userId, quoteId, invoiceId) {
-  if (!isPersistedQuoteId(quoteId) || !invoiceId) return;
+  if (!quoteId || !invoiceId) return;
+  if (isLocalAdminEnabled()) {
+    patchLocal('quotes', quoteId, { status: 'converted', converted_invoice_id: invoiceId });
+    return;
+  }
+  if (!isPersistedQuoteId(quoteId)) return;
   const { error } = await supabase
     .from('quotes')
     .update({
