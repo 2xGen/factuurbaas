@@ -1,6 +1,6 @@
 /**
  * In-memory FactuurBaas administration. Never persisted to Supabase or IndexedDB.
- * Feature-flagged via NEXT_PUBLIC_LOCAL_ADMIN=1
+ * On unless NEXT_PUBLIC_LOCAL_ADMIN=0.
  */
 
 const MAX_BYTES = 20 * 1024 * 1024;
@@ -17,7 +17,7 @@ const state = {
 const listeners = new Set();
 
 export function isLocalAdminEnabled() {
-  return process.env.NEXT_PUBLIC_LOCAL_ADMIN === '1';
+  return process.env.NEXT_PUBLIC_LOCAL_ADMIN !== '0';
 }
 
 export function hasOpenAdmin() {
