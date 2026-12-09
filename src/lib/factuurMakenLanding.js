@@ -97,7 +97,7 @@ export const STEPS = [
   },
   {
     title: 'Download en verstuur',
-    text: 'Direct als PDF. Met account bewaar je facturen en volg je status en btw.',
+    text: 'Direct als PDF. In je bestand bewaar je facturen en volg je status en btw.',
   },
 ];
 
@@ -113,7 +113,7 @@ export const SLUG_PAGES = {
       'Automatische btw-berekening (21%, 9%, 0% of vrijstelling)',
       'Ruimte voor KvK, btw-nummer en IBAN',
       'Layouts die er zakelijk uitzien',
-      'Optioneel: opslaan in je account voor overzicht',
+      'Optioneel: opslaan in je administratiebestand voor overzicht',
     ],
     relatedLinks: [
       { label: 'ZZP factuur template', href: '/factuur-template/zzp' },
@@ -132,7 +132,7 @@ export const SLUG_PAGES = {
       'Velden die niet van toepassing zijn kun je leeg laten',
       'Nog steeds een duidelijke factuurstructuur en PDF',
       'Geschikt om later KvK toe te voegen als je inschrijft',
-      'Koppel desgewenst een gratis account voor hergebruik van gegevens',
+      'Hergebruik je gegevens vanuit je administratiebestand',
     ],
     relatedLinks: [
       { label: 'Factuur maken ZZP', href: '/factuur-maken/zzp' },

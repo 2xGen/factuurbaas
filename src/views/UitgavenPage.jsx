@@ -11,6 +11,7 @@ import RowActionsMenu from '@/components/shared/RowActionsMenu';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/components/ui/use-toast';
 import { useAuth } from '@/contexts/SupabaseAuthContext';
+import { isLocalAdminEnabled } from '@/lib/localAdmin/session';
 import { supabase } from '@/lib/customSupabaseClient';
 import DashboardBookkeeperOffer from '@/components/dashboard/DashboardBookkeeperOffer';
 import { formatEuro } from '@/lib/dashboardCockpit';
@@ -47,13 +48,13 @@ export default function UitgavenPage() {
   const [deletingId, setDeletingId] = useState(null);
 
   const loadExpenses = useCallback(async () => {
-    if (!user?.id) {
+    if (!user?.id && !isLocalAdminEnabled()) {
       setIsLoading(false);
       return;
     }
     setIsLoading(true);
     try {
-      const data = await fetchUserExpenses(supabase, user.id);
+      const data = await fetchUserExpenses(supabase, user?.id);
       setExpenses(data);
     } catch (error) {
       toast({
@@ -69,12 +70,12 @@ export default function UitgavenPage() {
 
   useEffect(() => {
     if (authLoading) return;
-    if (user?.id) loadExpenses();
+    if (user?.id || isLocalAdminEnabled()) loadExpenses();
     else setIsLoading(false);
   }, [user, authLoading, loadExpenses]);
 
   useEffect(() => {
-    if (!user?.id) return;
+    if (!user?.id && !isLocalAdminEnabled()) return;
     if (peekMoneyPrefill()?.kind !== 'expense') return;
     const prefill = consumeMoneyPrefill();
     if (prefill?.kind !== 'expense') return;
@@ -116,10 +117,10 @@ export default function UitgavenPage() {
   };
 
   const handleSave = async (form) => {
-    if (!user) return;
+    if (!user && !isLocalAdminEnabled()) return;
     setIsSaving(true);
     try {
-      const { expenses: savedList, primary } = await upsertExpense(supabase, user.id, {
+      const { expenses: savedList, primary } = await upsertExpense(supabase, user?.id, {
         ...form,
         id: editingExpense?.id,
         recurrenceGroupId: editingExpense?.recurrenceGroupId,
@@ -155,7 +156,7 @@ export default function UitgavenPage() {
   };
 
   const handleDelete = async (expense) => {
-    if (!user) return;
+    if (!user && !isLocalAdminEnabled()) return;
 
     const name = expense.description;
     const ok = window.confirm(`Uitgave “${name}” verwijderen?`);
@@ -171,13 +172,13 @@ export default function UitgavenPage() {
     setDeletingId(expense.id);
     try {
       if (deleteSeries && expense.recurrenceGroupId) {
-        await deleteExpenseSeries(supabase, user.id, expense.recurrenceGroupId);
+        await deleteExpenseSeries(supabase, user?.id, expense.recurrenceGroupId);
         setExpenses((prev) =>
           prev.filter((e) => e.recurrenceGroupId !== expense.recurrenceGroupId)
         );
         toast({ title: 'Reeks verwijderd' });
       } else {
-        await deleteExpense(supabase, user.id, expense.id);
+        await deleteExpense(supabase, user?.id, expense.id);
         setExpenses((prev) => prev.filter((e) => e.id !== expense.id));
         toast({ title: 'Uitgave verwijderd' });
       }
@@ -200,8 +201,6 @@ export default function UitgavenPage() {
       </div>
     );
   }
-
-  if (!user && !authLoading) return null;
 
   return (
     <div className="min-h-[calc(100vh-5rem)] bg-[#f7f8fb]">
@@ -281,7 +280,7 @@ export default function UitgavenPage() {
                 </div>
               </div>
               <DashboardBookkeeperOffer
-                userId={user.id}
+                userId={user?.id}
                 email={user.email}
                 eligible
                 forceVat

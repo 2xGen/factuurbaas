@@ -60,7 +60,7 @@ export default function KlantenHomeSection() {
             align="left"
             eyebrow="Klanten"
             title="Factureer sneller met opgeslagen klanten"
-            description="Bewaar klantgegevens in je account en vul ze met één klik in op elke nieuwe factuur. Straat, postcode, plaats en land — netjes gestructureerd."
+            description="Bewaar klantgegevens in je administratiebestand en vul ze met één klik in op elke nieuwe factuur. Straat, postcode, plaats en land — netjes gestructureerd."
             className="mb-8 sm:mb-10"
           />
 
@@ -90,8 +90,8 @@ export default function KlantenHomeSection() {
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Button asChild size="lg" className="h-12 rounded-xl px-6 font-semibold">
-              <Link href="/register">
-                Maak gratis account <ArrowRight className="ml-2 h-4 w-4" />
+              <Link href="/dashboard">
+                Open je administratie <ArrowRight className="ml-2 h-4 w-4" />
               </Link>
             </Button>
             <Button
@@ -100,7 +100,7 @@ export default function KlantenHomeSection() {
               variant="outline"
               className="h-12 rounded-xl border-slate-300 px-6 font-semibold text-deep-blue"
             >
-              <Link href="/login?next=/klanten">Naar klanten</Link>
+              <Link href="/create-invoice">Maak gratis een factuur</Link>
             </Button>
           </div>
         </motion.div>

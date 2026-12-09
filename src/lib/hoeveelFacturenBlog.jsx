@@ -376,7 +376,7 @@ export const hoeveelFacturenArticle = {
         <li>Gratis facturen maken.</li>
         <li>Facturen als PDF downloaden.</li>
         <li>Klantgegevens beheren.</li>
-        <li>Facturen bewaren in je account.</li>
+        <li>Facturen bewaren in je administratiebestand.</li>
         <li>Betalingsstatussen bijhouden.</li>
         <li>Openstaande bedragen bekijken.</li>
         <li>Inkomsten en uitgaven registreren.</li>

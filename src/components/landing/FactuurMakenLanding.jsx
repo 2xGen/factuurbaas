@@ -209,9 +209,9 @@ export default function FactuurMakenLanding() {
             Wil je meer dan alleen een <em>PDF</em>?
           </>
         }
-        text="Met een gratis account sla je facturen op, houd je openstaand/betaald bij, zie je btw per kwartaal en hergebruik je klanten bij de volgende factuur."
-        primary={{ href: '/create-invoice', label: 'Maak eerst een factuur' }}
-        secondary={{ href: '/register', label: 'Gratis account' }}
+        text="In je administratiebestand sla je facturen op, houd je openstaand/betaald bij, zie je btw per kwartaal en hergebruik je klanten bij de volgende factuur."
+        primary={{ href: '/create-invoice', label: 'Maak gratis een factuur' }}
+        secondary={{ href: '/dashboard', label: 'Open je administratie' }}
       />
     </div>
   );

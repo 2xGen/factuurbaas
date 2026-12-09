@@ -34,14 +34,13 @@ const CallToActionSection = () => {
         </p>
         <div className="mt-10 flex flex-col items-center gap-5">
           <Link
-            href="/register"
+            href="/dashboard"
             className="group inline-flex h-14 w-full items-center justify-center gap-2 rounded-full bg-white px-8 text-base font-medium text-ink transition-colors hover:bg-paper-100 sm:w-auto"
           >
-            Maak een gratis account
+            Open je administratie
             <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
           </Link>
           <p className="text-sm text-white/55">
-            Liever zonder account?{' '}
             <Link
               href="/create-invoice"
               className="font-medium text-white underline decoration-white/30 underline-offset-[5px] transition-colors hover:decoration-white"

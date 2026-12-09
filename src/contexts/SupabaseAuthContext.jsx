@@ -18,8 +18,18 @@ export const AuthProvider = ({ children }) => {
   const [loading, setLoading] = useState(true);
 
   const handleSession = useCallback((nextSession) => {
+    const nextUser = nextSession?.user ?? null;
+    const created = new Date(nextUser?.created_at || 0).getTime();
+    const brandNew = Boolean(nextUser) && Number.isFinite(created) && Date.now() - created < 2 * 60 * 1000;
+    if (brandNew) {
+      setSession(null);
+      setUser(null);
+      setLoading(false);
+      void supabase.auth.signOut();
+      return;
+    }
     setSession(nextSession);
-    setUser(nextSession?.user ?? null);
+    setUser(nextUser);
     setLoading(false);
   }, []);
 
@@ -124,38 +134,14 @@ export const AuthProvider = ({ children }) => {
   );
 
   const signUp = useCallback(
-    async (email, password, redirectPath = '/dashboard') => {
-      const emailRedirectTo = `${getRedirectOrigin()}/auth/callback?next=${encodeURIComponent(redirectPath)}`;
-      const { data, error } = await supabase.auth.signUp({
-        email: email.trim(),
-        password,
-        options: { emailRedirectTo },
+    async () => {
+      const error = new Error('Nieuwe accounts zijn gesloten');
+      toast({
+        variant: 'destructive',
+        title: 'Geen account nodig',
+        description: 'Begin direct met een administratiebestand. Inloggen is alleen voor bestaande accounts.',
       });
-
-      if (error) {
-        toast({
-          variant: 'destructive',
-          title: 'Registreren mislukt',
-          description: friendlyAuthError(error),
-        });
-        return { data: null, error, needsEmailConfirmation: false };
-      }
-
-      // Supabase may return a user with empty identities when the email is already taken
-      // (to avoid account enumeration) — treat as "check email" / already exists.
-      const identities = data?.user?.identities;
-      if (Array.isArray(identities) && identities.length === 0) {
-        const already = new Error('User already registered');
-        toast({
-          variant: 'destructive',
-          title: 'Account bestaat al',
-          description: friendlyAuthError(already),
-        });
-        return { data: null, error: already, needsEmailConfirmation: false };
-      }
-
-      const needsEmailConfirmation = !data?.session;
-      return { data, error: null, needsEmailConfirmation };
+      return { data: null, error, needsEmailConfirmation: false };
     },
     [toast]
   );

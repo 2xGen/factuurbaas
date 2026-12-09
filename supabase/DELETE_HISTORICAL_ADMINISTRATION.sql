@@ -97,9 +97,8 @@ begin
     updated_at = now()
   where id = uid;
 
-  delete from storage.objects
-  where bucket_id = 'user-logos'
-    and (storage.foldername(name))[1] = uid::text;
+  -- Logo files are removed afterwards through the Storage API.
+  -- Direct DELETE on storage.objects is rejected by Supabase.
 
   delete from public.time_entries where user_id = uid;
   delete from public.quotes where user_id = uid;

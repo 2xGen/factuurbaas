@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { ArrowRight, FilePlus2, FolderOpen, ShieldCheck } from 'lucide-react';
+import { ArrowRight, FilePlus2, FolderOpen } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/contexts/SupabaseAuthContext';
 import { supabase } from '@/lib/customSupabaseClient';
@@ -32,14 +32,6 @@ function markSeen() {
     localStorage.setItem(SEEN_KEY, '1');
   } catch {
     /* preference only */
-  }
-}
-
-function hasUsedLocalAdmin() {
-  try {
-    return localStorage.getItem(SEEN_KEY) === '1';
-  } catch {
-    return false;
   }
 }
 
@@ -88,7 +80,6 @@ export function LocalAdminGate({ children }) {
   const [checkedFile, setCheckedFile] = useState(false);
   const [deletedNotice, setDeletedNotice] = useState(false);
   const { user, session } = useAuth();
-  const returning = hasUsedLocalAdmin();
 
   useEffect(() => {
     if (!user?.id || !isLocalAdminEnabled()) return undefined;
@@ -343,11 +334,27 @@ export function LocalAdminGate({ children }) {
 
     return (
       <div className="mx-auto max-w-3xl px-4 py-10 sm:py-14">
-        <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-slate-400">Mijn account</p>
-        <h1 className="mt-2 font-heading text-3xl font-semibold text-deep-blue sm:text-4xl">FactuurBaas is nu veiliger</h1>
-        <p className="mt-3 max-w-xl text-base text-slate-600">
-          Nieuwe facturen en klanten blijven in jouw bestand. Open dat bestand, begin opnieuw, of neem je bestaande administratie mee.
+        <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-slate-400">
+          Gratis · Zonder account · In eigen beheer
         </p>
+        <h1 className="mt-2 font-heading text-3xl font-semibold text-deep-blue sm:text-4xl">Jouw administratie</h1>
+        <p className="mt-3 max-w-xl text-base text-slate-600">
+          Open je administratie of begin een nieuwe. Geen registratie nodig.
+        </p>
+
+        <div className="mt-8 grid gap-4 sm:grid-cols-2">{[openCard, newCard]}</div>
+
+        {error ? <p className="mt-4 text-sm text-red-600">{error}</p> : null}
+
+        <div className="mt-8 text-sm leading-relaxed text-slate-600">
+          <p className="font-medium text-deep-blue">Onze software. Jouw administratie.</p>
+          <p className="mt-1 max-w-xl">
+            Je administratie blijft in jouw eigen bestand. Wij slaan je nieuwe facturen en klantgegevens niet centraal op.
+          </p>
+          <a href="/administratiebestand" className="mt-2 inline-block font-medium text-deep-blue underline decoration-deep-blue/30 underline-offset-4">
+            Hoe werkt mijn administratiebestand?
+          </a>
+        </div>
 
         {cloud ? (
           <div className="mt-8 rounded-2xl border border-slate-200 bg-white p-6">
@@ -366,31 +373,20 @@ export function LocalAdminGate({ children }) {
               {busy ? 'Bezig…' : 'Mijn administratie meenemen'}
             </Button>
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-slate-600">
-              Beschikbaar tot en met 28 februari 2027. Daarna verwijderen we deze online kopie. Je account blijft bestaan, en FactuurBaas blijft gratis.
+              Beschikbaar tot en met 28 februari 2027. Daarna verwijderen we deze online kopie.
             </p>
+          </div>
+        ) : !user ? (
+          <div className="mt-8 rounded-2xl border border-slate-200 bg-white p-6">
+            <p className="font-heading text-lg font-semibold text-deep-blue">Heb je nog een oud FactuurBaas-account?</p>
+            <p className="mt-2 max-w-xl text-sm leading-relaxed text-slate-600">
+              Neem je eerder online opgeslagen administratie mee vóór 1 maart 2027.
+            </p>
+            <a href="/login?next=/dashboard" className="mt-4 inline-flex items-center text-sm font-medium text-deep-blue">
+              Inloggen en administratie meenemen <ArrowRight className="ml-1.5 h-4 w-4" />
+            </a>
           </div>
         ) : null}
-
-        <div className="mt-4 grid gap-4 sm:grid-cols-2">{returning ? [openCard, newCard] : [newCard, openCard]}</div>
-
-        {error ? <p className="mt-4 text-sm text-red-600">{error}</p> : null}
-
-        <div className="mt-8 flex gap-3 text-sm leading-relaxed text-slate-600">
-          <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-deep-blue" />
-          <div>
-            <p className="font-medium text-deep-blue">Jouw administratie. Jouw bestand.</p>
-            <p className="mt-1">
-              Het bestand wordt op je eigen computer geopend. Nieuwe gegevens worden niet meer bij FactuurBaas opgeslagen.{' '}
-              <a href="/administratiebestand" className="font-medium text-deep-blue underline decoration-deep-blue/30 underline-offset-4">
-                Hoe werkt mijn administratiebestand?
-              </a>
-              {' · '}
-              <a href="/veiligheid" className="font-medium text-deep-blue underline decoration-deep-blue/30 underline-offset-4">
-                Meer over privacy en veiligheid
-              </a>
-            </p>
-          </div>
-        </div>
 
         <p className="mt-6 text-sm text-slate-500">
           Liever automatisch online opslaan?{' '}

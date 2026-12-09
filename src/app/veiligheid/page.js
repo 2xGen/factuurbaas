@@ -162,7 +162,7 @@ export default function SecurityPage() {
               </Link>
             </div>
             <div className="py-8">
-              <h3 className="font-display text-[1.7rem] font-normal leading-tight">Met een gratis account</h3>
+              <h3 className="font-display text-[1.7rem] font-normal leading-tight">In je administratiebestand</h3>
               <p className="mt-3 max-w-md text-[15px] leading-relaxed text-ink-500">
                 Gebruik de uitgebreide administratieve functies van FactuurBaas met je eigen administratiebestand.
               </p>

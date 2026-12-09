@@ -60,38 +60,39 @@ export default function DashboardPage() {
   const [invoiceToMarkPaid, setInvoiceToMarkPaid] = useState(null);
 
   useEffect(() => {
-    if (!user?.id) return;
     let cancelled = false;
 
     (async () => {
       setMetaLoading(true);
       try {
         const [hours, profileRes, expenseList, incomeList, quotes] = await Promise.all([
-          fetchHoursThisMonth(supabase, user.id).catch(() => ({
+          fetchHoursThisMonth(supabase, user?.id).catch(() => ({
             totalHours: 0,
             openHours: 0,
             monthLabel: '',
           })),
-          supabase
-            .from('profiles')
-            .select(
-              'full_name, company_name, company_address, company_street, company_postal_code, company_city, company_kvk, company_btw, company_iban, logo_url, yearly_goal, yearly_goal_year'
-            )
-            .eq('id', user.id)
-            .maybeSingle()
-            .then(async (res) => {
-              if (!res.error) return res;
-              return supabase
+          user?.id
+            ? supabase
                 .from('profiles')
                 .select(
-                  'full_name, company_name, company_address, company_street, company_postal_code, company_city, company_kvk, company_btw, company_iban, logo_url'
+                  'full_name, company_name, company_address, company_street, company_postal_code, company_city, company_kvk, company_btw, company_iban, logo_url, yearly_goal, yearly_goal_year'
                 )
                 .eq('id', user.id)
-                .maybeSingle();
-            }),
-          fetchUserExpenses(supabase, user.id).catch(() => []),
-          fetchUserIncomes(supabase, user.id).catch(() => []),
-          fetchQuoteDashboardRows(supabase, user.id).catch(() => []),
+                .maybeSingle()
+                .then(async (res) => {
+                  if (!res.error) return res;
+                  return supabase
+                    .from('profiles')
+                    .select(
+                      'full_name, company_name, company_address, company_street, company_postal_code, company_city, company_kvk, company_btw, company_iban, logo_url'
+                    )
+                    .eq('id', user.id)
+                    .maybeSingle();
+                })
+            : Promise.resolve({ error: null, data: null }),
+          fetchUserExpenses(supabase, user?.id).catch(() => []),
+          fetchUserIncomes(supabase, user?.id).catch(() => []),
+          fetchQuoteDashboardRows(supabase, user?.id).catch(() => []),
         ]);
 
         if (cancelled) return;
@@ -197,7 +198,7 @@ export default function DashboardPage() {
     setInvoiceToMarkPaid(null);
   };
 
-  if (authLoading || (isLoadingInvoices && !userInvoices.length && user) || (user && metaLoading)) {
+  if (authLoading || metaLoading || (isLoadingInvoices && !userInvoices.length)) {
     return (
       <div className="flex h-[70vh] flex-col items-center justify-center bg-[#f6f4f1]">
         <Loader2 className="mb-4 h-10 w-10 animate-spin text-deep-blue" />
@@ -205,8 +206,6 @@ export default function DashboardPage() {
       </div>
     );
   }
-
-  if (!user && !authLoading) return null;
 
   return (
     <div className="bg-[#f6f4f1]">
@@ -218,7 +217,7 @@ export default function DashboardPage() {
                 Jouw administratie, in jouw beheer.
               </p>
               <h1 className="mt-1 font-heading text-xl font-bold tracking-tight text-deep-blue sm:text-2xl">
-                {greeting}, {firstName}
+                {firstName ? `${greeting}, ${firstName}` : greeting}
               </h1>
               <p className="mt-1 max-w-xl text-sm leading-relaxed text-slate-500">
                 Gefactureerd, betaald en openstaand over al je facturen. Een factuur telt helemaal mee.{' '}
@@ -252,8 +251,8 @@ export default function DashboardPage() {
           />
 
           <DashboardBookkeeperOffer
-            userId={user.id}
-            email={user.email}
+            userId={user?.id}
+            email={user?.email}
             invoiceCount={userInvoices.length}
             vatApproaching={isVatReturnApproaching()}
           />

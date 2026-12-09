@@ -7,10 +7,10 @@ import { ArrowRight, Euro, FileDown, MapPin, ShieldCheck } from 'lucide-react';
 import HeroInvoice from '@/components/landing/page/HeroInvoice';
 
 const TRUST = [
-  { icon: MapPin, label: 'Gemaakt voor Nederland' },
-  { icon: ShieldCheck, label: 'Privacyvriendelijk factureren' },
+  { icon: Euro, label: '100% gratis' },
+  { icon: ShieldCheck, label: 'Geen account nodig' },
+  { icon: MapPin, label: 'Administratie in eigen beheer' },
   { icon: FileDown, label: 'PDF & UBL/XML' },
-  { icon: Euro, label: 'Geen abonnement' },
 ];
 
 const rise = (delay) => ({ animationDelay: `${delay}ms` });

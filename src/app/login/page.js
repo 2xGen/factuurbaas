@@ -5,8 +5,8 @@ import { Loader2 } from 'lucide-react';
 export const dynamic = 'force-dynamic';
 
 export const metadata = {
-  title: 'Inloggen | FactuurBaas',
-  description: 'Log in met Google om facturen op te slaan en je dashboard te bekijken.',
+  title: 'Administratie meenemen | FactuurBaas',
+  description: 'Log in om je eerder online opgeslagen administratie mee te nemen naar je eigen FactuurBaas-bestand.',
   robots: { index: false, follow: false },
 };
 

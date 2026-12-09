@@ -108,9 +108,9 @@ export default function FactuurnummerGenerator() {
             </div>
           ) : (
             <p className="mb-6 text-sm text-ink-500">
-              Heb je een FactuurBaas-account? Dan hoef je geen factuurnummers te genereren.{' '}
-              <Link href="/login?next=/create-invoice" className="font-medium text-ink underline underline-offset-2">
-                Maak gratis een account
+              In je administratiebestand hoef je geen factuurnummers te genereren.{' '}
+              <Link href="/dashboard" className="font-medium text-ink underline underline-offset-2">
+                Open je administratie
               </Link>{' '}
               — FactuurBaas houdt de nummering automatisch voor je bij.
             </p>

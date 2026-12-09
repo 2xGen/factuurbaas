@@ -13,6 +13,7 @@ import {
   quotesToExportJson,
   upsertQuote,
 } from '@/lib/quotePersistence';
+import { hasOpenAdmin, isLocalAdminEnabled, subscribeAdmin } from '@/lib/localAdmin/session';
 
 export function useUserQuotes() {
   const router = useRouter();
@@ -29,15 +30,21 @@ export function useUserQuotes() {
   }, [pathname, router]);
 
   const fetchQuotes = useCallback(async () => {
-    if (!user?.id) {
+    const local = isLocalAdminEnabled();
+    if (!user?.id && !local) {
       setIsLoadingQuotes(false);
       if (!authLoading) loginRedirect();
+      return;
+    }
+    if (!user?.id && local && !hasOpenAdmin()) {
+      setContextQuotes([]);
+      setIsLoadingQuotes(false);
       return;
     }
 
     setIsLoadingQuotes(true);
     try {
-      const data = await fetchUserQuotes(supabase, user.id);
+      const data = await fetchUserQuotes(supabase, user?.id);
       setContextQuotes(data);
     } catch (error) {
       console.error('Error fetching quotes:', error);
@@ -54,26 +61,33 @@ export function useUserQuotes() {
 
   useEffect(() => {
     if (authLoading) return;
-    if (user?.id) fetchQuotes();
+    if (user?.id || isLocalAdminEnabled()) fetchQuotes();
     else {
       setIsLoadingQuotes(false);
       loginRedirect();
     }
   }, [user, authLoading, fetchQuotes, loginRedirect]);
 
+  useEffect(() => {
+    if (!isLocalAdminEnabled()) return undefined;
+    return subscribeAdmin(() => {
+      fetchQuotes();
+    });
+  }, [fetchQuotes]);
+
   const onSaveQuote = useCallback(
     async (updatedQuote, activityDescription) => {
-      if (!user) {
+      if (!user && !isLocalAdminEnabled()) {
         toast({
-          title: 'Niet ingelogd',
-          description: 'Log in om een offerte op te slaan.',
+          title: 'Geen bestand open',
+          description: 'Open of maak een administratiebestand om een offerte te bewaren.',
           variant: 'destructive',
         });
         return null;
       }
 
       try {
-        const saved = await upsertQuote(supabase, user.id, updatedQuote, activityDescription);
+        const saved = await upsertQuote(supabase, user?.id, updatedQuote, activityDescription);
         setContextQuotes((prev) => {
           const exists = prev.some((q) => q.id === saved.id);
           if (exists) return prev.map((q) => (q.id === saved.id ? saved : q));
@@ -95,9 +109,9 @@ export function useUserQuotes() {
 
   const onDeleteQuote = useCallback(
     async (quoteId) => {
-      if (!user) return;
+      if (!user && !isLocalAdminEnabled()) return;
       try {
-        await deleteQuote(supabase, user.id, quoteId);
+        await deleteQuote(supabase, user?.id, quoteId);
         setContextQuotes((prev) => prev.filter((q) => q.id !== quoteId));
       } catch (error) {
         toast({ title: 'Fout bij verwijderen', description: error.message, variant: 'destructive' });
@@ -107,7 +121,9 @@ export function useUserQuotes() {
   );
 
   const userQuotes = useMemo(() => {
-    if (!user || !contextQuotes) return [];
+    if (!contextQuotes) return [];
+    if (isLocalAdminEnabled()) return contextQuotes;
+    if (!user) return [];
     return contextQuotes.filter((q) => q.user_id === user.id);
   }, [contextQuotes, user]);
 

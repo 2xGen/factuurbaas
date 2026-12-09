@@ -134,12 +134,11 @@ export function PageHeader({
 }) {
   const rise = (ms) => ({ animationDelay: `${ms}ms` });
   return (
-    <header className={cn('grain relative isolate bg-paper text-ink', pin ? 'overflow-visible' : 'overflow-hidden', className)}>
-      <div className="bg-ledger mask-fade-y pointer-events-none absolute inset-0 -z-10" aria-hidden />
-      <div
-        className="pointer-events-none absolute -right-40 -top-48 -z-10 h-[34rem] w-[34rem] rounded-full bg-[radial-gradient(circle,rgba(210,96,26,0.12),transparent_65%)]"
-        aria-hidden
-      />
+    <header className={cn('grain relative isolate bg-paper text-ink', pin ? 'overflow-x-clip' : 'overflow-hidden', className)}>
+      <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden>
+        <div className="bg-ledger mask-fade-y absolute inset-0" />
+        <div className="absolute -right-40 -top-48 h-[34rem] w-[34rem] rounded-full bg-[radial-gradient(circle,rgba(210,96,26,0.12),transparent_65%)]" />
+      </div>
       <div
         className={cn(
           'container mx-auto px-4 pb-16 pt-12 sm:px-6 sm:pb-20 sm:pt-16 lg:pb-24 lg:pt-20',

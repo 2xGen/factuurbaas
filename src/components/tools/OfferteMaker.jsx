@@ -99,7 +99,7 @@ export default function OfferteMaker({
                     ) : (
                       <Save className="mr-2 h-4 w-4" />
                     )}
-                    Opslaan in account
+                    Opslaan in mijn bestand
                   </Button>
                 )}
               </div>
@@ -217,10 +217,10 @@ export default function OfferteMaker({
               </p>
             )}
             <p className="pl-7 text-xs text-slate-500">
-              <Link href="/login" className="font-medium text-warm-orange hover:underline">
-                Log in
+              <Link href="/dashboard" className="font-medium text-warm-orange hover:underline">
+                Open je administratie
               </Link>{' '}
-              om gegevens in je account te bewaren en klanten te hergebruiken.
+              om gegevens in je bestand te bewaren en klanten te hergebruiken.
             </p>
           </div>
         )}
@@ -354,14 +354,7 @@ export default function OfferteMaker({
                   'Helpt ons groeien, zodat we meer gratis features kunnen maken. Je kunt dit uitzetten.'
                 ) : (
                   <>
-                    Helpt ons groeien, zodat we meer gratis features kunnen maken.{' '}
-                    <Link
-                      href="/login?next=/tools/offerte-maker/maken"
-                      className="font-medium text-warm-orange hover:underline"
-                    >
-                      Maak een gratis account
-                    </Link>{' '}
-                    om dit uit te zetten.
+                    Helpt ons groeien, zodat we meer gratis features kunnen maken.
                   </>
                 )}
               </span>

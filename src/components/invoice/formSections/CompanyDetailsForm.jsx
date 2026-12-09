@@ -175,7 +175,7 @@ const CompanyDetailsForm = ({
 
       {isLoggedIn ? (
         <div className="flex flex-col gap-3 rounded-lg border border-deep-blue/15 bg-sky-50/60 p-3 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-xs text-slate-600">Bewaar deze gegevens in je account voor volgende facturen.</p>
+          <p className="text-xs text-slate-600">Bewaar deze gegevens in je bestand voor volgende facturen.</p>
           <Button
             type="button"
             size="sm"
@@ -188,7 +188,7 @@ const CompanyDetailsForm = ({
             ) : (
               <CheckCircle2 className="mr-2 h-4 w-4" />
             )}
-            Opslaan in account
+            Opslaan in mijn bestand
           </Button>
         </div>
       ) : (
@@ -205,10 +205,10 @@ const CompanyDetailsForm = ({
             </span>
           </label>
           <p className="text-xs text-slate-500">
-            <Link href="/login?next=/create-invoice" className="font-medium text-warm-orange hover:underline">
-              Inloggen
+            <Link href="/dashboard" className="font-medium text-warm-orange hover:underline">
+              Open je administratie
             </Link>{' '}
-            om je gegevens veilig in je account te bewaren.
+            om je gegevens in je bestand te bewaren.
           </p>
         </div>
       )}

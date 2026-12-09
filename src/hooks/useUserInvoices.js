@@ -13,7 +13,7 @@ import {
   invoicesToExportJson,
   upsertInvoice,
 } from '@/lib/invoicePersistence';
-import { subscribeAdmin, isLocalAdminEnabled } from '@/lib/localAdmin/session';
+import { hasOpenAdmin, subscribeAdmin, isLocalAdminEnabled } from '@/lib/localAdmin/session';
 
 export function useUserInvoices() {
   const router = useRouter();
@@ -30,15 +30,21 @@ export function useUserInvoices() {
   }, [pathname, router]);
 
   const fetchInvoices = useCallback(async () => {
-    if (!user?.id) {
+    const local = isLocalAdminEnabled();
+    if (!user?.id && !local) {
       setIsLoadingInvoices(false);
       if (!authLoading) loginRedirect();
+      return;
+    }
+    if (!user?.id && local && !hasOpenAdmin()) {
+      setContextInvoices([]);
+      setIsLoadingInvoices(false);
       return;
     }
 
     setIsLoadingInvoices(true);
     try {
-      const data = await fetchUserInvoices(supabase, user.id);
+      const data = await fetchUserInvoices(supabase, user?.id);
       setContextInvoices(data);
     } catch (error) {
       console.error('Error fetching invoices:', error);
@@ -55,7 +61,7 @@ export function useUserInvoices() {
 
   useEffect(() => {
     if (authLoading) return;
-    if (user?.id) fetchInvoices();
+    if (user?.id || isLocalAdminEnabled()) fetchInvoices();
     else {
       setIsLoadingInvoices(false);
       loginRedirect();
@@ -65,23 +71,23 @@ export function useUserInvoices() {
   useEffect(() => {
     if (!isLocalAdminEnabled()) return undefined;
     return subscribeAdmin(() => {
-      if (user?.id) fetchInvoices();
+      fetchInvoices();
     });
-  }, [user, fetchInvoices]);
+  }, [fetchInvoices]);
 
   const onSaveInvoice = useCallback(
     async (updatedInvoice, activityDescription) => {
-      if (!user) {
+      if (!user && !isLocalAdminEnabled()) {
         toast({
-          title: 'Niet ingelogd',
-          description: 'Log in om een factuur op te slaan.',
+          title: 'Geen bestand open',
+          description: 'Open of maak een administratiebestand om een factuur te bewaren.',
           variant: 'destructive',
         });
         return;
       }
 
       try {
-        const saved = await upsertInvoice(supabase, user.id, updatedInvoice, activityDescription);
+        const saved = await upsertInvoice(supabase, user?.id, updatedInvoice, activityDescription);
         setContextInvoices((prev) => prev.map((inv) => (inv.id === saved.id ? saved : inv)));
         toast({
           title: 'Factuur bijgewerkt',
@@ -97,9 +103,9 @@ export function useUserInvoices() {
 
   const onDeleteInvoice = useCallback(
     async (invoiceId) => {
-      if (!user) return;
+      if (!user && !isLocalAdminEnabled()) return;
       try {
-        await deleteInvoice(supabase, user.id, invoiceId);
+        await deleteInvoice(supabase, user?.id, invoiceId);
         setContextInvoices((prev) => prev.filter((inv) => inv.id !== invoiceId));
       } catch (error) {
         toast({ title: 'Fout bij verwijderen', description: error.message, variant: 'destructive' });
@@ -109,7 +115,9 @@ export function useUserInvoices() {
   );
 
   const userInvoices = useMemo(() => {
-    if (!user || !contextInvoices) return [];
+    if (!contextInvoices) return [];
+    if (isLocalAdminEnabled()) return contextInvoices;
+    if (!user) return [];
     return contextInvoices.filter((inv) => inv.user_id === user.id);
   }, [contextInvoices, user]);
 

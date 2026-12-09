@@ -127,7 +127,7 @@ export default function RekenenPage() {
             </p>
             <p className="mt-2 text-sm text-slate-600">
               Op een nieuwe factuur staan je bedrijfsgegevens, logo, IBAN en het volgende
-              factuurnummer al klaar — vanuit wat jij in je account hebt gezet.
+              factuurnummer al klaar — vanuit wat jij in je bestand hebt gezet.
             </p>
             <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm font-semibold text-deep-blue">
               <Link href="/create-invoice" className="inline-flex items-center gap-1.5 hover:underline">

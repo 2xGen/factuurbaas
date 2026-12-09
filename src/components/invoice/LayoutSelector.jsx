@@ -79,8 +79,8 @@ const LayoutSelector = ({
     if (lock === 'account') {
       setShowReferralHint(false);
       toast({
-        title: 'Account nodig',
-        description: 'Maak gratis een account aan om deze stijl te gebruiken.',
+        title: 'Administratie nodig',
+        description: 'Open je administratiebestand om deze stijl te gebruiken.',
       });
       return;
     }
@@ -126,9 +126,9 @@ const LayoutSelector = ({
             )}
             {!isLoggedIn ? (
               <p className="text-xs text-slate-500">
-                Meer stijlen beschikbaar met een{' '}
-                <Link href="/login" className="font-semibold text-warm-orange hover:underline">
-                  gratis account
+                Meer stijlen zitten in je{' '}
+                <Link href="/dashboard" className="font-semibold text-warm-orange hover:underline">
+                  administratiebestand
                 </Link>
               </p>
             ) : !premiumUnlocked ? (
@@ -164,7 +164,7 @@ const LayoutSelector = ({
               )}
               aria-label={
                 lock === 'account'
-                  ? `${option.name} — maak gratis een account aan`
+                  ? `${option.name} — open je administratiebestand`
                   : lock === 'referrals'
                     ? `${option.name} — gelocked tot ${referralLabel(REFERRAL_UNLOCK_GOAL)}`
                     : `Selecteer ${option.name} layout`

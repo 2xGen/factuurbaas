@@ -48,8 +48,6 @@ export default function FacturenPage() {
     );
   }
 
-  if (!user && !authLoading) return null;
-
   const togglePaidStatus = (invoice) => {
     if (!invoice) return;
     if (invoice.status === 'paid') {

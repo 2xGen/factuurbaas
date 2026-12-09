@@ -19,7 +19,7 @@ export default function SeoIndexSection() {
               factuur direct als PDF of UBL/XML. Geen account. Geen abonnement.
             </p>
             <p className="mt-2">
-              Met een gratis account beheer je facturen en offertes in je eigen administratiebestand, en houd je bij
+              In je administratiebestand beheer je facturen en offertes, en houd je bij
               welke betaald zijn en wat nog openstaat.
             </p>
           </div>

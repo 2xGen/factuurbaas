@@ -104,7 +104,7 @@ const InvoiceSidebar = ({ invoice, previewRef, onSave, isSaving, isLoggedIn, onI
               ) : (
                 <Save className="mr-2 h-4 w-4" />
               )}
-              Opslaan in mijn account
+              Opslaan in mijn bestand
             </Button>
           )
         ) : (
@@ -121,16 +121,15 @@ const InvoiceSidebar = ({ invoice, previewRef, onSave, isSaving, isLoggedIn, onI
                 ) : (
                   <Save className="mr-2 h-4 w-4" />
                 )}
-                Opslaan in mijn account
+                Opslaan in mijn bestand
               </Button>
             )}
             <div className="rounded-lg border border-slate-100 bg-slate-50 px-3 py-3 text-xs leading-relaxed text-slate-600">
-              <p className="font-semibold text-deep-blue">Gratis account — handig voor:</p>
+              <p className="font-semibold text-deep-blue">In je administratiebestand:</p>
               <ul className="mt-1.5 list-disc space-y-0.5 pl-4">
                 <li>Facturen later terugvinden</li>
                 <li>Bedrijfs- en klantgegevens bewaren</li>
                 <li>Openstaande betalingen bijhouden</li>
-                <li>FactuurBaas-vermelding uitzetten</li>
               </ul>
             </div>
           </>

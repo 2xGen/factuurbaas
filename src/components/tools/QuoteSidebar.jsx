@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useState, useCallback } from 'react';
-import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import {
@@ -81,8 +80,6 @@ export default function QuoteSidebar({
     router.push('/create-invoice');
   };
 
-  const loginHref = `/login?next=${encodeURIComponent('/tools/offerte-maker/maken')}`;
-
   return (
     <>
       <div className="space-y-5 self-start rounded-xl border border-gray-200 bg-white p-5 shadow-xl lg:sticky lg:top-6 sm:p-6">
@@ -142,24 +139,34 @@ export default function QuoteSidebar({
                 ) : (
                   <Save className="mr-2 h-4 w-4" />
                 )}
-                Opslaan in mijn account
+                Opslaan in mijn bestand
               </Button>
             )
           ) : (
-            <div className="rounded-lg border border-slate-100 bg-slate-50 px-3 py-3 text-xs leading-relaxed text-slate-600">
-              <p className="font-semibold text-deep-blue">Gratis account — handig voor:</p>
-              <ul className="mt-1.5 list-disc space-y-0.5 pl-4">
-                <li>Offertes later terugvinden</li>
-                <li>Omzetten naar factuur</li>
-                <li>FactuurBaas-vermelding uitzetten</li>
-              </ul>
-              <Link
-                href={loginHref}
-                className="mt-2 inline-block font-medium text-warm-orange hover:underline"
-              >
-                Log in om op te slaan →
-              </Link>
-            </div>
+            <>
+              {onSave && (
+                <Button
+                  variant="outline"
+                  className="h-11 w-full border-deep-blue/20 font-semibold text-deep-blue hover:bg-deep-blue/5"
+                  onClick={() => onSave('Offerte opgeslagen')}
+                  disabled={isSaving}
+                >
+                  {isSaving ? (
+                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  ) : (
+                    <Save className="mr-2 h-4 w-4" />
+                  )}
+                  Opslaan in mijn bestand
+                </Button>
+              )}
+              <div className="rounded-lg border border-slate-100 bg-slate-50 px-3 py-3 text-xs leading-relaxed text-slate-600">
+                <p className="font-semibold text-deep-blue">In je administratiebestand:</p>
+                <ul className="mt-1.5 list-disc space-y-0.5 pl-4">
+                  <li>Offertes later terugvinden</li>
+                  <li>Omzetten naar factuur</li>
+                </ul>
+              </div>
+            </>
           )}
 
           <Button

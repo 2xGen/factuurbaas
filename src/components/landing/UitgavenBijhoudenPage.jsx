@@ -212,7 +212,7 @@ export default function UitgavenBijhoudenPage() {
 
       <PageHeader
         breadcrumbs={[{ name: 'Home', href: '/' }, { name: 'Uitgaven bijhouden' }]}
-        eyebrow="Gratis met account"
+        eyebrow="In je eigen bestand"
         eyebrowIcon={Receipt}
         title={
           <>
@@ -222,7 +222,7 @@ export default function UitgavenBijhoudenPage() {
         lead={
           <p>
             Registreer zakelijke kosten, houd btw op uitgaven bij en zie wat er overblijft van je
-            omzet. Gratis met een FactuurBaas-account.
+            omzet. Gratis, in je eigen administratiebestand.
           </p>
         }
       >
@@ -231,7 +231,7 @@ export default function UitgavenBijhoudenPage() {
             'Kosten & btw registreren',
             'Terugkerende lasten',
             'Resultaat naast facturen',
-            'Gratis account',
+            'In je bestand',
           ]}
         />
         <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">

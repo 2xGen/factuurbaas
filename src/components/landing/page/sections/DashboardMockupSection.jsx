@@ -209,7 +209,7 @@ export default function DashboardMockupSection() {
         <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-end lg:gap-16">
           <Reveal>
             <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-ember-100/70">
-              Met een gratis account
+              Zonder account
             </p>
             <h2 className="mt-5 font-display text-[2.4rem] font-normal leading-[1.02] tracking-[-0.03em] sm:text-5xl lg:text-[3.5rem]">
               Al je facturen.
@@ -219,7 +219,7 @@ export default function DashboardMockupSection() {
           </Reveal>
           <Reveal delay={0.1}>
             <p className="max-w-md text-base leading-relaxed text-white/65 sm:text-lg lg:ml-auto">
-              Met een gratis account beheer je facturen, klanten en betalingen vanuit één overzicht. Je bewaart ze
+              Beheer facturen, klanten en betalingen vanuit één overzicht. Je bewaart ze
               in je eigen FactuurBaas-bestand, niet op onze servers.
             </p>
             <ul className="mt-5 flex flex-wrap gap-2 text-[13px] text-white/80 lg:justify-end">

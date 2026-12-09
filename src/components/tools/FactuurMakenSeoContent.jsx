@@ -138,10 +138,9 @@ export default function FactuurMakenSeoContent() {
           boekhoudprogramma werkt.
         </p>
         <p>
-          Wil je je facturen bewaren en later opnieuw bekijken? Dan kun je{' '}
-          <Link href="/login?next=/create-invoice">gratis een account aanmaken</Link>. Met een
-          account kun je je administratie makkelijker bijhouden en heb je toegang tot extra functies
-          van FactuurBaas.
+          Wil je je facturen bewaren en later opnieuw bekijken? Open dan je{' '}
+          <Link href="/dashboard">administratiebestand</Link>. Daarin houd je facturen, klanten en
+          betalingen bij, zonder account.
         </p>
       </section>
 
@@ -329,11 +328,11 @@ export default function FactuurMakenSeoContent() {
           btw-overzicht bijhouden.
         </p>
         <p>
-          Daarom kun je binnen FactuurBaas niet alleen losse facturen maken, maar je facturen ook
-          bewaren en beheren met een gratis account. Zo hoef je niet voor iedere nieuwe factuur
+          Daarom kun je binnen FactuurBaas niet alleen losse facturen maken, maar ze ook
+          bewaren in je eigen administratiebestand. Zo hoef je niet voor iedere nieuwe factuur
           opnieuw een document in Word of Excel te maken.
         </p>
-        <Cta href="/login?next=/dashboard" label="Maak gratis een account aan" />
+        <Cta href="/dashboard" label="Open je administratie" />
       </section>
 
       <section>

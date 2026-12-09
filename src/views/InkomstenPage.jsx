@@ -11,6 +11,7 @@ import RowActionsMenu from '@/components/shared/RowActionsMenu';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/components/ui/use-toast';
 import { useAuth } from '@/contexts/SupabaseAuthContext';
+import { isLocalAdminEnabled } from '@/lib/localAdmin/session';
 import { supabase } from '@/lib/customSupabaseClient';
 import { formatEuro } from '@/lib/dashboardCockpit';
 import {
@@ -42,13 +43,13 @@ export default function InkomstenPage() {
   const [isSaving, setIsSaving] = useState(false);
 
   const load = useCallback(async () => {
-    if (!user?.id) {
+    if (!user?.id && !isLocalAdminEnabled()) {
       setIsLoading(false);
       return;
     }
     setIsLoading(true);
     try {
-      setIncomes(await fetchUserIncomes(supabase, user.id));
+      setIncomes(await fetchUserIncomes(supabase, user?.id));
     } catch (error) {
       toast({
         title: 'Fout bij laden inkomsten',
@@ -63,12 +64,12 @@ export default function InkomstenPage() {
 
   useEffect(() => {
     if (authLoading) return;
-    if (user?.id) load();
+    if (user?.id || isLocalAdminEnabled()) load();
     else setIsLoading(false);
   }, [user, authLoading, load]);
 
   useEffect(() => {
-    if (!user?.id) return;
+    if (!user?.id && !isLocalAdminEnabled()) return;
     if (peekMoneyPrefill()?.kind !== 'income') return;
     const prefill = consumeMoneyPrefill();
     if (prefill?.kind !== 'income') return;
@@ -97,10 +98,10 @@ export default function InkomstenPage() {
   }, [incomes, searchTerm]);
 
   const handleSave = async (form) => {
-    if (!user) return;
+    if (!user && !isLocalAdminEnabled()) return;
     setIsSaving(true);
     try {
-      const saved = await upsertIncome(supabase, user.id, form);
+      const saved = await upsertIncome(supabase, user?.id, form);
       setIncomes((prev) => {
         const without = prev.filter((item) => item.id !== saved.id);
         return [saved, ...without].sort((a, b) =>
@@ -123,10 +124,10 @@ export default function InkomstenPage() {
   };
 
   const handleDelete = async (item) => {
-    if (!user) return;
+    if (!user && !isLocalAdminEnabled()) return;
     if (!window.confirm(`Inkomst “${item.description}” verwijderen?`)) return;
     try {
-      await deleteIncome(supabase, user.id, item.id);
+      await deleteIncome(supabase, user?.id, item.id);
       setIncomes((prev) => prev.filter((row) => row.id !== item.id));
       toast({ title: 'Inkomst verwijderd' });
     } catch (error) {
@@ -146,8 +147,6 @@ export default function InkomstenPage() {
       </div>
     );
   }
-
-  if (!user && !authLoading) return null;
 
   return (
     <div className="bg-[#f6f4f1]">
@@ -217,7 +216,7 @@ export default function InkomstenPage() {
                 </div>
               </div>
               <DashboardBookkeeperOffer
-                userId={user.id}
+                userId={user?.id}
                 email={user.email}
                 eligible
                 forceVat

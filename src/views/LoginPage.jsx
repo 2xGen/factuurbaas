@@ -7,7 +7,6 @@ import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/contexts/SupabaseAuthContext';
 import PrivacyConsentCheckbox from '@/components/auth/PrivacyConsentCheckbox';
-import NewsletterOptInCheckbox from '@/components/auth/NewsletterOptInCheckbox';
 import { markPrivacyConsentPending } from '@/lib/privacyConsent';
 import { completeAuthSideEffects } from '@/lib/authSideEffects';
 import { recordReferralVisitOnce, storeReferralCode } from '@/lib/referral';
@@ -40,57 +39,6 @@ function GoogleIcon({ className }) {
 
 const inputClassName =
   'h-12 w-full rounded-xl border border-ink/15 bg-white px-4 text-[15px] text-ink transition placeholder:text-ink-400 hover:border-ink/25 focus:border-ink/40 focus:outline-none focus:ring-0 focus-visible:ring-2 focus-visible:ring-ember focus-visible:ring-offset-1 disabled:bg-paper-100 disabled:text-ink-400';
-
-const MOCK_INVOICES = [
-  { number: '2026-014', client: 'Studio Noord', amount: '€ 1.250', status: 'Betaald', tone: 'paid' },
-  { number: '2026-015', client: 'Van Dijk Advies', amount: '€ 980', status: 'Open', tone: 'open' },
-  { number: '2026-013', client: 'Klant BV', amount: '€ 520', status: 'Te laat', tone: 'late' },
-];
-
-const STATUS_TONES = {
-  paid: 'bg-emerald-50 text-emerald-700 ring-emerald-600/15',
-  open: 'bg-amber-50 text-amber-700 ring-amber-600/15',
-  late: 'bg-rose-50 text-rose-700 ring-rose-600/15',
-};
-
-function DashboardSnippet() {
-  return (
-    <div className="relative w-full max-w-md" aria-hidden>
-      <div className="rounded-2xl bg-white p-5 text-ink shadow-window">
-        <div className="flex items-baseline justify-between gap-4">
-          <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-400">Oktober</p>
-          <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-400">factuurbaas.nl/dashboard</p>
-        </div>
-        <div className="mt-4 grid grid-cols-2 gap-3">
-          <div className="rounded-xl bg-ink p-4 text-white">
-            <p className="text-xs text-white/70">Je hield over</p>
-            <p className="mt-2 font-display text-[1.65rem] leading-none tabular">€ 5.280</p>
-          </div>
-          <div className="rounded-xl border border-ink/[0.07] bg-paper-50 p-4">
-            <p className="text-xs text-ink-500">Moet je nog ontvangen</p>
-            <p className="mt-2 font-display text-[1.65rem] leading-none tabular">€ 2.750</p>
-          </div>
-        </div>
-        <ul className="mt-4 divide-y divide-ink/[0.06] rounded-xl border border-ink/[0.07] text-[13px]">
-          {MOCK_INVOICES.map((inv) => (
-            <li key={inv.number} className="grid grid-cols-[1fr_auto_auto] items-center gap-3 px-3.5 py-2.5">
-              <span className="min-w-0">
-                <span className="block truncate font-medium">{inv.client}</span>
-                <span className="block font-mono text-[10px] text-ink-400">#{inv.number}</span>
-              </span>
-              <span className="tabular">{inv.amount}</span>
-              <span
-                className={`inline-flex w-[4.25rem] justify-center rounded-full px-2 py-0.5 text-[11px] font-medium ring-1 ring-inset ${STATUS_TONES[inv.tone]}`}
-              >
-                {inv.status}
-              </span>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </div>
-  );
-}
 
 function AuthField({
   id,
@@ -131,15 +79,13 @@ export default function LoginPage() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { toast } = useToast();
-  const { user, loading, signInWithGoogle, signIn, signUp } = useAuth();
+  const { user, loading, signInWithGoogle, signIn } = useAuth();
   const [showEmailForm, setShowEmailForm] = useState(false);
-  const [mode, setMode] = useState('login'); // 'login' | 'signup'
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [privacyAccepted, setPrivacyAccepted] = useState(false);
-  const [newsletterOptIn, setNewsletterOptIn] = useState(false);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [confirmPassword, setConfirmPassword] = useState('');
+  const [resetSent, setResetSent] = useState(false);
 
   const next = searchParams.get('next') || '/dashboard';
   const safeNext = next.startsWith('/') ? next : '/dashboard';
@@ -153,10 +99,19 @@ export default function LoginPage() {
   }, [searchParams]);
 
   useEffect(() => {
-    if (!loading && user) {
-      router.replace(safeNext);
+    if (loading || !user) return;
+    const created = new Date(user.created_at || 0).getTime();
+    if (Number.isFinite(created) && Date.now() - created < 2 * 60 * 1000) {
+      void supabase.auth.signOut();
+      toast({
+        title: 'Nieuwe accounts zijn gesloten',
+        description: 'Begin direct met een administratiebestand. Inloggen is alleen voor bestaande accounts.',
+        variant: 'destructive',
+      });
+      return;
     }
-  }, [loading, user, router, safeNext]);
+    router.replace(safeNext);
+  }, [loading, user, router, safeNext, toast]);
 
   const requirePrivacy = () => {
     if (privacyAccepted) return true;
@@ -168,10 +123,38 @@ export default function LoginPage() {
     return false;
   };
 
+  const handleReset = async () => {
+    const trimmedEmail = email.trim();
+    if (!trimmedEmail) {
+      toast({
+        title: 'E-mail nodig',
+        description: 'Vul het e-mailadres van je bestaande account in.',
+        variant: 'destructive',
+      });
+      return;
+    }
+    setIsSubmitting(true);
+    try {
+      const redirectTo = `${window.location.origin}/wachtwoord-wijzigen`;
+      const { error } = await supabase.auth.resetPasswordForEmail(trimmedEmail, { redirectTo });
+      if (error) {
+        toast({
+          title: 'Resetmail niet verstuurd',
+          description: error.message,
+          variant: 'destructive',
+        });
+        return;
+      }
+      setResetSent(true);
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
   const handleGoogle = async () => {
     if (!requirePrivacy()) return;
     setIsSubmitting(true);
-    markPrivacyConsentPending({ newsletterOptIn });
+    markPrivacyConsentPending({ newsletterOptIn: false });
     await signInWithGoogle(safeNext);
     setIsSubmitting(false);
   };
@@ -190,54 +173,10 @@ export default function LoginPage() {
       return;
     }
 
-    if (mode === 'signup') {
-      if (password.length < 6) {
-        toast({
-          title: 'Wachtwoord te kort',
-          description: 'Kies een wachtwoord van minimaal 6 tekens.',
-          variant: 'destructive',
-        });
-        return;
-      }
-      if (password !== confirmPassword) {
-        toast({
-          title: 'Wachtwoorden komen niet overeen',
-          description: 'Check je wachtwoord en probeer opnieuw.',
-          variant: 'destructive',
-        });
-        return;
-      }
-    }
-
     setIsSubmitting(true);
-    markPrivacyConsentPending({ newsletterOptIn });
+    markPrivacyConsentPending({ newsletterOptIn: false });
 
     try {
-      if (mode === 'signup') {
-        const { error, needsEmailConfirmation } = await signUp(trimmedEmail, password, safeNext);
-        if (error) return;
-
-        if (needsEmailConfirmation) {
-          toast({
-            title: 'Bevestig je e-mail',
-            description:
-              'We hebben een bevestigingslink gestuurd. Open die om je account te activeren, daarna kun je inloggen.',
-          });
-          setMode('login');
-          setPassword('');
-          setConfirmPassword('');
-          return;
-        }
-
-        await completeAuthSideEffects();
-        toast({
-          title: 'Account aangemaakt',
-          description: 'Welkom bij FactuurBaas.',
-        });
-        router.replace(safeNext);
-        return;
-      }
-
       const { error } = await signIn(trimmedEmail, password);
       if (error) return;
 
@@ -283,11 +222,14 @@ export default function LoginPage() {
                 FactuurBaas.nl
               </Link>
               <h2 className="mt-6 font-display text-[2rem] font-normal leading-[1.08] tracking-[-0.03em] text-ink sm:text-[2.3rem]">
-                Inloggen of account maken
+                Neem je administratie mee
               </h2>
               <p className="mt-3 text-[15px] leading-relaxed text-ink-500">
-                Sla facturen veilig op en bekijk je administratie in één overzicht. Gratis met Google of
-                met e-mail en wachtwoord.
+                Heb je eerder een account aangemaakt bij FactuurBaas? Log in om je online administratie mee te nemen naar je eigen FactuurBaas-bestand.
+              </p>
+              <p className="mt-4 text-sm font-medium text-ink">Beschikbaar t/m 28 februari 2027</p>
+              <p className="mt-1 text-sm leading-relaxed text-ink-500">
+                Daarna wordt de eerder online opgeslagen administratie verwijderd.
               </p>
             </div>
 
@@ -296,11 +238,6 @@ export default function LoginPage() {
             <PrivacyConsentCheckbox
               checked={privacyAccepted}
               onCheckedChange={setPrivacyAccepted}
-              disabled={busy}
-            />
-            <NewsletterOptInCheckbox
-              checked={newsletterOptIn}
-              onCheckedChange={setNewsletterOptIn}
               disabled={busy}
             />
           </div>
@@ -325,7 +262,7 @@ export default function LoginPage() {
             disabled={busy}
             className="mx-auto block rounded text-center text-sm font-medium text-ink underline decoration-ink/20 underline-offset-[6px] transition-colors hover:decoration-ember focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember focus-visible:ring-offset-2 disabled:opacity-60"
           >
-            of met e-mail?
+            Inloggen met e-mail
           </button>
         ) : (
           <div className="space-y-4">
@@ -336,35 +273,6 @@ export default function LoginPage() {
               <div className="relative flex justify-center font-mono text-[11px] uppercase tracking-[0.16em]">
                 <span className="bg-white px-3 text-ink-400">of met e-mail</span>
               </div>
-            </div>
-
-            <div className="grid grid-cols-2 gap-1 rounded-full bg-paper-200/70 p-1">
-              <button
-                type="button"
-                onClick={() => setMode('login')}
-                disabled={busy}
-                aria-pressed={mode === 'login'}
-                className={`h-10 rounded-full px-3 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember ${
-                  mode === 'login'
-                    ? 'bg-white text-ink shadow-[0_1px_2px_rgba(10,42,77,0.12)]'
-                    : 'text-ink-500 hover:text-ink'
-                }`}
-              >
-                Inloggen
-              </button>
-              <button
-                type="button"
-                onClick={() => setMode('signup')}
-                disabled={busy}
-                aria-pressed={mode === 'signup'}
-                className={`h-10 rounded-full px-3 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ember ${
-                  mode === 'signup'
-                    ? 'bg-white text-ink shadow-[0_1px_2px_rgba(10,42,77,0.12)]'
-                    : 'text-ink-500 hover:text-ink'
-                }`}
-              >
-                Account maken
-              </button>
             </div>
 
             <form onSubmit={handleEmailSubmit} className="space-y-4" autoComplete="off">
@@ -388,30 +296,11 @@ export default function LoginPage() {
                 autoComplete="new-password"
                 placeholder="Minimaal 6 tekens"
               />
-              {mode === 'signup' && (
-                <AuthField
-                  id="fb-login-confirm-password"
-                  label="Bevestig wachtwoord"
-                  type="password"
-                  value={confirmPassword}
-                  onChange={(e) => setConfirmPassword(e.target.value)}
-                  disabled={busy}
-                  autoComplete="new-password"
-                  placeholder="Herhaal je wachtwoord"
-                />
-              )}
-
               <div className="space-y-3 rounded-xl bg-paper-50 p-4 ring-1 ring-inset ring-ink/[0.06]">
                 <PrivacyConsentCheckbox
                   id="privacy-consent-email"
                   checked={privacyAccepted}
                   onCheckedChange={setPrivacyAccepted}
-                  disabled={busy}
-                />
-                <NewsletterOptInCheckbox
-                  id="newsletter-opt-in-email"
-                  checked={newsletterOptIn}
-                  onCheckedChange={setNewsletterOptIn}
                   disabled={busy}
                 />
               </div>
@@ -422,28 +311,31 @@ export default function LoginPage() {
                 className="h-12 w-full rounded-full bg-ink text-[15px] font-medium text-white shadow-[0_1px_2px_rgba(6,26,48,0.2),0_8px_20px_-8px_rgba(6,26,48,0.5)] hover:bg-ink-950 hover:opacity-100 focus-visible:ring-ember"
                 disabled={busy || !privacyAccepted}
               >
-                {isSubmitting ? (
-                  <Loader2 className="h-5 w-5 animate-spin" />
-                ) : mode === 'signup' ? (
-                  'Account aanmaken'
-                ) : (
-                  'Inloggen met e-mail'
-                )}
+                {isSubmitting ? <Loader2 className="h-5 w-5 animate-spin" /> : 'Inloggen met e-mail'}
               </Button>
             </form>
 
-            {mode === 'signup' && (
+            <button
+              type="button"
+              onClick={handleReset}
+              disabled={busy}
+              className="mx-auto block text-center text-sm text-ink-500 underline decoration-ink/20 underline-offset-4 hover:text-ink"
+            >
+              Wachtwoord vergeten
+            </button>
+            {resetSent ? (
               <p className="text-center text-xs leading-relaxed text-ink-400">
-                Na het aanmaken sturen we een bevestigingsmail. Pas daarna kun je inloggen.
+                Als dit adres een account heeft, sturen we een mail om een nieuw wachtwoord te kiezen.
               </p>
-            )}
-            <p className="text-center text-xs leading-relaxed text-ink-400">
-              <Link href="/administratiebestand" className="underline decoration-ink/20 underline-offset-4 hover:text-ink">
-                Hoe werkt mijn administratiebestand?
-              </Link>
-            </p>
+            ) : null}
           </div>
         )}
+            <p className="text-center text-sm leading-relaxed text-ink-500">
+              Geen oud account? Je hebt er geen nodig.{' '}
+              <Link href="/dashboard" className="font-medium text-ink underline decoration-ink/20 underline-offset-4 hover:decoration-ember">
+                Begin zonder account
+              </Link>
+            </p>
           </motion.div>
         </div>
       </section>
@@ -458,10 +350,10 @@ export default function LoginPage() {
         <div className="motion-safe:animate-rise">
           <img src="/crown-favicon.svg" alt="" aria-hidden className="h-9 w-9" />
           <p className="mt-8 max-w-[16ch] font-display text-[2.6rem] font-normal leading-[1.04] tracking-[-0.03em] xl:text-[3.1rem]">
-            Maak een gratis account. Houd je gegevens in <em className="text-ember-100">eigen beheer</em>.
+            Onze software. Jouw administratie, in <em className="text-ember-100">eigen beheer</em>.
           </p>
           <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.18em] text-white/55">
-            Gratis met Google of met e-mail en wachtwoord
+            Beschikbaar t/m 28 februari 2027
           </p>
           <p className="mt-4 text-sm text-white/70">
             <Link href="/administratiebestand" className="underline decoration-white/30 underline-offset-4 hover:text-white">
@@ -470,9 +362,6 @@ export default function LoginPage() {
           </p>
         </div>
 
-        <div className="mt-12 motion-safe:animate-rise" style={{ animationDelay: '160ms' }}>
-          <DashboardSnippet />
-        </div>
       </aside>
     </div>
   );

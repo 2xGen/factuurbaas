@@ -1,6 +1,6 @@
 export const UITGAVEN_PRODUCT_PATH = '/uitgaven-bijhouden';
 export const UITGAVEN_APP_PATH = '/uitgaven';
-export const UITGAVEN_SIGNUP_HREF = '/login?next=/uitgaven';
+export const UITGAVEN_SIGNUP_HREF = '/dashboard';
 export const UITGAVEN_BLOG_PATH = '/blogs/zakelijke-uitgaven-bijhouden-zzp';
 
 export const UITGAVEN_BENEFITS = [

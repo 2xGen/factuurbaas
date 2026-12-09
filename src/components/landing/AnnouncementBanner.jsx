@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { X } from 'lucide-react';
 import { HOME_ANNOUNCEMENT, SHOW_HOME_ANNOUNCEMENT } from '@/lib/homeAnnouncement';
 
-const DISMISS_KEY = 'fb_home_announcement_dismissed';
+const DISMISS_KEY = 'fb_home_announcement_positioning';
 
 export default function AnnouncementBanner({ onVisibilityChange }) {
   const [dismissed, setDismissed] = useState(false);

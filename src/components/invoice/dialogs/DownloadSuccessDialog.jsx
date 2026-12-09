@@ -50,23 +50,21 @@ export default function DownloadSuccessDialog({
         <div className="min-h-0 flex-1 space-y-5 overflow-y-auto overscroll-contain pr-1">
           <p className="text-sm leading-relaxed text-slate-600">
             {wasSavedToAccount
-              ? 'Je factuur is gedownload als PDF en staat in je account.'
+              ? 'Je factuur is gedownload als PDF en staat in je bestand.'
               : 'Je factuur is gedownload als PDF.'}
             {wasSavedToAccount ? (
               <>
                 {' '}
                 <Link href="/dashboard" onClick={onClose} className="inline-flex items-center font-semibold text-deep-blue hover:underline">
                   <LayoutDashboard className="mr-1 h-3.5 w-3.5" />
-                  Naar dashboard
+                  Naar je administratie
                 </Link>
               </>
-            ) : isLoggedIn ? (
+            ) : (
               <>
                 {' '}
-                Klik op <strong>Opslaan in mijn account</strong> zodat hij in je dashboard verschijnt.
+                Klik op <strong>Opslaan in mijn bestand</strong> zodat je hem later terugvindt.
               </>
-            ) : (
-              ' Sla hem op in je account als je hem later terug wilt vinden.'
             )}
           </p>
 

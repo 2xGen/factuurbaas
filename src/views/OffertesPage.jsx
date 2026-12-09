@@ -74,8 +74,6 @@ export default function OffertesPage() {
     );
   }
 
-  if (!user && !authLoading) return null;
-
   const handleSetStatus = (quote, status) => {
     if (quote.status === 'converted') return;
     onSaveQuote(

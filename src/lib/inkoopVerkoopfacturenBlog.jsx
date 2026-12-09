@@ -262,7 +262,7 @@ export const inkoopVerkoopfacturenArticle = {
       <p>Zo voorkom je dat de betaling opnieuw als omzet wordt geregistreerd.</p>
 
       <h3>Verkoopfacturen bijhouden met FactuurBaas</h3>
-      <p>Met FactuurBaas kun je verkoopfacturen maken, bewaren in je account en de betalingsstatus bijhouden.</p>
+      <p>Met FactuurBaas kun je verkoopfacturen maken, bewaren in je bestand en de betalingsstatus bijhouden.</p>
       <p>Dat helpt je om te zien welke facturen al zijn betaald en welke bedragen nog openstaan.</p>
       <Cta href="/create-invoice" label="Maak en beheer gratis je facturen" />
 

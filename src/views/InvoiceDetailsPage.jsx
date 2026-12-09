@@ -8,6 +8,7 @@ import AuthModal from '@/components/invoice/dialogs/AuthModal';
 import { useInvoiceFormManagement } from '@/hooks/useInvoiceFormManagement';
 import { useAuth } from '@/contexts/SupabaseAuthContext';
 import { supabase } from '@/lib/customSupabaseClient';
+import { isLocalAdminEnabled } from '@/lib/localAdmin/session';
 import {
   fetchInvoiceById,
   isPersistedInvoiceId,
@@ -78,7 +79,7 @@ function InvoiceDetailsInner() {
       if (!profileHasCompanyData(profile)) {
         toast({
           title: 'Geen bedrijfsgegevens in profiel',
-          description: 'Vul eerst je bedrijfsgegevens in of sla ze op via “Opslaan in account”.',
+          description: 'Vul eerst je bedrijfsgegevens in of sla ze op via “Opslaan in mijn bestand”.',
           variant: 'destructive',
         });
         return;
@@ -124,12 +125,12 @@ function InvoiceDetailsInner() {
         setInvoice((prev) => ({ ...prev, logo: logoUrl || prev.logo }));
       }
       toast({
-        title: 'Opgeslagen in je account',
-        description: 'Je bedrijfsgegevens staan nu in je profiel voor volgende facturen.',
+        title: 'Opgeslagen in je bestand',
+        description: 'Je bedrijfsgegevens staan klaar voor volgende facturen.',
       });
     } catch (err) {
       toast({
-        title: 'Opslaan in account mislukt',
+        title: 'Opslaan in je bestand mislukt',
         description: err.message || 'Probeer het opnieuw.',
         variant: 'destructive',
       });
@@ -145,7 +146,7 @@ function InvoiceDetailsInner() {
       if (!invoiceIdParam || !isPersistedInvoiceId(invoiceIdParam)) return;
       if (authLoading) return;
 
-      if (!user) {
+      if (!user && !isLocalAdminEnabled()) {
         setAuthModalOpen(true);
         return;
       }
@@ -153,7 +154,7 @@ function InvoiceDetailsInner() {
       setIsLoadingRemote(true);
       setLoadError(null);
       try {
-        const remote = await fetchInvoiceById(supabase, user.id, invoiceIdParam);
+        const remote = await fetchInvoiceById(supabase, user?.id, invoiceIdParam);
         if (cancelled) return;
         if (!remote) {
           setLoadError('Factuur niet gevonden of geen toegang.');
@@ -184,7 +185,7 @@ function InvoiceDetailsInner() {
       if (!fromIdParam || !isPersistedInvoiceId(fromIdParam)) return;
       if (authLoading) return;
 
-      if (!user) {
+      if (!user && !isLocalAdminEnabled()) {
         setAuthModalOpen(true);
         return;
       }
@@ -192,7 +193,7 @@ function InvoiceDetailsInner() {
       setIsLoadingRemote(true);
       setLoadError(null);
       try {
-        const remote = await fetchInvoiceById(supabase, user.id, fromIdParam);
+        const remote = await fetchInvoiceById(supabase, user?.id, fromIdParam);
         if (cancelled) return;
         if (!remote) {
           setLoadError('Bronfactuur niet gevonden of geen toegang.');
@@ -229,13 +230,13 @@ function InvoiceDetailsInner() {
       if (!clientIdParam || !isPersistedClientId(clientIdParam)) return;
       if (authLoading) return;
 
-      if (!user) {
+      if (!user && !isLocalAdminEnabled()) {
         setAuthModalOpen(true);
         return;
       }
 
       try {
-        const client = await fetchClientById(supabase, user.id, clientIdParam);
+        const client = await fetchClientById(supabase, user?.id, clientIdParam);
         if (cancelled || !client) return;
         const details = clientToReceiverDetails(client);
         setInvoice((prev) => ({
@@ -261,7 +262,7 @@ function InvoiceDetailsInner() {
   }, [clientIdParam, invoiceIdParam, fromIdParam, user, authLoading, setInvoice, toast]);
 
   const handleSave = useCallback(async () => {
-    if (!user) {
+    if (!user && !isLocalAdminEnabled()) {
       setAuthModalOpen(true);
       return false;
     }
@@ -271,7 +272,7 @@ function InvoiceDetailsInner() {
       const status = invoice.status === 'concept' ? 'pending' : invoice.status;
       const saved = await upsertInvoice(
         supabase,
-        user.id,
+        user?.id,
         { ...invoice, status },
         isPersistedInvoiceId(invoice.id) ? 'Factuur bijgewerkt' : 'Factuur opgeslagen'
       );

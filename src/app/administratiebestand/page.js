@@ -398,11 +398,11 @@ export default function AdministratiebestandPage() {
           </>
         }
         text="Onze software. Jouw gegevens. Jouw keuze."
-        primary={{ href: '/login?next=/dashboard', label: 'Gratis aan de slag' }}
+        primary={{ href: '/dashboard', label: 'Open je administratie' }}
         note={
           <>
             <Link href="/create-invoice" className="underline decoration-white/30 underline-offset-4 hover:text-white">
-              Liever zonder account? Maak direct een gratis factuur.
+              Maak gratis een factuur
             </Link>
           </>
         }

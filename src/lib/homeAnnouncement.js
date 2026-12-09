@@ -3,5 +3,5 @@ export const SHOW_HOME_ANNOUNCEMENT = true;
 
 export const HOME_ANNOUNCEMENT = {
   href: '/administratiebestand',
-  text: 'FactuurBaas is weer een stapje veiliger. Ontdek hoe jij de controle houdt over je administratie.',
+  text: 'Onze software. Jouw administratie. Gratis factureren, zonder je administratie uit handen te geven.',
 };

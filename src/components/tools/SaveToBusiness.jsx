@@ -14,8 +14,8 @@ export default function SaveToBusiness({ children, hint = 'Bewaar dit in Factuur
   if (!user) {
     return (
       <p className="text-center text-xs text-white/55">
-        <Link href="/login" className="underline underline-offset-2 hover:text-white">
-          Maak een gratis account
+        <Link href="/dashboard" className="underline underline-offset-2 hover:text-white">
+          Open je administratie
         </Link>{' '}
         om {hint.toLowerCase()}.
       </p>

@@ -24,6 +24,7 @@ import {
 } from '@/lib/clientPersistence';
 import { fetchUserInvoices } from '@/lib/invoicePersistence';
 import { formatAveragePaymentDays, getClientPaymentStats } from '@/lib/paymentTerms';
+import { isLocalAdminEnabled } from '@/lib/localAdmin/session';
 
 export default function KlantenPage() {
   const router = useRouter();
@@ -40,15 +41,15 @@ export default function KlantenPage() {
   const [deletingId, setDeletingId] = useState(null);
 
   const loadClients = useCallback(async () => {
-    if (!user?.id) {
+    if (!user?.id && !isLocalAdminEnabled()) {
       setIsLoading(false);
       return;
     }
     setIsLoading(true);
     try {
       const [clientList, invoiceList] = await Promise.all([
-        fetchUserClients(supabase, user.id),
-        fetchUserInvoices(supabase, user.id).catch(() => []),
+        fetchUserClients(supabase, user?.id),
+        fetchUserInvoices(supabase, user?.id).catch(() => []),
       ]);
       setClients(clientList);
       setInvoices(invoiceList);
@@ -67,7 +68,7 @@ export default function KlantenPage() {
 
   useEffect(() => {
     if (authLoading) return;
-    if (user?.id) loadClients();
+    if (user?.id || isLocalAdminEnabled()) loadClients();
     else setIsLoading(false);
   }, [user, authLoading, loadClients]);
 
@@ -92,10 +93,10 @@ export default function KlantenPage() {
   };
 
   const handleSave = async (form) => {
-    if (!user) return;
+    if (!user && !isLocalAdminEnabled()) return;
     setIsSaving(true);
     try {
-      const saved = await upsertClient(supabase, user.id, {
+      const saved = await upsertClient(supabase, user?.id, {
         ...form,
         id: editingClient?.id,
       });
@@ -123,7 +124,7 @@ export default function KlantenPage() {
   };
 
   const handleDelete = async (client) => {
-    if (!user) return;
+    if (!user && !isLocalAdminEnabled()) return;
     const ok = window.confirm(
       `Klant “${clientDisplayName(client)}” verwijderen? Dit verwijdert niet bestaande facturen.`
     );
@@ -131,7 +132,7 @@ export default function KlantenPage() {
 
     setDeletingId(client.id);
     try {
-      await deleteClient(supabase, user.id, client.id);
+      await deleteClient(supabase, user?.id, client.id);
       setClients((prev) => prev.filter((c) => c.id !== client.id));
       toast({ title: 'Klant verwijderd' });
     } catch (error) {
@@ -153,8 +154,6 @@ export default function KlantenPage() {
       </div>
     );
   }
-
-  if (!user && !authLoading) return null;
 
   return (
     <div className="min-h-[calc(100vh-5rem)] bg-[#f7f8fb]">

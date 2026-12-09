@@ -11,6 +11,7 @@ import QuotePreview from '@/components/tools/QuotePreview';
 import { useAuth } from '@/contexts/SupabaseAuthContext';
 import { useToast } from '@/components/ui/use-toast';
 import { supabase } from '@/lib/customSupabaseClient';
+import { isLocalAdminEnabled } from '@/lib/localAdmin/session';
 import {
   fetchProfileForInvoice,
   profileHasCompanyData,
@@ -133,8 +134,8 @@ export default function OfferteMakerPage() {
         setQuote((prev) => ({ ...prev, logo: logoUrl || prev.logo }));
       }
       toast({
-        title: 'Opgeslagen in je account',
-        description: 'Je bedrijfsgegevens staan nu in je profiel.',
+        title: 'Opgeslagen in je bestand',
+        description: 'Je bedrijfsgegevens staan klaar voor de volgende offerte.',
       });
     } catch (err) {
       toast({
@@ -149,10 +150,10 @@ export default function OfferteMakerPage() {
 
   const handleSaveQuote = useCallback(
     async (activityDescription = 'Offerte opgeslagen') => {
-      if (!user) {
+      if (!user && !isLocalAdminEnabled()) {
         toast({
-          title: 'Niet ingelogd',
-          description: 'Log in om een offerte op te slaan.',
+          title: 'Geen bestand open',
+          description: 'Open of maak een administratiebestand om de offerte te bewaren.',
           variant: 'destructive',
         });
         return null;
@@ -162,7 +163,7 @@ export default function OfferteMakerPage() {
       try {
         const saved = await upsertQuote(
           supabase,
-          user.id,
+          user?.id,
           { ...quote, status: quote.status || 'concept' },
           activityDescription
         );

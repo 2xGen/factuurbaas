@@ -84,8 +84,15 @@ export default function AuthCallbackClient() {
 
     (async () => {
       try {
-        await waitForOAuthSession(CALLBACK_TIMEOUT_MS - 500);
+        const session = await waitForOAuthSession(CALLBACK_TIMEOUT_MS - 500);
         if (cancelled) return;
+
+        const created = new Date(session?.user?.created_at || 0).getTime();
+        if (Number.isFinite(created) && Date.now() - created < 2 * 60 * 1000) {
+          await supabase.auth.signOut();
+          fail('Nieuwe accounts zijn gesloten. Begin zonder account via het dashboard.');
+          return;
+        }
 
         await completeAuthSideEffects();
 

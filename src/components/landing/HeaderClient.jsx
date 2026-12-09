@@ -349,10 +349,10 @@ export default function HeaderClient() {
 
           {!loading && !isLoggedIn && (
             <Link
-              href="/login"
+              href="/dashboard"
               className="hidden rounded-full px-3 py-2 text-[15px] text-ink-500 transition-colors hover:text-ink md:inline-flex"
             >
-              Inloggen
+              Mijn administratie
             </Link>
           )}
 
@@ -564,10 +564,10 @@ export default function HeaderClient() {
                     </Link>
                   ))}
                   <Link
-                    href="/login"
+                    href="/dashboard"
                     className="rounded-lg px-3 py-3 text-base font-medium text-deep-blue hover:bg-slate-50"
                   >
-                    Inloggen
+                    Mijn administratie
                   </Link>
                   {showCreateCta && (
                     <Button asChild className="mt-3">

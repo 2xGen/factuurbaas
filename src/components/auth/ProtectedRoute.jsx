@@ -6,17 +6,17 @@ import { useAuth } from '@/contexts/SupabaseAuthContext';
 import AppShell from '@/components/app/AppShell';
 import { LocalAdminGate } from '@/components/localAdmin/LocalAdminGate';
 
-const ProtectedRoute = ({ children }) => {
+const ProtectedRoute = ({ children, requireAccount = false }) => {
   const router = useRouter();
   const pathname = usePathname();
   const { user, loading } = useAuth();
 
   useEffect(() => {
-    if (!loading && !user) {
+    if (!loading && requireAccount && !user) {
       const next = pathname && pathname !== '/login' ? `?next=${encodeURIComponent(pathname)}` : '';
       router.replace(`/login${next}`);
     }
-  }, [user, loading, router, pathname]);
+  }, [user, loading, router, pathname, requireAccount]);
 
   if (loading) {
     return (
@@ -25,7 +25,7 @@ const ProtectedRoute = ({ children }) => {
       </div>
     );
   }
-  if (!user) {
+  if (requireAccount && !user) {
     return null;
   }
   return (

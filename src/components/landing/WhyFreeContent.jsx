@@ -39,8 +39,8 @@ const FAQS = [
       'Ja. Je kunt gratis facturen maken en downloaden als PDF of UBL/XML, zonder account of verplicht abonnement.',
   },
   {
-    question: 'Kost een FactuurBaas-account geld?',
-    answer: 'Nee. Een account is gratis en geeft je toegang tot aanvullende administratieve functies.',
+    question: 'Kost het administratiebestand geld?',
+    answer: 'Nee. Facturen maken en je administratie in je eigen bestand bewaren is gratis.',
   },
   {
     question: 'Moet ik betaalgegevens invoeren?',
@@ -174,10 +174,10 @@ export default function WhyFreeContent() {
               </Link>
             </div>
             <div className="py-8">
-              <h3 className="font-display text-[1.7rem] font-normal">Met een gratis account</h3>
+              <h3 className="font-display text-[1.7rem] font-normal">In je administratiebestand</h3>
               <Hairline items={WITH} />
-              <Link href="/login" className={`${btn.secondary} mt-8`}>
-                Maak een gratis account
+              <Link href="/dashboard" className={`${btn.secondary} mt-8`}>
+                Open je administratie
               </Link>
             </div>
           </div>
@@ -323,7 +323,7 @@ export default function WhyFreeContent() {
         }
         text="Geen abonnement nodig. Geen ingewikkeld boekhoudprogramma. Gewoon een professionele factuur, wanneer jij die nodig hebt."
         primary={{ href: '/create-invoice', label: 'Maak gratis een factuur' }}
-        secondary={{ href: '/login', label: 'Maak een gratis account' }}
+        secondary={{ href: '/dashboard', label: 'Open je administratie' }}
       />
 
       <section className="container mx-auto px-4 py-16 sm:px-6 sm:py-20">

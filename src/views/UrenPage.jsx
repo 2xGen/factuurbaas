@@ -19,6 +19,7 @@ import TimeEntryFormDialog from '@/components/uren/TimeEntryFormDialog';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/components/ui/use-toast';
 import { useAuth } from '@/contexts/SupabaseAuthContext';
+import { isLocalAdminEnabled } from '@/lib/localAdmin/session';
 import { supabase } from '@/lib/customSupabaseClient';
 import { clientDisplayName, fetchUserClients } from '@/lib/clientPersistence';
 import { saveHoursToInvoicePrefill } from '@/lib/invoicePrefill';
@@ -69,16 +70,16 @@ export default function UrenPage() {
   }, [clients]);
 
   const loadData = useCallback(async () => {
-    if (!user?.id) {
+    if (!user?.id && !isLocalAdminEnabled()) {
       setIsLoading(false);
       return;
     }
     setIsLoading(true);
     try {
       const [entryData, clientData, settings] = await Promise.all([
-        fetchUserTimeEntries(supabase, user.id, { includeInvoiced: true }),
-        fetchUserClients(supabase, user.id),
-        fetchBusinessSettings(supabase, user.id).catch(() => null),
+        fetchUserTimeEntries(supabase, user?.id, { includeInvoiced: true }),
+        fetchUserClients(supabase, user?.id),
+        fetchBusinessSettings(supabase, user?.id).catch(() => null),
       ]);
       setEntries(entryData);
       setClients(clientData);
@@ -101,7 +102,7 @@ export default function UrenPage() {
 
   useEffect(() => {
     if (authLoading) return;
-    if (user?.id) loadData();
+    if (user?.id || isLocalAdminEnabled()) loadData();
     else setIsLoading(false);
   }, [user, authLoading, loadData]);
 
@@ -185,12 +186,12 @@ export default function UrenPage() {
     });
 
   const handleSave = async (payload) => {
-    if (!user) return;
+    if (!user && !isLocalAdminEnabled()) return;
     setIsSaving(true);
     try {
       const isBatch = Array.isArray(payload);
       if (isBatch) {
-        const savedList = await insertTimeEntries(supabase, user.id, payload);
+        const savedList = await insertTimeEntries(supabase, user?.id, payload);
         setEntries((prev) => sortEntries([...savedList, ...prev]));
         setDialogOpen(false);
         setEditingEntry(null);
@@ -200,7 +201,7 @@ export default function UrenPage() {
           description: `${totalHours.toLocaleString('nl-NL', { maximumFractionDigits: 2 })} uur totaal`,
         });
       } else {
-        const saved = await upsertTimeEntry(supabase, user.id, payload);
+        const saved = await upsertTimeEntry(supabase, user?.id, payload);
         setEntries((prev) => {
           const without = prev.filter((e) => e.id !== saved.id);
           return sortEntries([saved, ...without]);
@@ -224,13 +225,13 @@ export default function UrenPage() {
   };
 
   const handleDelete = async (entry) => {
-    if (!user) return;
+    if (!user && !isLocalAdminEnabled()) return;
     const ok = window.confirm('Deze urenregel verwijderen?');
     if (!ok) return;
 
     setDeletingId(entry.id);
     try {
-      await deleteTimeEntry(supabase, user.id, entry.id);
+      await deleteTimeEntry(supabase, user?.id, entry.id);
       setEntries((prev) => prev.filter((e) => e.id !== entry.id));
       setSelectedIds((prev) => {
         const next = new Set(prev);
@@ -250,9 +251,9 @@ export default function UrenPage() {
   };
 
   const handleUnmark = async (entry) => {
-    if (!user) return;
+    if (!user && !isLocalAdminEnabled()) return;
     try {
-      await unmarkTimeEntriesInvoiced(supabase, user.id, [entry.id]);
+      await unmarkTimeEntriesInvoiced(supabase, user?.id, [entry.id]);
       setEntries((prev) =>
         prev.map((e) => (e.id === entry.id ? { ...e, invoicedAt: null } : e))
       );
@@ -267,11 +268,11 @@ export default function UrenPage() {
   };
 
   const handleBulkUnmark = async () => {
-    if (!user || !selectedInvoicedEntries.length) return;
+    if ((!user && !isLocalAdminEnabled()) || !selectedInvoicedEntries.length) return;
     setIsInvoicing(true);
     try {
       const ids = selectedInvoicedEntries.map((e) => e.id);
-      await unmarkTimeEntriesInvoiced(supabase, user.id, ids);
+      await unmarkTimeEntriesInvoiced(supabase, user?.id, ids);
       const idSet = new Set(ids);
       setEntries((prev) =>
         prev.map((e) => (idSet.has(e.id) ? { ...e, invoicedAt: null } : e))
@@ -298,7 +299,7 @@ export default function UrenPage() {
   };
 
   const handleBulkDelete = async () => {
-    if (!user || !selectedIds.size) return;
+    if ((!user && !isLocalAdminEnabled()) || !selectedIds.size) return;
     const count = selectedIds.size;
     const ok = window.confirm(
       `${count} urenregel${count === 1 ? '' : 's'} definitief verwijderen? Dit kan niet ongedaan worden.`
@@ -308,7 +309,7 @@ export default function UrenPage() {
     setIsBulkDeleting(true);
     try {
       const ids = [...selectedIds];
-      await deleteTimeEntries(supabase, user.id, ids);
+      await deleteTimeEntries(supabase, user?.id, ids);
       const idSet = new Set(ids);
       setEntries((prev) => prev.filter((e) => !idSet.has(e.id)));
       setSelectedIds(new Set());
@@ -328,7 +329,7 @@ export default function UrenPage() {
   };
 
   const handleCreateInvoice = async () => {
-    if (!user || !selectedOpenEntries.length) return;
+    if ((!user && !isLocalAdminEnabled()) || !selectedOpenEntries.length) return;
 
     const clientIds = [
       ...new Set(selectedOpenEntries.map((e) => e.clientId || null)),
@@ -384,8 +385,6 @@ export default function UrenPage() {
       </div>
     );
   }
-
-  if (!user && !authLoading) return null;
 
   const openSelectedCount = selectedOpenEntries.length;
   const invoicedSelectedCount = selectedInvoicedEntries.length;
