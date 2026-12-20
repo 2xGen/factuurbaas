@@ -5,7 +5,7 @@ const PARTNER_TO = 'contact@haruna.nl';
 const ADMIN_TO = process.env.BOEKHOUDER_LEAD_EMAIL || 'mail@factuurbaas.nl';
 
 export function harunaForwardingEnabled() {
-  return process.env.HARUNA_LEAD_FORWARDING === '1';
+  return process.env.HARUNA_LEAD_FORWARDING !== '0';
 }
 
 function escapeHtml(value) {

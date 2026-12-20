@@ -115,7 +115,7 @@ export async function PATCH(request) {
   if (body.action === 'retry') {
     if (!harunaForwardingEnabled()) {
       return NextResponse.json(
-        { error: 'Doorsturen naar Haruna staat uit. Zet HARUNA_LEAD_FORWARDING=1 pas na goedkeuring.' },
+        { error: 'Doorsturen naar Haruna staat uit. Zet HARUNA_LEAD_FORWARDING niet op 0 om opnieuw te versturen.' },
         { status: 409 }
       );
     }

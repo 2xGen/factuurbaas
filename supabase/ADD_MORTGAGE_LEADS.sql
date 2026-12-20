@@ -1,6 +1,6 @@
 -- Mortgage leads for /hypotheek-zzp. Partner: Haruna B.V.
 -- Run in Supabase → SQL Editor. Additive. Does not change accountant_leads.
--- Live forwarding stays off until HARUNA_LEAD_FORWARDING=1 is set on the server.
+-- Live forwarding is on unless HARUNA_LEAD_FORWARDING=0 is set on the server.
 
 create table if not exists public.mortgage_leads (
   id uuid primary key default gen_random_uuid(),
