@@ -1,7 +1,6 @@
 'use client';
 
 import { createContext, useContext, useEffect, useRef, useState } from 'react';
-import { useSearchParams } from 'next/navigation';
 import { trackConsentEvent } from '@/lib/consentAnalytics';
 import { validateMortgageLead } from '@/lib/mortgageLead';
 
@@ -35,8 +34,12 @@ function attribution(searchParams, sourcePage) {
   };
 }
 
+function currentSearchParams() {
+  if (typeof window === 'undefined') return new URLSearchParams();
+  return new URLSearchParams(window.location.search);
+}
+
 export function useMortgageLeadController(source = '/hypotheek-zzp', { trackView = true } = {}) {
-  const searchParams = useSearchParams();
   const sourcePage = source.startsWith('/') ? source : `/${source}`;
   const [step, setStep] = useState(0);
   const [values, setValues] = useState(empty);
@@ -48,13 +51,13 @@ export function useMortgageLeadController(source = '/hypotheek-zzp', { trackView
 
   useEffect(() => {
     if (!trackView) return;
-    trackConsentEvent('mortgage_form_view', attribution(searchParams, sourcePage));
-  }, [searchParams, sourcePage, trackView]);
+    trackConsentEvent('mortgage_form_view', attribution(currentSearchParams(), sourcePage));
+  }, [sourcePage, trackView]);
 
   function markStart() {
     if (started.current) return;
     started.current = true;
-    trackConsentEvent('mortgage_form_start', attribution(searchParams, sourcePage));
+    trackConsentEvent('mortgage_form_start', attribution(currentSearchParams(), sourcePage));
   }
 
   function setField(key, value) {
@@ -110,6 +113,7 @@ export function useMortgageLeadController(source = '/hypotheek-zzp', { trackView
 
     setSubmitting(true);
     setErrors({});
+    const searchParams = currentSearchParams();
     trackConsentEvent('mortgage_form_submit', attribution(searchParams, sourcePage));
     try {
       const response = await fetch('/api/leads/hypotheek', {
