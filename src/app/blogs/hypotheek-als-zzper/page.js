@@ -1,15 +1,17 @@
 import HypotheekHubContent from '@/components/blogs/HypotheekHubContent';
 import {
+  HYPOTHEEK_HUB_EXCERPT,
+  HYPOTHEEK_HUB_FAQS,
+  HYPOTHEEK_HUB_H1,
   HYPOTHEEK_HUB_IMAGE,
+  HYPOTHEEK_HUB_META_DESCRIPTION,
   HYPOTHEEK_HUB_PATH,
+  HYPOTHEEK_HUB_SEO_TITLE,
   getHypotheekHubBreadcrumbs,
   getHypotheekHubSections,
 } from '@/lib/hypotheekHub';
 
 const PAGE_URL = `https://factuurbaas.nl${HYPOTHEEK_HUB_PATH}`;
-const TITLE = "Hypotheek als zzp'er";
-const DESCRIPTION =
-  "Hoe werkt een hypotheek als zzp'er? Overzicht van inkomen, jaarcijfers, maximale hypotheek, starters en hypotheekadvies voor ondernemers.";
 
 const hubOgImages = [
   {
@@ -21,13 +23,13 @@ const hubOgImages = [
 ];
 
 export const metadata = {
-  title: `${TITLE} | FactuurBaas`,
-  description: DESCRIPTION,
+  title: `${HYPOTHEEK_HUB_SEO_TITLE} | FactuurBaas`,
+  description: HYPOTHEEK_HUB_META_DESCRIPTION,
   keywords:
     "hypotheek als zzp'er, hypotheek zzp, hypotheek voor zzp'ers, hypotheek ondernemer, hypotheek berekenen zzp, toetsinkomen zzp, jaarcijfers hypotheek zzp",
   openGraph: {
-    title: TITLE,
-    description: DESCRIPTION,
+    title: HYPOTHEEK_HUB_SEO_TITLE,
+    description: HYPOTHEEK_HUB_META_DESCRIPTION,
     url: PAGE_URL,
     type: 'website',
     siteName: 'FactuurBaas',
@@ -35,8 +37,8 @@ export const metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: TITLE,
-    description: DESCRIPTION,
+    title: HYPOTHEEK_HUB_SEO_TITLE,
+    description: HYPOTHEEK_HUB_META_DESCRIPTION,
     images: [HYPOTHEEK_HUB_IMAGE.url],
   },
   alternates: { canonical: PAGE_URL },
@@ -63,8 +65,8 @@ export default function HypotheekAlsZzperHubPage() {
   const collectionSchema = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
-    name: TITLE,
-    description: DESCRIPTION,
+    name: HYPOTHEEK_HUB_H1,
+    description: HYPOTHEEK_HUB_EXCERPT,
     url: PAGE_URL,
     image: HYPOTHEEK_HUB_IMAGE.url,
     isPartOf: { '@type': 'WebSite', name: 'FactuurBaas', url: 'https://factuurbaas.nl' },
@@ -73,10 +75,20 @@ export default function HypotheekAlsZzperHubPage() {
       itemListElement: allGuides.map((article, index) => ({
         '@type': 'ListItem',
         position: index + 1,
-        name: article.title,
+        name: article.cardTitle || article.title,
         url: `https://factuurbaas.nl/blogs/${article.slug}`,
       })),
     },
+  };
+
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: HYPOTHEEK_HUB_FAQS.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: { '@type': 'Answer', text: item.answer },
+    })),
   };
 
   return (
@@ -88,6 +100,10 @@ export default function HypotheekAlsZzperHubPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
       <HypotheekHubContent />
     </>

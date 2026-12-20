@@ -121,7 +121,7 @@ export const guideHubFaqs = [
     question: 'Hoe lang is een offerte geldig?',
     answer:
       'Er is geen vaste wettelijke termijn. Kies zelf een passende geldigheidsduur (vaak 14 of 30 dagen) en vermeld die duidelijk op de offerte.',
-    guideSlug: 'geldigheid-van-een-offerte',
+    guideSlug: 'hoe-maak-je-een-offerte',
   },
   {
     question: 'Mag ik een offerte aanpassen na verzending?',

@@ -7,6 +7,7 @@ import FooterLinksSection from '@/components/admin/FooterLinksSection';
 import PageViewsSection from '@/components/admin/PageViewsSection';
 import RetentionStatsSection from '@/components/admin/RetentionStatsSection';
 import MigrationStatsSection from '@/components/admin/MigrationStatsSection';
+import LeadAdminSection from '@/components/admin/LeadAdminSection';
 import { TOOL_USAGE_ADMIN_SECTIONS } from '@/lib/toolUsageLog';
 import { Calculator } from 'lucide-react';
 
@@ -18,6 +19,7 @@ const AdminDashboardPage = () => {
         <p className="text-slate-600">Beheer hier website content en bekijk statistieken.</p>
       </header>
 
+      <LeadAdminSection />
       <MigrationStatsSection />
       <RetentionStatsSection />
       <PageViewsSection />

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { track } from '@vercel/analytics';
+import { trackConsentEvent } from '@/lib/consentAnalytics';
 import {
   calculateLandingOutsource,
   formatEuro,
@@ -35,7 +35,7 @@ export default function OutsourcingWorthCalculator({
   useEffect(() => {
     if (started.current) return;
     started.current = true;
-    track('outsource_calculator_started', { source });
+    trackConsentEvent('outsource_calculator_started', { source });
   }, [source]);
 
   const outsourcedShare = result.hours > 0 ? (result.freedMonthlyHours / result.hours) * 100 : 0;
@@ -158,7 +158,7 @@ export default function OutsourcingWorthCalculator({
           <a
             href="#boekhouder-formulier"
             className={`${btn.primary} w-full`}
-            onClick={() => track('outsource_calculator_cta_clicked', { source })}
+            onClick={() => trackConsentEvent('outsource_calculator_cta_clicked', { source })}
           >
             Vind een boekhouder voor mijn onderneming
             <ArrowIcon />

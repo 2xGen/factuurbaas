@@ -7,132 +7,117 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/contexts/SupabaseAuthContext';
 import AnnouncementBanner from '@/components/landing/AnnouncementBanner';
+import { NAV_MENUS, SITE_TAGLINE, isNavMenuActive } from '@/lib/siteNav';
 import {
   ArrowRight,
-  ArrowRightLeft,
   ChevronDown,
   Clock,
   Crown,
-  Euro,
   FilePlus2,
   FileText,
-  HeartHandshake,
   LayoutDashboard,
   LogOut,
   Menu,
-  Scale,
-  Search,
   UserCircle,
   Users,
   Wrench,
   X,
 } from 'lucide-react';
 
-const guestNavLinks = [
-  { name: 'Factuur maken', href: '/factuur-maken' },
-  { name: 'Templates', href: '/template' },
-  { name: 'Tools', href: '/tools' },
-  { name: 'Gidsen', href: '/blogs' },
-];
+function NavDropdown({ menu, open, onOpen, onClose, align = 'left' }) {
+  const pathname = usePathname();
+  const active = isNavMenuActive(menu, pathname);
+  const menuRef = useRef(null);
 
-const boekhoudGroups = [
-  {
-    label: 'Boekhouder inschakelen',
-    items: [
-      {
-        name: 'Boekhouder vinden',
-        href: '/boekhouder-vinden',
-        description: 'Vind een boekhouder die bij jouw onderneming past.',
-        icon: Search,
-      },
-      {
-        name: 'Wat kost een boekhouder?',
-        href: '/boekhouder-kosten',
-        description: 'Bekijk tarieven en bereken jouw boekhoudkosten.',
-        icon: Euro,
-      },
-      {
-        name: 'Boekhouding uitbesteden',
-        href: '/boekhouding-uitbesteden',
-        description: 'Ontdek welke administratieve taken je kunt uitbesteden.',
-        icon: HeartHandshake,
-      },
-      {
-        name: 'Overstappen van boekhouder',
-        href: '/boekhouder-overstappen',
-        description: 'Vind een alternatief voor je huidige boekhouder.',
-        icon: ArrowRightLeft,
-      },
-    ],
-  },
-  {
-    label: 'Zelf boekhouden',
-    items: [
-      {
-        name: 'Boekhoudprogramma vergelijken',
-        href: '/boekhoudprogramma-vergelijken',
-        description: 'Vergelijk software voor jouw administratie.',
-        icon: Scale,
-      },
-    ],
-  },
-];
+  useEffect(() => {
+    if (!open) return undefined;
+    const onDoc = (event) => {
+      if (menuRef.current && !menuRef.current.contains(event.target)) onClose();
+    };
+    const onKey = (event) => {
+      if (event.key === 'Escape') onClose();
+    };
+    document.addEventListener('mousedown', onDoc);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', onDoc);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [open, onClose]);
 
-const boekhoudItems = boekhoudGroups.flatMap((group) => group.items);
-
-function isBoekhoudPath(pathname) {
   return (
-    pathname === '/boekhouden' ||
-    pathname.startsWith('/boekhouden/') ||
-    pathname.startsWith('/boekhouder-') ||
-    pathname.startsWith('/boekhouding-') ||
-    boekhoudItems.some((item) => pathname === item.href || pathname.startsWith(`${item.href}/`))
-  );
-}
-
-function BoekhoudMenuItems({ onNavigate, dense = false }) {
-  return (
-    <>
-      {boekhoudGroups.map((group, groupIndex) => (
-        <div key={group.label} className={groupIndex > 0 ? 'mt-1 border-t border-ink/5 pt-1' : ''}>
-          <p
-            className={`px-4 font-mono text-[10px] font-normal uppercase tracking-[0.16em] text-ink-400 ${
-              dense ? 'pb-1 pt-2' : 'pb-1.5 pt-2.5'
+    <div
+      className="relative"
+      ref={menuRef}
+      onMouseEnter={onOpen}
+      onMouseLeave={onClose}
+    >
+      <div className="inline-flex items-center">
+        <Link
+          href={menu.href}
+          className={`text-[15px] transition-colors hover:text-ink ${
+            active || open ? 'font-medium text-ink' : 'text-ink-500'
+          }`}
+        >
+          {menu.label}
+        </Link>
+        <button
+          type="button"
+          className="inline-flex items-center px-1 text-ink-500 transition-colors hover:text-ink"
+          aria-expanded={open}
+          aria-haspopup="menu"
+          aria-label={`${menu.label} menu`}
+          onClick={() => (open ? onClose() : onOpen())}
+        >
+          <ChevronDown
+            className={`h-3.5 w-3.5 transition-transform duration-200 ${open ? 'rotate-180' : ''}`}
+            aria-hidden
+          />
+        </button>
+      </div>
+      {open && (
+        <div className={`absolute top-full z-50 pt-2 ${align === 'right' ? 'right-0' : 'left-0'}`}>
+          <div
+            role="menu"
+            className={`overflow-hidden rounded-2xl border border-ink/10 bg-white shadow-[0_16px_40px_-20px_rgba(10,42,77,0.35)] ${
+              menu.cta ? 'grid w-[34rem] grid-cols-[1.15fr_0.85fr]' : 'w-[18.5rem] py-1.5'
             }`}
           >
-            {group.label}
-          </p>
-          {group.items.map((item) => {
-            const Icon = item.icon;
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                role="menuitem"
-                className={`group block transition-colors hover:bg-paper-100 ${
-                  dense ? 'px-4 py-2.5' : 'px-4 py-3'
-                }`}
-                onClick={onNavigate}
-              >
-                <span className="flex items-start gap-3">
-                  <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-warm-orange/15 to-amber-500/10 text-warm-orange">
-                    <Icon className="h-4 w-4" strokeWidth={2} />
-                  </span>
-                  <span className="min-w-0">
-                    <span className="block text-[15px] font-medium text-ink group-hover:text-warm-orange">
-                      {item.name}
-                    </span>
-                    <span className="mt-0.5 block text-[13px] leading-snug text-ink-500">
-                      {item.description}
-                    </span>
-                  </span>
-                </span>
-              </Link>
-            );
-          })}
+            <div className={menu.cta ? 'py-2' : ''}>
+              {menu.items.map((item) => (
+                <Link
+                  key={item.href + item.name}
+                  href={item.href}
+                  role="menuitem"
+                  className="block px-4 py-2.5 text-[14px] text-ink-700 transition-colors hover:bg-paper-100 hover:text-ink"
+                  onClick={onClose}
+                >
+                  {item.name}
+                </Link>
+              ))}
+            </div>
+            {menu.cta && (
+              <div className="flex flex-col justify-between border-l border-ink/10 bg-paper-50 p-5">
+                <div>
+                  <p className="font-display text-[1.25rem] font-normal leading-tight tracking-[-0.02em] text-ink">
+                    {menu.cta.title}
+                  </p>
+                  <p className="mt-2 text-[13px] leading-relaxed text-ink-500">{menu.cta.body}</p>
+                </div>
+                <Link
+                  href={menu.cta.href}
+                  className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-ink underline decoration-ink/20 underline-offset-[5px] hover:decoration-ember"
+                  onClick={onClose}
+                >
+                  {menu.cta.label}
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
+            )}
+          </div>
         </div>
-      ))}
-    </>
+      )}
+    </div>
   );
 }
 
@@ -140,10 +125,10 @@ export default function HeaderClient() {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [createMenuOpen, setCreateMenuOpen] = useState(false);
-  const [boekhoudOpen, setBoekhoudOpen] = useState(false);
+  const [openMenu, setOpenMenu] = useState(null);
+  const [mobileSection, setMobileSection] = useState(null);
   const headerRef = useRef(null);
   const createMenuRef = useRef(null);
-  const boekhoudMenuRef = useRef(null);
   const pathname = usePathname();
   const router = useRouter();
   const { user, loading, signOut } = useAuth();
@@ -158,7 +143,8 @@ export default function HeaderClient() {
 
   useEffect(() => {
     setIsOpen(false);
-    setBoekhoudOpen(false);
+    setOpenMenu(null);
+    setMobileSection(null);
   }, [pathname]);
 
   useEffect(() => {
@@ -207,24 +193,6 @@ export default function HeaderClient() {
     return () => document.removeEventListener('mousedown', onDoc);
   }, [createMenuOpen]);
 
-  useEffect(() => {
-    if (!boekhoudOpen) return;
-    const onDoc = (e) => {
-      if (boekhoudMenuRef.current && !boekhoudMenuRef.current.contains(e.target)) {
-        setBoekhoudOpen(false);
-      }
-    };
-    const onKey = (e) => {
-      if (e.key === 'Escape') setBoekhoudOpen(false);
-    };
-    document.addEventListener('mousedown', onDoc);
-    document.addEventListener('keydown', onKey);
-    return () => {
-      document.removeEventListener('mousedown', onDoc);
-      document.removeEventListener('keydown', onKey);
-    };
-  }, [boekhoudOpen]);
-
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 border-b transition-all duration-300 ${
@@ -247,88 +215,24 @@ export default function HeaderClient() {
             <span className="block font-heading text-lg font-semibold tracking-[-0.03em] text-deep-blue sm:text-xl">
               FactuurBaas
             </span>
-            <span className="mt-0.5 block text-[11px] font-medium text-slate-500 sm:text-xs">
-              Online facturen maken
+            <span className="mt-0.5 hidden text-[11px] font-medium text-slate-500 sm:block sm:text-xs">
+              {SITE_TAGLINE}
             </span>
           </span>
         </Link>
 
         {!loading && !isLoggedIn && (
-          <nav className="hidden items-center gap-6 lg:gap-7 md:flex">
-            {guestNavLinks.slice(0, 3).map((link) => {
-              const isActive =
-                pathname === link.href ||
-                (link.href !== '/' && pathname.startsWith(`${link.href}/`));
-              return (
-                <Link
-                  key={link.name}
-                  href={link.href}
-                  className={`text-[15px] transition-colors hover:text-ink ${
-                    isActive ? 'font-medium text-ink' : 'text-ink-500'
-                  }`}
-                >
-                  {link.name}
-                </Link>
-              );
-            })}
-            <div
-              className="relative"
-              ref={boekhoudMenuRef}
-              onMouseEnter={() => setBoekhoudOpen(true)}
-              onMouseLeave={() => setBoekhoudOpen(false)}
-            >
-              <div className="inline-flex items-center">
-                <Link
-                  href="/boekhouden"
-                  className={`text-[15px] transition-colors hover:text-ink ${
-                    isBoekhoudPath(pathname) || boekhoudOpen ? 'font-medium text-ink' : 'text-ink-500'
-                  }`}
-                >
-                  Boekhouden
-                </Link>
-                <button
-                  type="button"
-                  className="inline-flex items-center px-1 text-ink-500 transition-colors hover:text-ink"
-                  aria-expanded={boekhoudOpen}
-                  aria-haspopup="menu"
-                  aria-label="Boekhouden menu"
-                  onClick={() => setBoekhoudOpen((open) => !open)}
-                >
-                  <ChevronDown
-                    className={`h-3.5 w-3.5 transition-transform duration-200 ${
-                      boekhoudOpen ? 'rotate-180' : ''
-                    }`}
-                    aria-hidden
-                  />
-                </button>
-              </div>
-              {boekhoudOpen && (
-                <div className="absolute left-0 top-full z-50 pt-2">
-                  <div
-                    role="menu"
-                    className="max-h-[min(70vh,36rem)] w-[24rem] overflow-y-auto overflow-x-hidden rounded-2xl border border-ink/10 bg-white py-1 shadow-[0_16px_40px_-20px_rgba(10,42,77,0.35)]"
-                  >
-                    <BoekhoudMenuItems onNavigate={() => setBoekhoudOpen(false)} />
-                  </div>
-                </div>
-              )}
-            </div>
-            {guestNavLinks.slice(3).map((link) => {
-              const isActive =
-                pathname === link.href ||
-                (link.href !== '/' && pathname.startsWith(`${link.href}/`));
-              return (
-                <Link
-                  key={link.name}
-                  href={link.href}
-                  className={`text-[15px] transition-colors hover:text-ink ${
-                    isActive ? 'font-medium text-ink' : 'text-ink-500'
-                  }`}
-                >
-                  {link.name}
-                </Link>
-              );
-            })}
+          <nav className="hidden items-center gap-5 xl:gap-6 lg:flex">
+            {NAV_MENUS.map((menu, index) => (
+              <NavDropdown
+                key={menu.id}
+                menu={menu}
+                open={openMenu === menu.id}
+                onOpen={() => setOpenMenu(menu.id)}
+                onClose={() => setOpenMenu((current) => (current === menu.id ? null : current))}
+                align={index >= NAV_MENUS.length - 2 ? 'right' : 'left'}
+              />
+            ))}
           </nav>
         )}
 
@@ -350,7 +254,7 @@ export default function HeaderClient() {
           {!loading && !isLoggedIn && (
             <Link
               href="/dashboard"
-              className="hidden rounded-full px-3 py-2 text-[15px] text-ink-500 transition-colors hover:text-ink md:inline-flex"
+              className="hidden rounded-full px-3 py-2 text-[15px] text-ink-500 transition-colors hover:text-ink lg:inline-flex"
             >
               Mijn administratie
             </Link>
@@ -411,7 +315,7 @@ export default function HeaderClient() {
             </div>
           )}
 
-          <div className="md:hidden">
+          <div className={isLoggedIn ? 'md:hidden' : 'lg:hidden'}>
             <Button onClick={() => setIsOpen(!isOpen)} variant="ghost" size="icon" aria-label="Menu">
               {isOpen ? <X /> : <Menu />}
             </Button>
@@ -426,7 +330,9 @@ export default function HeaderClient() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="max-h-[calc(100dvh-var(--header-height,4rem))] overflow-y-auto overscroll-contain border-t border-slate-200 bg-white md:hidden"
+            className={`max-h-[calc(100dvh-var(--header-height,4rem))] overflow-y-auto overscroll-contain border-t border-slate-200 bg-white ${
+              isLoggedIn ? 'md:hidden' : 'lg:hidden'
+            }`}
           >
             <nav className="flex flex-col items-stretch gap-1 px-4 py-4 pb-8">
               {isLoggedIn ? (
@@ -523,46 +429,48 @@ export default function HeaderClient() {
                 </>
               ) : (
                 <>
-                  {guestNavLinks.slice(0, 3).map((link) => (
-                    <Link
-                      key={link.name}
-                      href={link.href}
-                      className="rounded-lg px-3 py-3 text-base text-slate-700 hover:bg-slate-50"
-                    >
-                      {link.name}
-                    </Link>
-                  ))}
-                  <p className="px-3 pt-3 pb-1 font-mono text-[11px] uppercase tracking-[0.16em] text-ink-400">
-                    Boekhouden
-                  </p>
-                  {boekhoudGroups.map((group) => (
-                    <div key={group.label} className="mb-1">
-                      <p className="px-3 pb-1 pt-2 font-mono text-[10px] uppercase tracking-[0.16em] text-ink-400">
-                        {group.label}
-                      </p>
-                      {group.items.map((item) => (
-                        <Link
-                          key={item.href}
-                          href={item.href}
-                          className="rounded-lg px-3 py-2.5 hover:bg-slate-50"
+                  {NAV_MENUS.map((menu) => {
+                    const expanded = mobileSection === menu.id;
+                    return (
+                      <div key={menu.id} className="border-b border-ink/5 last:border-b-0">
+                        <button
+                          type="button"
+                          className="flex w-full items-center justify-between rounded-lg px-3 py-3 text-left text-base font-medium text-slate-700 hover:bg-slate-50"
+                          aria-expanded={expanded}
+                          onClick={() => setMobileSection((current) => (current === menu.id ? null : menu.id))}
                         >
-                          <span className="block text-base text-slate-700">{item.name}</span>
-                          <span className="mt-0.5 block text-sm leading-snug text-slate-500">
-                            {item.description}
-                          </span>
-                        </Link>
-                      ))}
-                    </div>
-                  ))}
-                  {guestNavLinks.slice(3).map((link) => (
-                    <Link
-                      key={link.name}
-                      href={link.href}
-                      className="rounded-lg px-3 py-3 text-base text-slate-700 hover:bg-slate-50"
-                    >
-                      {link.name}
-                    </Link>
-                  ))}
+                          {menu.label}
+                          <ChevronDown className={`h-4 w-4 transition-transform ${expanded ? 'rotate-180' : ''}`} />
+                        </button>
+                        {expanded && (
+                          <div className="pb-2">
+                            {menu.items.map((item) => (
+                              <Link
+                                key={item.href + item.name}
+                                href={item.href}
+                                className="block rounded-lg px-3 py-2.5 text-[15px] text-slate-600 hover:bg-slate-50"
+                              >
+                                {item.name}
+                              </Link>
+                            ))}
+                            {menu.cta && (
+                              <Link
+                                href={menu.cta.href}
+                                className="mx-3 mt-2 mb-1 block rounded-xl border border-ink/10 bg-paper-50 px-4 py-3"
+                              >
+                                <span className="block text-sm font-medium text-ink">{menu.cta.title}</span>
+                                <span className="mt-1 block text-sm leading-snug text-ink-500">{menu.cta.body}</span>
+                                <span className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-ink">
+                                  {menu.cta.label}
+                                  <ArrowRight className="h-3.5 w-3.5" />
+                                </span>
+                              </Link>
+                            )}
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
                   <Link
                     href="/dashboard"
                     className="rounded-lg px-3 py-3 text-base font-medium text-deep-blue hover:bg-slate-50"

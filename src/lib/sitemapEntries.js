@@ -1,5 +1,5 @@
 import { getArticleHref, publishedArticles as articles } from '@/lib/blogData';
-import { guides } from '@/lib/guideData';
+import { guides, REDIRECTED_GUIDE_SLUGS } from '@/lib/guideData';
 import { getAllTemplateSlugs } from '@/lib/templateLandingPages';
 import { getAllVoorbeeldSlugs } from '@/lib/voorbeeldLandingPages';
 import { getAllOfferteVoorbeeldSlugs } from '@/lib/offerteVoorbeeldLandingPages';
@@ -8,7 +8,7 @@ export const SITEMAP_BASE_URL = 'https://factuurbaas.nl';
 
 export function getSitemapEntries() {
   const staticPages = [
-    { url: SITEMAP_BASE_URL, lastModified: new Date('2026-07-09'), changeFrequency: 'daily', priority: 1 },
+    { url: SITEMAP_BASE_URL, lastModified: new Date('2026-12-20'), changeFrequency: 'daily', priority: 1 },
     { url: `${SITEMAP_BASE_URL}/create-invoice`, lastModified: new Date('2026-07-09'), changeFrequency: 'monthly', priority: 0.9 },
     { url: `${SITEMAP_BASE_URL}/factuur-maken`, lastModified: new Date('2026-08-02'), changeFrequency: 'weekly', priority: 0.95 },
     { url: `${SITEMAP_BASE_URL}/factuur-maken/zzp`, lastModified: new Date('2026-08-02'), changeFrequency: 'monthly', priority: 0.85 },
@@ -43,7 +43,7 @@ export function getSitemapEntries() {
     { url: `${SITEMAP_BASE_URL}/zakelijk-internet`, lastModified: new Date('2026-10-13'), changeFrequency: 'weekly', priority: 0.85 },
     { url: `${SITEMAP_BASE_URL}/zakelijk-sim-only`, lastModified: new Date('2026-10-13'), changeFrequency: 'weekly', priority: 0.85 },
     { url: `${SITEMAP_BASE_URL}/tools/factuur-maken`, lastModified: new Date('2026-09-15'), changeFrequency: 'weekly', priority: 0.95 },
-    { url: `${SITEMAP_BASE_URL}/tools/hypotheek-zzp`, lastModified: new Date('2026-09-15'), changeFrequency: 'weekly', priority: 0.9 },
+    { url: `${SITEMAP_BASE_URL}/hypotheek-zzp`, lastModified: new Date('2026-12-20'), changeFrequency: 'weekly', priority: 0.9 },
     { url: `${SITEMAP_BASE_URL}/tools/hypotheek-berekenen-zzp`, lastModified: new Date('2026-09-15'), changeFrequency: 'monthly', priority: 0.85 },
     { url: `${SITEMAP_BASE_URL}/tools/aov-zzp`, lastModified: new Date('2026-09-18'), changeFrequency: 'weekly', priority: 0.9 },
     { url: `${SITEMAP_BASE_URL}/tools/aov-berekenen-zzp`, lastModified: new Date('2026-09-18'), changeFrequency: 'monthly', priority: 0.85 },
@@ -51,7 +51,7 @@ export function getSitemapEntries() {
     { url: `${SITEMAP_BASE_URL}/premium`, lastModified: new Date('2026-02-05'), changeFrequency: 'monthly', priority: 0.6 },
     { url: `${SITEMAP_BASE_URL}/gidsen`, lastModified: new Date('2026-09-05'), changeFrequency: 'weekly', priority: 0.8 },
     { url: `${SITEMAP_BASE_URL}/blogs`, lastModified: new Date('2026-09-05'), changeFrequency: 'weekly', priority: 0.8 },
-    { url: `${SITEMAP_BASE_URL}/blogs/hypotheek-als-zzper`, lastModified: new Date('2026-09-18'), changeFrequency: 'weekly', priority: 0.9 },
+    { url: `${SITEMAP_BASE_URL}/blogs/hypotheek-als-zzper`, lastModified: new Date('2026-12-20'), changeFrequency: 'weekly', priority: 0.9 },
     { url: `${SITEMAP_BASE_URL}/2xgen`, lastModified: new Date('2026-02-05'), changeFrequency: 'monthly', priority: 0.5 },
     { url: `${SITEMAP_BASE_URL}/privacybeleid`, lastModified: new Date('2026-10-18'), changeFrequency: 'yearly', priority: 0.3 },
     { url: `${SITEMAP_BASE_URL}/algemene-voorwaarden`, lastModified: new Date('2026-10-18'), changeFrequency: 'yearly', priority: 0.3 },
@@ -64,7 +64,7 @@ export function getSitemapEntries() {
     priority: 0.7,
   }));
 
-  const guidePages = guides.map((guide) => ({
+  const guidePages = guides.filter((guide) => !REDIRECTED_GUIDE_SLUGS.has(guide.slug)).map((guide) => ({
     url: `${SITEMAP_BASE_URL}/gidsen/${guide.slug}`,
     lastModified: guide.dateModified ? new Date(guide.dateModified) : new Date(guide.datePublished || '2026-07-15'),
     changeFrequency: 'monthly',

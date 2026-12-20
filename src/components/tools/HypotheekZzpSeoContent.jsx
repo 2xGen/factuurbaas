@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { ArrowIcon, btn, FaqList } from '@/components/site/editorial';
 import { HYPOTHEEK_ZZP_GATE_FAQS } from '@/lib/hypotheekZzpGate';
+import MortgageLeadCTA from '@/components/leads/MortgageLeadCTA';
 
 const TOOL_HREF = '/tools/hypotheek-berekenen-zzp';
 
@@ -53,18 +54,18 @@ function Note({ children }) {
 
 const MORE_LINKS = [
   { label: "Hypotheek als zzp'er: hoe werkt het?", href: '/blogs/hypotheek-als-zzper-hoe-werkt-het' },
-  { label: "Hoeveel hypotheek kan ik krijgen als zzp'er?", href: '/blogs/hoeveel-hypotheek-kan-ik-krijgen-als-zzper' },
+  { label: "Hoeveel hypotheek kan ik krijgen als zzp'er?", href: '/tools/hypotheek-berekenen-zzp' },
   { label: 'Hypotheek met een eenmanszaak', href: '/blogs/hypotheek-met-eenmanszaak' },
   { label: "Hypotheek voor startende zzp'ers", href: '/blogs/hypotheek-voor-startende-zzpers' },
-  { label: "Hoe lang moet je zzp'er zijn voor een hypotheek?", href: '/blogs/hoe-lang-zzper-zijn-voor-hypotheek' },
+  { label: "Hoe lang moet je zzp'er zijn voor een hypotheek?", href: '/blogs/hypotheek-voor-startende-zzpers' },
   { label: "Welk inkomen telt voor een hypotheek als zzp'er?", href: '/blogs/welk-inkomen-telt-voor-hypotheek-als-zzper' },
   { label: 'Winst uit onderneming voor hypotheek', href: '/blogs/winst-uit-onderneming-voor-hypotheek' },
-  { label: "Hypotheek met wisselend inkomen als zzp'er", href: '/blogs/hypotheek-met-wisselend-inkomen-als-zzper' },
-  { label: "Jaarcijfers nodig voor hypotheek als zzp'er?", href: '/blogs/jaarcijfers-nodig-voor-hypotheek-als-zzper' },
-  { label: "Hypotheek als zzp'er zonder 3 jaar cijfers", href: '/blogs/hypotheek-zzp-zonder-3-jaar-cijfers' },
-  { label: "Hypotheek berekenen als zzp'er", href: '/blogs/hypotheek-berekenen-als-zzper' },
-  { label: "Hypotheekadviseur voor zzp'ers", href: '/blogs/hypotheekadviseur-voor-zzpers' },
-  { label: 'AOV zzp: heb je die nodig?', href: '/blogs/aov-zzp' },
+  { label: "Hypotheek met wisselend inkomen als zzp'er", href: '/blogs/welk-inkomen-telt-voor-hypotheek-als-zzper' },
+  { label: "Jaarcijfers nodig voor hypotheek als zzp'er?", href: '/blogs/hypotheek-voor-startende-zzpers' },
+  { label: "Hypotheek als zzp'er zonder 3 jaar cijfers", href: '/blogs/hypotheek-voor-startende-zzpers' },
+  { label: "Hypotheek berekenen als zzp'er", href: '/tools/hypotheek-berekenen-zzp' },
+  { label: "Hypotheekadviseur voor zzp'ers", href: '/hypotheek-zzp' },
+  { label: 'AOV zzp: heb je die nodig?', href: '/tools/aov-zzp' },
   { label: 'AOV voor zzp\'ers', href: '/tools/aov-zzp' },
   { label: 'Pensioen opbouwen als zzp\'er', href: '/tools' },
   { label: 'Zakelijke verzekeringen voor zzp\'ers', href: '/tools' },
@@ -127,7 +128,7 @@ export default function HypotheekZzpSeoContent() {
         <p>
           Er is geen vast bedrag dat iedere zzp&apos;er met een bepaald inkomen kan lenen. Lees
           ook onze gids{' '}
-          <Link href="/blogs/hoeveel-hypotheek-kan-ik-krijgen-als-zzper">
+          <Link href="/tools/hypotheek-berekenen-zzp">
             Hoeveel hypotheek kan ik krijgen als zzp&apos;er?
           </Link>
           .
@@ -238,7 +239,7 @@ export default function HypotheekZzpSeoContent() {
           Een wisselend inkomen betekent daarom niet automatisch dat je geen hypotheek kunt krijgen.
           Wel kan de inkomensbeoordeling anders uitvallen dan wanneer je inkomen al jaren stabiel is.
           Lees meer in onze gids{' '}
-          <Link href="/blogs/hypotheek-met-wisselend-inkomen-als-zzper">
+          <Link href="/blogs/welk-inkomen-telt-voor-hypotheek-als-zzper">
             Hypotheek met wisselend inkomen als zzp&apos;er
           </Link>
           .
@@ -292,7 +293,7 @@ export default function HypotheekZzpSeoContent() {
         <p>
           Heb je dus nog geen drie volledige boekjaren? Dan is het verstandig om niet automatisch
           aan te nemen dat je moet wachten. Lees meer in{' '}
-          <Link href="/blogs/hypotheek-zzp-zonder-3-jaar-cijfers">
+          <Link href="/blogs/hypotheek-voor-startende-zzpers">
             Hypotheek als zzp&apos;er zonder 3 jaar cijfers
           </Link>
           .
@@ -517,6 +518,7 @@ export default function HypotheekZzpSeoContent() {
           Gebruik de uitkomst als eerste indicatie. Voor een daadwerkelijke hypotheekaanvraag is een
           beoordeling van je persoonlijke situatie nodig.
         </p>
+        <MortgageLeadCTA variant="article-inline" sourcePage="/tools/hypotheek-zzp" />
       </section>
 
       <section className="not-prose mt-20">

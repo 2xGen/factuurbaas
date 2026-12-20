@@ -21,6 +21,65 @@ const nextConfig = {
     }
     return config;
   },
+  async redirects() {
+    return [
+      {
+        source: '/tools/hypotheek-zzp',
+        destination: '/hypotheek-zzp',
+        statusCode: 301,
+      },
+      {
+        source: '/blogs/hypotheek-berekenen-als-zzper',
+        destination: '/tools/hypotheek-berekenen-zzp',
+        statusCode: 301,
+      },
+      {
+        source: '/blogs/hoeveel-hypotheek-kan-ik-krijgen-als-zzper',
+        destination: '/tools/hypotheek-berekenen-zzp',
+        statusCode: 301,
+      },
+      {
+        source: '/blogs/hoe-lang-zzper-zijn-voor-hypotheek',
+        destination: '/blogs/hypotheek-voor-startende-zzpers',
+        statusCode: 301,
+      },
+      {
+        source: '/blogs/hypotheek-zzp-zonder-3-jaar-cijfers',
+        destination: '/blogs/hypotheek-voor-startende-zzpers',
+        statusCode: 301,
+      },
+      {
+        source: '/blogs/hypotheekadviseur-voor-zzpers',
+        destination: '/hypotheek-zzp',
+        statusCode: 301,
+      },
+      {
+        source: '/blogs/jaarcijfers-nodig-voor-hypotheek-als-zzper',
+        destination: '/blogs/hypotheek-voor-startende-zzpers',
+        statusCode: 301,
+      },
+      {
+        source: '/blogs/hypotheek-met-wisselend-inkomen-als-zzper',
+        destination: '/blogs/welk-inkomen-telt-voor-hypotheek-als-zzper',
+        statusCode: 301,
+      },
+      {
+        source: '/gidsen/geldigheid-van-een-offerte',
+        destination: '/gidsen/hoe-maak-je-een-offerte',
+        statusCode: 301,
+      },
+      {
+        source: '/blogs/hoeveel-aov-heb-ik-nodig',
+        destination: '/tools/aov-zzp',
+        statusCode: 301,
+      },
+      {
+        source: '/blogs/aov-zzp',
+        destination: '/tools/aov-zzp',
+        statusCode: 301,
+      },
+    ];
+  },
   async rewrites() {
     return [
       { source: '/M@tthijs1997', destination: '/admin-login' },

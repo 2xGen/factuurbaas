@@ -251,10 +251,11 @@ export default function DashboardPage() {
           />
 
           <DashboardBookkeeperOffer
-            userId={user?.id}
+            userId={user?.id || 'local-administration'}
             email={user?.email}
             invoiceCount={userInvoices.length}
             vatApproaching={isVatReturnApproaching()}
+            eligible
           />
 
           <div className="mt-3">

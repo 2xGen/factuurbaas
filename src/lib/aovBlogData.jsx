@@ -33,10 +33,8 @@ export const aovArticles = [
       'aov-zonder-medische-keuring',
       'aov-met-korte-wachttijd',
       'aov-met-lange-wachttijd',
-      'hoeveel-aov-heb-ik-nodig',
       'aov-berekenen-voor-zzpers',
       'hypotheek-als-zzper-hoe-werkt-het',
-      'hoeveel-hypotheek-kan-ik-krijgen-als-zzper',
       'welk-inkomen-telt-voor-hypotheek-als-zzper',
     ],
     title: 'Arbeidsongeschiktheidsverzekering zzp: heb je die nodig?',
@@ -331,7 +329,7 @@ export const aovArticles = [
         </p>
         <p>
           Lees meer:{' '}
-          <Link href="/blogs/hoeveel-aov-heb-ik-nodig" className="text-warm-orange hover:underline">
+          <Link href="/tools/aov-zzp" className="text-warm-orange hover:underline">
             Hoeveel AOV heb ik nodig als zzp&apos;er?
           </Link>{' '}
           of{' '}
@@ -514,7 +512,7 @@ export const aovArticles = [
           </li>
           <li>
             <Link
-              href="/blogs/hoeveel-hypotheek-kan-ik-krijgen-als-zzper"
+              href="/tools/hypotheek-berekenen-zzp"
               className="text-warm-orange hover:underline"
             >
               Hoeveel hypotheek kan ik krijgen als zzp&apos;er?
@@ -570,13 +568,11 @@ export const aovArticles = [
   {
     slug: 'wat-kost-een-aov-voor-zzpers',
     relatedSlugs: [
-      'aov-zzp',
       'aov-voor-startende-zzpers',
       'aov-verplicht-voor-zzpers',
       'aov-zonder-medische-keuring',
       'aov-met-korte-wachttijd',
       'aov-met-lange-wachttijd',
-      'hoeveel-aov-heb-ik-nodig',
       'aov-berekenen-voor-zzpers',
       'hypotheek-als-zzper-hoe-werkt-het',
       'hoeveel-geld-apart-belasting-zzper',
@@ -950,7 +946,7 @@ export const aovArticles = [
             AOV verplicht voor zzp&apos;ers?
           </Link>{' '}
           en{' '}
-          <Link href="/blogs/aov-zzp" className="text-warm-orange hover:underline">
+          <Link href="/tools/aov-zzp" className="text-warm-orange hover:underline">
             AOV zzp: heb je die nodig?
           </Link>
           .
@@ -1062,7 +1058,7 @@ export const aovArticles = [
         <AovCta />
         <p>
           Meer over of je een AOV nodig hebt:{' '}
-          <Link href="/blogs/aov-zzp" className="text-warm-orange hover:underline">
+          <Link href="/tools/aov-zzp" className="text-warm-orange hover:underline">
             Arbeidsongeschiktheidsverzekering zzp: heb je die nodig?
           </Link>
         </p>
@@ -1081,13 +1077,11 @@ export const aovArticles = [
   {
     slug: 'aov-voor-startende-zzpers',
     relatedSlugs: [
-      'aov-zzp',
       'wat-kost-een-aov-voor-zzpers',
       'aov-verplicht-voor-zzpers',
       'aov-zonder-medische-keuring',
       'aov-met-korte-wachttijd',
       'aov-met-lange-wachttijd',
-      'hoeveel-aov-heb-ik-nodig',
       'aov-berekenen-voor-zzpers',
       'hypotheek-als-zzper-hoe-werkt-het',
     ],
@@ -1643,7 +1637,7 @@ export const aovArticles = [
         <p>Lees ook:</p>
         <ul>
           <li>
-            <Link href="/blogs/aov-zzp" className="text-warm-orange hover:underline">
+            <Link href="/tools/aov-zzp" className="text-warm-orange hover:underline">
               Arbeidsongeschiktheidsverzekering zzp: heb je die nodig?
             </Link>
           </li>
@@ -1672,13 +1666,11 @@ export const aovArticles = [
   {
     slug: 'aov-verplicht-voor-zzpers',
     relatedSlugs: [
-      'aov-zzp',
       'wat-kost-een-aov-voor-zzpers',
       'aov-voor-startende-zzpers',
       'aov-zonder-medische-keuring',
       'aov-met-korte-wachttijd',
       'aov-met-lange-wachttijd',
-      'hoeveel-aov-heb-ik-nodig',
       'aov-berekenen-voor-zzpers',
       'hypotheek-als-zzper-hoe-werkt-het',
     ],
@@ -2161,7 +2153,7 @@ export const aovArticles = [
         <p>Lees ook:</p>
         <ul>
           <li>
-            <Link href="/blogs/aov-zzp" className="text-warm-orange hover:underline">
+            <Link href="/tools/aov-zzp" className="text-warm-orange hover:underline">
               Arbeidsongeschiktheidsverzekering zzp: heb je die nodig?
             </Link>
           </li>
@@ -2190,13 +2182,11 @@ export const aovArticles = [
   {
     slug: 'aov-zonder-medische-keuring',
     relatedSlugs: [
-      'aov-zzp',
       'wat-kost-een-aov-voor-zzpers',
       'aov-voor-startende-zzpers',
       'aov-verplicht-voor-zzpers',
       'aov-met-korte-wachttijd',
       'aov-met-lange-wachttijd',
-      'hoeveel-aov-heb-ik-nodig',
       'aov-berekenen-voor-zzpers',
     ],
     title: 'AOV zonder medische keuring: wat is er mogelijk?',
@@ -2530,7 +2520,7 @@ export const aovArticles = [
         <p>Wil je eerst de basis van een AOV begrijpen? Lees dan ook:</p>
         <ul>
           <li>
-            <Link href="/blogs/aov-zzp" className="text-warm-orange hover:underline">
+            <Link href="/tools/aov-zzp" className="text-warm-orange hover:underline">
               Arbeidsongeschiktheidsverzekering zzp: heb je die nodig?
             </Link>
           </li>
@@ -2585,13 +2575,11 @@ export const aovArticles = [
   {
     slug: 'aov-met-korte-wachttijd',
     relatedSlugs: [
-      'aov-zzp',
       'wat-kost-een-aov-voor-zzpers',
       'aov-verplicht-voor-zzpers',
       'aov-voor-startende-zzpers',
       'aov-zonder-medische-keuring',
       'aov-met-lange-wachttijd',
-      'hoeveel-aov-heb-ik-nodig',
       'aov-berekenen-voor-zzpers',
     ],
     title: 'AOV met korte wachttijd: wat kost het en wanneer is het verstandig?',
@@ -3030,7 +3018,7 @@ export const aovArticles = [
         <p>Lees ook:</p>
         <ul>
           <li>
-            <Link href="/blogs/aov-zzp" className="text-warm-orange hover:underline">
+            <Link href="/tools/aov-zzp" className="text-warm-orange hover:underline">
               Arbeidsongeschiktheidsverzekering zzp: heb je die nodig?
             </Link>
           </li>
@@ -3094,12 +3082,10 @@ export const aovArticles = [
   {
     slug: 'aov-met-lange-wachttijd',
     relatedSlugs: [
-      'aov-zzp',
       'wat-kost-een-aov-voor-zzpers',
       'aov-met-korte-wachttijd',
       'aov-verplicht-voor-zzpers',
       'aov-voor-startende-zzpers',
-      'hoeveel-aov-heb-ik-nodig',
       'aov-berekenen-voor-zzpers',
     ],
     title: 'AOV met lange wachttijd: lagere premie, maar meer risico',
@@ -3566,7 +3552,7 @@ export const aovArticles = [
         <p>Je kunt daarnaast verder lezen:</p>
         <ul>
           <li>
-            <Link href="/blogs/aov-zzp" className="text-warm-orange hover:underline">
+            <Link href="/tools/aov-zzp" className="text-warm-orange hover:underline">
               Arbeidsongeschiktheidsverzekering zzp: heb je die nodig?
             </Link>
           </li>
@@ -3628,7 +3614,6 @@ export const aovArticles = [
   {
     slug: 'hoeveel-aov-heb-ik-nodig',
     relatedSlugs: [
-      'aov-zzp',
       'wat-kost-een-aov-voor-zzpers',
       'aov-met-korte-wachttijd',
       'aov-met-lange-wachttijd',
@@ -4244,7 +4229,7 @@ export const aovArticles = [
         <p>Lees ook:</p>
         <ul>
           <li>
-            <Link href="/blogs/aov-zzp" className="text-warm-orange hover:underline">
+            <Link href="/tools/aov-zzp" className="text-warm-orange hover:underline">
               Arbeidsongeschiktheidsverzekering zzp: heb je die nodig?
             </Link>
           </li>
@@ -4278,8 +4263,6 @@ export const aovArticles = [
   {
     slug: 'aov-berekenen-voor-zzpers',
     relatedSlugs: [
-      'aov-zzp',
-      'hoeveel-aov-heb-ik-nodig',
       'wat-kost-een-aov-voor-zzpers',
       'aov-met-korte-wachttijd',
       'aov-met-lange-wachttijd',
@@ -4739,7 +4722,7 @@ export const aovArticles = [
         <p>Voor een uitgebreidere uitleg:</p>
         <p>
           <Link
-            href="/blogs/hoeveel-aov-heb-ik-nodig"
+            href="/tools/aov-zzp"
             className="font-medium text-warm-orange hover:underline"
           >
             Hoeveel AOV heb ik nodig als zzp&apos;er?
@@ -4890,12 +4873,12 @@ export const aovArticles = [
         <p>Lees ook:</p>
         <ul>
           <li>
-            <Link href="/blogs/hoeveel-aov-heb-ik-nodig" className="text-warm-orange hover:underline">
+            <Link href="/tools/aov-zzp" className="text-warm-orange hover:underline">
               Hoeveel AOV heb ik nodig als zzp&apos;er?
             </Link>
           </li>
           <li>
-            <Link href="/blogs/aov-zzp" className="text-warm-orange hover:underline">
+            <Link href="/tools/aov-zzp" className="text-warm-orange hover:underline">
               Arbeidsongeschiktheidsverzekering zzp: heb je die nodig?
             </Link>
           </li>

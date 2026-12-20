@@ -3,6 +3,7 @@
 import { ExternalLink } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { INSIFY_AOV_URL } from '@/lib/affiliateLinks';
+import { trackConsentEvent } from '@/lib/consentAnalytics';
 
 /**
  * Partner CTA for Insify AOV quote wizard (affiliate).
@@ -25,7 +26,17 @@ export default function InsifyAovCta({
           asChild
           className="rounded-lg bg-warm-orange px-6 py-3 text-base font-bold text-white hover:bg-orange-600"
         >
-          <a href={INSIFY_AOV_URL} target="_blank" rel="noopener noreferrer sponsored">
+          <a
+            href={INSIFY_AOV_URL}
+            target="_blank"
+            rel="noopener noreferrer sponsored"
+            onClick={() =>
+              trackConsentEvent('affiliate_outbound_click', {
+                partner: 'insify',
+                placement: 'aov_cta',
+              })
+            }
+          >
             {label}
             <ExternalLink className="ml-2 inline h-4 w-4" aria-hidden />
           </a>

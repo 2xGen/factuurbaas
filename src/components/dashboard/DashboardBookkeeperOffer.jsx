@@ -80,10 +80,10 @@ export default function DashboardBookkeeperOffer({
 
   const title = forceVat || vatApproaching
     ? 'Hulp nodig bij je btw-aangifte?'
-    : 'Liever je boekhouding uitbesteden?';
+    : 'Hulp nodig met je boekhouding?';
   const body = forceVat || vatApproaching
     ? 'Een boekhouder kan je aangifte en administratie nalopen. De aanvraag is gratis en vrijblijvend.'
-    : 'Hulp bij je administratie, btw-aangifte en belastingzaken. De aanvraag is gratis en vrijblijvend.';
+    : 'Vind vrijblijvend een boekhouder die bij je onderneming past.';
 
   function dismiss() {
     try {

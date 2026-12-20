@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { track } from '@vercel/analytics';
+import { trackConsentEvent } from '@/lib/consentAnalytics';
 import { ArrowRight } from 'lucide-react';
 import {
   LEGAL_FORMS,
@@ -83,14 +83,14 @@ export default function BookkeeperCostCalculator({
   useEffect(() => {
     if (!started.current) {
       started.current = true;
-      track('bookkeeper_calculator_started', { source });
+      trackConsentEvent('bookkeeper_calculator_started', { source });
     }
   }, [source]);
 
   useEffect(() => {
     if (!completed.current && legalFormId) {
       completed.current = true;
-      track('bookkeeper_calculator_completed', { source, legalForm: legalFormId });
+      trackConsentEvent('bookkeeper_calculator_completed', { source, legalForm: legalFormId });
     }
   }, [legalFormId, source]);
 
@@ -125,7 +125,7 @@ export default function BookkeeperCostCalculator({
   const showCurrentCost = situationId === 'has-bookkeeper';
 
   function onCtaClick() {
-    track('bookkeeper_calculator_cta_clicked', { source, legalForm: legalFormId });
+    trackConsentEvent('bookkeeper_calculator_cta_clicked', { source, legalForm: legalFormId });
   }
 
   return (

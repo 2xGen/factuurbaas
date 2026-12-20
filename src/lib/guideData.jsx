@@ -1,7 +1,9 @@
 import React from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { articles } from '@/lib/blogData';
+import { articles, REDIRECTED_ARTICLE_SLUGS } from '@/lib/blogData';
+
+export const REDIRECTED_GUIDE_SLUGS = new Set(['geldigheid-van-een-offerte']);
 
 export function GuideToolCta({ href, label = 'Gebruik gratis tool' }) {
   return (
@@ -3945,11 +3947,12 @@ Totaal                              €1.000,00`}
         </p>
         <p>
           Een termijn van 14 of 30 dagen komt bijvoorbeeld vaak voor, maar je bepaalt zelf welke termijn bij jouw
-          situatie past.
+          situatie past. Er is geen algemene wettelijke termijn die voor iedere offerte geldt.
         </p>
         <p>
           Een geldigheidsduur is vooral handig wanneer prijzen, beschikbaarheid of andere omstandigheden kunnen
-          veranderen.
+          veranderen. Gaat een klant na de einddatum akkoord, dan kun je een nieuwe offerte sturen, de termijn
+          verlengen of schriftelijk bevestigen dat je het oorspronkelijke aanbod alsnog accepteert.
         </p>
 
         <h2>7. Voeg belangrijke voorwaarden en afspraken toe</h2>
@@ -4189,7 +4192,6 @@ factuurdatum.`}
     relatedGuideSlugs: [
       'hoe-maak-je-een-offerte',
       'offerte-omzetten-naar-factuur',
-      'geldigheid-van-een-offerte',
     ],
     faq: [
       {
@@ -4764,7 +4766,6 @@ jan@klant.nl`}
     relatedGuideSlugs: [
       'hoe-maak-je-een-offerte',
       'wat-moet-er-op-een-offerte-staan',
-      'geldigheid-van-een-offerte',
       'offerte-omzetten-naar-factuur',
     ],
     faq: [
@@ -5384,7 +5385,7 @@ jan@klant.nl`}
         </p>
         <p>
           Lees meer over{' '}
-          <Link href="/gidsen/geldigheid-van-een-offerte" className="text-warm-orange hover:underline">
+          <Link href="/gidsen/hoe-maak-je-een-offerte" className="text-warm-orange hover:underline">
             de geldigheid van een offerte
           </Link>{' '}
           en over{' '}
@@ -6671,7 +6672,7 @@ jan@klant.nl`}
     datePublished: '2026-07-15',
     dateModified: '2026-07-15',
     relatedSlugs: ['verschil-factuur-offerte', 'factuur-maken-zzp'],
-    relatedGuideSlugs: ['geldigheid-van-een-offerte', 'offerte-accepteren-wat-gebeurt-er-na', 'offerte-maken-voor-zzper'],
+    relatedGuideSlugs: ['offerte-accepteren-wat-gebeurt-er-na', 'offerte-maken-voor-zzper'],
     faq: [
       {
         question: 'Is een offerte automatisch bindend?',
@@ -6783,7 +6784,7 @@ jan@klant.nl`}
         </p>
         <p>
           Lees meer in{' '}
-          <Link href="/gidsen/geldigheid-van-een-offerte" className="text-warm-orange hover:underline">
+          <Link href="/gidsen/hoe-maak-je-een-offerte" className="text-warm-orange hover:underline">
             geldigheid van een offerte
           </Link>
           .
@@ -6948,7 +6949,7 @@ jan@klant.nl`}
     datePublished: '2026-07-15',
     dateModified: '2026-07-15',
     relatedSlugs: ['verschil-factuur-offerte', 'factuur-maken-zzp', 'sneller-betalen-factuur'],
-    relatedGuideSlugs: ['wanneer-is-een-offerte-bindend', 'geldigheid-van-een-offerte', 'offerte-aanpassen'],
+    relatedGuideSlugs: ['wanneer-is-een-offerte-bindend', 'offerte-aanpassen'],
     faq: [
       {
         question: 'Wat moet ik doen als een klant akkoord gaat met mijn offerte?',
@@ -7142,7 +7143,7 @@ jan@klant.nl`}
         </p>
         <p>
           Lees{' '}
-          <Link href="/gidsen/geldigheid-van-een-offerte" className="text-warm-orange hover:underline">
+          <Link href="/gidsen/hoe-maak-je-een-offerte" className="text-warm-orange hover:underline">
             geldigheid van een offerte
           </Link>{' '}
           voor meer uitleg.
@@ -11771,23 +11772,25 @@ export function getGuideBySlug(slug) {
 }
 
 export function getGuideListItems() {
-  return guides.map(({ slug, title, excerpt, image, datePublished, dateModified, cluster }) => ({
-    slug,
-    title,
-    excerpt,
-    image,
-    datePublished,
-    dateModified,
-    cluster,
-    type: 'guide',
-    href: `/gidsen/${slug}`,
-  }));
+  return guides
+    .filter((guide) => !REDIRECTED_GUIDE_SLUGS.has(guide.slug))
+    .map(({ slug, title, excerpt, image, datePublished, dateModified, cluster }) => ({
+      slug,
+      title,
+      excerpt,
+      image,
+      datePublished,
+      dateModified,
+      cluster,
+      type: 'guide',
+      href: `/gidsen/${slug}`,
+    }));
 }
 
 /** Tool-page cards linking to guides in a cluster. */
 export function getGuideLinksByCluster(cluster) {
   return guides
-    .filter((guide) => guide.cluster === cluster)
+    .filter((guide) => guide.cluster === cluster && !REDIRECTED_GUIDE_SLUGS.has(guide.slug))
     .map(({ slug, title, excerpt }) => ({
       href: `/gidsen/${slug}`,
       title,
@@ -11798,6 +11801,7 @@ export function getGuideLinksByCluster(cluster) {
 export function getGuideLinksBySlugs(slugs) {
   return slugs
     .map((slug) => {
+      if (REDIRECTED_GUIDE_SLUGS.has(slug)) return null;
       const guide = guides.find((g) => g.slug === slug);
       if (!guide) return null;
       return {
@@ -11826,6 +11830,7 @@ export function buildGuideItemListSchema(guideLinks, listName) {
 export function getRelatedGuideItems(guide) {
   const blogItems = (guide.relatedSlugs || [])
     .map((slug) => {
+      if (REDIRECTED_ARTICLE_SLUGS.has(slug)) return null;
       const article = articles.find((a) => a.slug === slug);
       if (!article) return null;
       return { type: 'blog', slug: article.slug, title: article.title, excerpt: article.excerpt, image: article.image };
@@ -11834,6 +11839,7 @@ export function getRelatedGuideItems(guide) {
 
   const relatedGuideItems = (guide.relatedGuideSlugs || [])
     .map((slug) => {
+      if (REDIRECTED_GUIDE_SLUGS.has(slug)) return null;
       const related = guides.find((g) => g.slug === slug);
       if (!related) return null;
       return {

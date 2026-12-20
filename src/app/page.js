@@ -1,8 +1,9 @@
 import React from "react";
 import HeroSection from "@/components/landing/page/sections/HeroSection";
+import HomeCommercialSection from "@/components/landing/page/sections/HomeCommercialSection";
+import HomeInvoiceSection from "@/components/landing/page/sections/HomeInvoiceSection";
 import DashboardMockupSection from "@/components/landing/page/sections/DashboardMockupSection";
 import HomePrivacySection from "@/components/landing/page/sections/HomePrivacySection";
-import WhyFreeHomeSection from "@/components/landing/page/sections/WhyFreeHomeSection";
 import HomeToolsSection from "@/components/landing/page/sections/HomeToolsSection";
 import CallToActionSection from "@/components/landing/page/sections/CallToActionSection";
 import SeoIndexSection from "@/components/landing/page/sections/SeoIndexSection";
@@ -37,13 +38,14 @@ export default function HomePage() {
   return (
     <>
       <HeroSection />
+      <HomeCommercialSection />
+      <HomeInvoiceSection />
       <DashboardMockupSection />
-      <HomePrivacySection />
-      <WhyFreeHomeSection />
       <HomeToolsSection />
-      <CallToActionSection />
+      <HomePrivacySection />
       <SeoIndexSection />
       <EFactuurHomeSection />
+      <CallToActionSection />
     </>
   );
 }

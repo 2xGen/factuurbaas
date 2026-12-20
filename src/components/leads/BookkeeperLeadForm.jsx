@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { track } from '@vercel/analytics';
+import { trackConsentEvent } from '@/lib/consentAnalytics';
 import { ArrowLeft, Check } from 'lucide-react';
 import { ArrowIcon, btn } from '@/components/site/editorial';
 import { BUSINESS_TYPES, validateBoekhouderLead } from '@/lib/boekhouderLead';
@@ -70,7 +70,7 @@ export default function BookkeeperLeadForm({
     if (lockedType) {
       if (!prefillsTracked.current) {
         prefillsTracked.current = true;
-        track('bookkeeper_lead_form_started', {
+        trackConsentEvent('bookkeeper_lead_form_started', {
           sourceType,
           prefilled: '1',
           bron: searchParams.get('bron') || 'page',
@@ -98,7 +98,7 @@ export default function BookkeeperLeadForm({
 
     if (!prefillsTracked.current) {
       prefillsTracked.current = true;
-      track('bookkeeper_lead_form_started', {
+      trackConsentEvent('bookkeeper_lead_form_started', {
         sourceType,
         prefilled: '1',
         bron: searchParams.get('bron') || 'direct',
@@ -138,7 +138,7 @@ export default function BookkeeperLeadForm({
   function nextStep() {
     if (!validateCurrentStep()) return;
     const reached = Math.min(step + 1, 2);
-    track('boekhouder_form_step', { step: String(reached + 1), sourceType });
+    trackConsentEvent('boekhouder_form_step', { step: String(reached + 1), sourceType });
     ignoreSubmit.current = true;
     setErrors({});
     setStep(reached);
@@ -185,8 +185,13 @@ export default function BookkeeperLeadForm({
         else if (fields.name || fields.email || fields.phone) setStep(2);
         return;
       }
-      track('boekhouder_form_success', { sourceType });
-      track('bookkeeper_lead_submitted', { sourceType });
+      trackConsentEvent('boekhouder_form_success', { sourceType });
+      trackConsentEvent('bookkeeper_lead_submitted', { sourceType, leadType: 'bookkeeper' });
+      trackConsentEvent('commercial_lead_submitted', {
+        leadType: 'bookkeeper',
+        sourceType,
+        placement: sourceType,
+      });
       rememberBookkeeperLead(values.email);
       setDone(true);
     } catch {

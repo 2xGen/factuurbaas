@@ -13,6 +13,7 @@ import { TOOL_LOG_TABLES } from '@/lib/toolUsageLog';
 import { useDebouncedCalculationLog } from '@/hooks/useDebouncedCalculationLog';
 import { cn } from '@/lib/utils';
 import { ArrowIcon, PageHeader, btn } from '@/components/site/editorial';
+import MortgageLeadCTA from '@/components/leads/MortgageLeadCTA';
 import { AnimatedNumber } from '@/components/landing/page/motion';
 
 const labelClass = 'mb-1.5 block font-mono text-[11px] uppercase tracking-[0.16em] text-ink-500';
@@ -92,7 +93,7 @@ export default function HypotheekZzpCalculator() {
         }
         containerClassName="max-w-6xl pb-10 pt-8 sm:pb-12 sm:pt-10 lg:pb-14 lg:pt-12"
       >
-        <Link href="/tools/hypotheek-zzp" className={btn.link}>
+        <Link href="/blogs/hypotheek-als-zzper" className={btn.link}>
           <ArrowLeft
             className="h-4 w-4 text-ember transition-transform duration-300 group-hover:-translate-x-0.5"
             aria-hidden
@@ -224,12 +225,13 @@ export default function HypotheekZzpCalculator() {
                   maximale hypotheek wordt bepaald door de geldverstrekker op basis van je volledige
                   situatie, documenten en de geldende acceptatievoorwaarden.
                 </p>
+                {result ? <MortgageLeadCTA variant="calculator-result" sourcePage="/tools/hypotheek-berekenen-zzp" /> : null}
               </div>
             </div>
           </div>
 
           <div className="mt-12 flex flex-col gap-3 border-t border-ink/10 pt-8 sm:flex-row">
-            <Link href="/tools/hypotheek-zzp" className={btn.secondary}>
+            <Link href="/blogs/hypotheek-als-zzper" className={btn.secondary}>
               Lees meer over hypotheek als zzp&apos;er
               <ArrowIcon className="text-ember" />
             </Link>

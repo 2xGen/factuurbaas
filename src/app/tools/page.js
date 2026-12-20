@@ -97,9 +97,9 @@ const toolGroups = [
     title: 'Financiële zekerheid',
     links: [
       {
-        label: 'Hypotheek ZZP',
-        href: '/tools/hypotheek-zzp',
-        description: "Hoe een hypotheek als zzp'er werkt, en een indicatie van het maximum.",
+        label: 'Hypotheek berekenen',
+        href: '/tools/hypotheek-berekenen-zzp',
+        description: "Eerste indicatie van je maximale hypotheek als zzp'er.",
       },
       {
         label: 'AOV ZZP',

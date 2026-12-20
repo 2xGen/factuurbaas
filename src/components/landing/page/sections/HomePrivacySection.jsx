@@ -10,8 +10,8 @@ const STEPS = [
 export default function HomePrivacySection() {
   return (
     <section className="border-t border-ink/10 bg-paper text-ink">
-      <div className="container mx-auto px-4 pb-6 pt-16 sm:px-6 sm:pb-8 sm:pt-24">
-        <div className="grid items-start gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+      <div className="container mx-auto px-4 pb-6 pt-16 sm:px-6 sm:pb-8 sm:pt-20">
+        <div className="grid items-start gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
           <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-ember">Privacyvriendelijk factureren</p>
             <h2 className="mt-4 max-w-[12ch] font-display text-[2.2rem] font-normal leading-[1.05] tracking-[-0.03em] sm:text-5xl">
@@ -19,22 +19,13 @@ export default function HomePrivacySection() {
             </h2>
           </div>
           <div className="space-y-4 text-base leading-relaxed text-ink-500 lg:pt-8">
-          <p>
-            In een tijd waarin we regelmatig horen over datalekken en gestolen persoonsgegevens, kiezen wij bewust
-            voor een andere aanpak.
-          </p>
-          <p>Waarom zouden wij jouw volledige administratie centraal bewaren als dat niet nodig is?</p>
-          <p>
-            Met FactuurBaas beheer je jouw administratie in een eigen bestand. Je opent het wanneer je wilt werken en
-            slaat je wijzigingen zelf op.
-          </p>
-          <p>
-            Nieuwe facturen, klantgegevens en financiële gegevens uit je administratiebestand worden niet op onze
-            servers opgeslagen.
-          </p>
-          <p className="font-display text-2xl font-normal leading-tight text-ink">
-            Wij bieden de software. Jij beheert je administratie.
-          </p>
+            <p>
+              Met FactuurBaas beheer je jouw administratie in een eigen bestand. Nieuwe facturen en klantgegevens
+              blijven bij jou, niet op onze servers.
+            </p>
+            <p className="font-display text-2xl font-normal leading-tight text-ink">
+              Wij bieden de software. Jij beheert je administratie.
+            </p>
           </div>
         </div>
         <Link

@@ -9,8 +9,17 @@ const inlineLink = 'text-ink-700 underline decoration-ink/20 underline-offset-4 
 
 export default function SeoIndexSection() {
   return (
-    <section className="bg-paper text-ink" aria-label="Meer over factureren">
-      <div className="container mx-auto grid gap-12 border-t border-ink/10 px-4 py-14 sm:px-6 lg:grid-cols-[1.5fr_1fr_1.6fr] lg:gap-16">
+    <section className="bg-paper text-ink" aria-label="Kennisbank voor zzp'ers">
+      <div className="container mx-auto border-t border-ink/10 px-4 py-14 sm:px-6">
+        <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-ember">Kennisbank voor zzp&apos;ers</p>
+        <h2 className="mt-3 max-w-[18ch] font-display text-[2rem] font-normal leading-[1.08] tracking-[-0.03em] sm:text-[2.4rem]">
+          Praktische uitleg voor je volgende stap
+        </h2>
+        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-500">
+          Gidsen over factureren, boekhouden, hypotheken en ondernemen. FactuurBaas is een gratis
+          factuurprogramma voor Nederlandse ondernemers, zonder verplicht abonnement.
+        </p>
+      <div className="mt-10 grid gap-12 lg:grid-cols-[1.5fr_1fr_1.6fr] lg:gap-16">
         <div className="space-y-6 text-[13px] leading-relaxed text-ink-500">
           <div>
             <h2 className="text-sm font-medium text-ink-700">Gratis factuur maken voor zzp&apos;ers</h2>
@@ -93,12 +102,23 @@ export default function SeoIndexSection() {
               </Link>
             </li>
             <li>
+              <Link href="/waarom-gratis" className={listLink}>
+                Waarom FactuurBaas gratis is
+              </Link>
+            </li>
+            <li>
+              <Link href="/veiligheid" className={listLink}>
+                Privacy en veiligheid
+              </Link>
+            </li>
+            <li>
               <Link href="/blogs" className="text-[13px] font-medium text-ink-700 hover:text-ink">
                 Alle gidsen →
               </Link>
             </li>
           </ul>
         </div>
+      </div>
       </div>
     </section>
   );

@@ -8,6 +8,7 @@ import { usePdfExport } from '@/hooks/usePdfExport';
 import { useToast } from '@/components/ui/use-toast';
 import { calculateInvoiceBreakdown } from '@/lib/invoiceUtils';
 import { formatMoney, getTaxDisplayLabel, INVOICE_LABELS } from '@/lib/invoiceConfig';
+import { trackConsentEvent } from '@/lib/consentAnalytics';
 
 const InvoiceSidebar = ({ invoice, previewRef, onSave, isSaving, isLoggedIn, onInputChange }) => {
   const [isPreviewOpen, setIsPreviewOpen] = useState(false);
@@ -38,6 +39,7 @@ const InvoiceSidebar = ({ invoice, previewRef, onSave, isSaving, isLoggedIn, onI
     setWasSavedToAccount(accountSaved);
     setIsPreviewOpen(false);
     setIsSuccessOpen(true);
+    trackConsentEvent('invoice_completed', { placement: 'invoice_generator' });
   };
 
   if (!invoice) return null;

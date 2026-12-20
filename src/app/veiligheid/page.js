@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { JORTT_URL } from '@/lib/affiliateLinks';
+import TrackedLink from '@/components/analytics/TrackedLink';
 import {
   ArrowIcon,
   ClosingCta,
@@ -319,10 +320,18 @@ export default function SecurityPage() {
             Wil je liever dat je administratie automatisch online wordt opgeslagen, dan kun je kiezen voor een online
             boekhoudprogramma zoals Jortt.
           </p>
-          <a href={JORTT_URL} target="_blank" rel="noopener noreferrer sponsored" className={`${btn.light} mt-8`}>
+          <TrackedLink
+            href={JORTT_URL}
+            external
+            event="affiliate_outbound_click"
+            properties={{ partner: 'jortt', placement: 'veiligheid' }}
+            target="_blank"
+            rel="noopener noreferrer sponsored"
+            className={`${btn.light} mt-8`}
+          >
             Ontdek Jortt
             <ArrowIcon />
-          </a>
+          </TrackedLink>
           <p className="mt-4 text-sm text-white/50">FactuurBaas kan een vergoeding ontvangen via deze samenwerking.</p>
         </div>
       </DarkPanel>

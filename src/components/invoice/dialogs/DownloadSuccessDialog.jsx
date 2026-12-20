@@ -6,25 +6,33 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
-import { Button } from '@/components/ui/button';
 import { CheckCircle2, LayoutDashboard } from 'lucide-react';
 import FeatureUpdatesSignup from '@/components/invoice/FeatureUpdatesSignup';
 import UblDownloadAction from '@/components/invoice/UblDownloadAction';
 import ShareFactuurBaas from '@/components/shared/ShareFactuurBaas';
+import { trackConsentEvent } from '@/lib/consentAnalytics';
 
 function BookkeeperNudge({ onClose }) {
   return (
-    <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-      <p className="text-sm font-semibold text-slate-900">Ook hulp nodig met je boekhouding?</p>
-      <p className="mt-1 text-sm leading-relaxed text-slate-600">
-        Een boekhouder kan je helpen met je administratie, btw-aangifte en belastingzaken. Ontdek
-        vrijblijvend de mogelijkheden.
+    <div className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3">
+      <p className="text-sm font-medium text-slate-900">Hulp nodig met je boekhouding?</p>
+      <p className="mt-1 text-[13px] leading-relaxed text-slate-600">
+        Vind vrijblijvend een boekhouder die bij je onderneming past.
       </p>
-      <Button asChild variant="outline" className="mt-3 w-full border-deep-blue/20 font-semibold text-deep-blue">
-        <Link href="/boekhouder-vinden" onClick={onClose}>
-          Vind gratis een boekhouder
-        </Link>
-      </Button>
+      <Link
+        href="/boekhouder-vinden"
+        onClick={() => {
+          trackConsentEvent('service_selection_click', {
+            placement: 'post_invoice',
+            service: 'bookkeeper',
+            destination: '/boekhouder-vinden',
+          });
+          onClose();
+        }}
+        className="mt-2 inline-flex text-sm font-semibold text-deep-blue hover:underline"
+      >
+        Vind jouw boekhouder
+      </Link>
     </div>
   );
 }

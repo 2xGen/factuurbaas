@@ -34,18 +34,16 @@ function BulletList({ items }) {
 }
 
 const RELATED_LINKS = [
-  { href: '/blogs/aov-zzp', label: 'AOV zzp: heb je die nodig?' },
   { href: '/blogs/wat-kost-een-aov-voor-zzpers', label: "Wat kost een AOV voor zzp'ers?" },
   { href: '/blogs/aov-voor-startende-zzpers', label: "AOV voor startende zzp'ers" },
   { href: '/blogs/aov-verplicht-voor-zzpers', label: "AOV verplicht voor zzp'ers?" },
   { href: '/blogs/aov-zonder-medische-keuring', label: 'AOV zonder medische keuring' },
   { href: '/blogs/aov-met-korte-wachttijd', label: 'AOV met korte wachttijd' },
   { href: '/blogs/aov-met-lange-wachttijd', label: 'AOV met lange wachttijd' },
-  { href: '/blogs/hoeveel-aov-heb-ik-nodig', label: 'Hoeveel AOV heb ik nodig?' },
   { href: '/blogs/aov-berekenen-voor-zzpers', label: "AOV berekenen voor zzp'ers" },
   { href: '/tools/aov-berekenen-zzp', label: 'AOV-calculator' },
   { href: '/tools/uurtarief-naar-inkomen', label: 'Uurtarief naar inkomen' },
-  { href: '/tools/hypotheek-zzp', label: "Hypotheek voor zzp'ers" },
+  { href: '/blogs/hypotheek-als-zzper', label: "Hypotheek voor zzp'ers" },
 ];
 
 export default function AovZzpSeoContent() {
@@ -209,7 +207,7 @@ export default function AovZzpSeoContent() {
           situatie, risico&apos;s en persoonlijke voorkeuren.
         </p>
         <p>
-          Meer over de afweging: <TextLink href="/blogs/aov-zzp">AOV zzp: heb je die nodig?</TextLink>
+          Meer over de afweging: <TextLink href="/blogs/aov-voor-startende-zzpers">AOV voor startende zzp&apos;ers</TextLink>
         </p>
       </section>
 
@@ -225,7 +223,7 @@ export default function AovZzpSeoContent() {
           toekomstige regelgeving.
         </p>
         <p>
-          Lees hierover op <TextLink href="/blogs/aov-zzp">AOV zzp: heb je die nodig?</TextLink>
+          Lees hierover op <TextLink href="/blogs/aov-verplicht-voor-zzpers">AOV verplicht voor zzp&apos;ers?</TextLink>
         </p>
       </section>
 
@@ -286,7 +284,7 @@ export default function AovZzpSeoContent() {
           voorwaarden bepalen mede wat je daadwerkelijk verzekert.
         </p>
         <p>
-          Meer context: <TextLink href="/blogs/aov-zzp">AOV zzp: heb je die nodig?</TextLink>
+          Meer context: <TextLink href="/blogs/wat-kost-een-aov-voor-zzpers">Wat kost een AOV voor zzp&apos;ers?</TextLink>
         </p>
       </section>
 

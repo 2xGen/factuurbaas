@@ -18,7 +18,6 @@ const OFFERTE_GUIDES = getGuideLinksBySlugs([
   'offerte-voorbeeld',
   'offerte-maken-in-pdf',
   'offerte-maken-voor-zzper',
-  'geldigheid-van-een-offerte',
   'wanneer-is-een-offerte-bindend',
   'offerte-accepteren-wat-gebeurt-er-na',
   'offerte-omzetten-naar-factuur',

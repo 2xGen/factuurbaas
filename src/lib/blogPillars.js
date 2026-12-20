@@ -76,7 +76,6 @@ export const blogPillars = [
       'offerte-voorbeeld',
       'offerte-maken-in-pdf',
       'offerte-maken-voor-zzper',
-      'geldigheid-van-een-offerte',
       'wanneer-is-een-offerte-bindend',
       'offerte-accepteren-wat-gebeurt-er-na',
       'offerte-omzetten-naar-factuur',
@@ -255,17 +254,10 @@ export const blogPillars = [
       "Hoe werkt een hypotheek als zzp'er? Overzicht van inkomen, cijfers, maximale hypotheek en advies — start bij de hub.",
     slugs: [
       'hypotheek-als-zzper-hoe-werkt-het',
-      'hoeveel-hypotheek-kan-ik-krijgen-als-zzper',
       'hypotheek-met-eenmanszaak',
       'hypotheek-voor-startende-zzpers',
-      'hoe-lang-zzper-zijn-voor-hypotheek',
       'welk-inkomen-telt-voor-hypotheek-als-zzper',
       'winst-uit-onderneming-voor-hypotheek',
-      'hypotheek-met-wisselend-inkomen-als-zzper',
-      'jaarcijfers-nodig-voor-hypotheek-als-zzper',
-      'hypotheek-zzp-zonder-3-jaar-cijfers',
-      'hypotheek-berekenen-als-zzper',
-      'hypotheekadviseur-voor-zzpers',
     ],
   },
   {
@@ -278,14 +270,12 @@ export const blogPillars = [
     description:
       "Arbeidsongeschiktheidsverzekering voor zzp'ers: dekking, wachttijd, kosten en vergelijken — met gratis calculator.",
     slugs: [
-      'aov-zzp',
       'wat-kost-een-aov-voor-zzpers',
       'aov-voor-startende-zzpers',
       'aov-verplicht-voor-zzpers',
       'aov-zonder-medische-keuring',
       'aov-met-korte-wachttijd',
       'aov-met-lange-wachttijd',
-      'hoeveel-aov-heb-ik-nodig',
       'aov-berekenen-voor-zzpers',
     ],
   },
@@ -322,7 +312,7 @@ export function formatPillarTitle(title, titleAccent) {
 
 export function getPillarHref(pillar) {
   if (pillar.id === 'hypotheek') return '/blogs/hypotheek-als-zzper';
-  if (pillar.id === 'aov') return '/blogs/aov-zzp';
+  if (pillar.id === 'aov') return '/tools/aov-zzp';
   if (pillar.id === 'zakelijke-kosten') return '/blogs/zakelijke-kosten-zzp';
   if (pillar.id === 'zakelijk-internet-telefonie') return '/zakelijk-internet-telefonie';
   return `/blogs?pillar=${pillar.id}`;

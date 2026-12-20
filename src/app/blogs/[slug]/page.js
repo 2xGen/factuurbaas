@@ -1,6 +1,7 @@
 import { notFound, redirect } from 'next/navigation';
-import { articles } from '@/lib/blogData';
+import { articles, REDIRECTED_ARTICLE_SLUGS } from '@/lib/blogData';
 import { withBookkeeperCtas } from '@/lib/boekhouderArticleCtas';
+import { withMortgageCtas } from '@/lib/mortgageArticleCtas';
 import BlogPostClient from './BlogPostClient';
 import { siteOpenGraphImages, SITE_OG_IMAGE } from '@/lib/siteOg';
 import {
@@ -82,8 +83,8 @@ export default async function BlogPostPage({ params }) {
   const relatedArticles = (article.relatedSlugs?.length
     ? article.relatedSlugs
         .map((slug) => articles.find((a) => a.slug === slug))
-        .filter(Boolean)
-    : articles.filter((a) => a.slug !== article.slug).slice(0, relatedLimit)
+        .filter((related) => related && !REDIRECTED_ARTICLE_SLUGS.has(related.slug))
+    : articles.filter((a) => a.slug !== article.slug && !REDIRECTED_ARTICLE_SLUGS.has(a.slug)).slice(0, relatedLimit)
   ).slice(0, relatedLimit);
 
   const breadcrumbItems = isHypotheekGuideSlug(article.slug)
@@ -102,7 +103,7 @@ export default async function BlogPostPage({ params }) {
 
   return (
     <BlogPostClient
-      article={{ ...article, content: withBookkeeperCtas(article.content, article.slug) }}
+      article={{ ...article, content: withMortgageCtas(withBookkeeperCtas(article.content, article.slug), article.slug) }}
       relatedArticles={relatedArticles}
       breadcrumbItems={breadcrumbItems}
     />

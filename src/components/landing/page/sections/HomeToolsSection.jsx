@@ -3,7 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { ArrowRight, Calculator, Clock, FileText, ListChecks, Receipt, Scale } from 'lucide-react';
+import { ArrowRight, Calculator, Clock, FileText, Home, ListChecks, Receipt } from 'lucide-react';
 import { LandingSection, SectionHeader } from '@/components/landing/LandingSection';
 
 const featuredTools = [
@@ -14,32 +14,32 @@ const featuredTools = [
     icon: Calculator,
   },
   {
-    label: 'Uurtarief bepalen',
+    label: 'Uurtarief',
     description: 'Bereken welk uurtarief past bij je gewenste inkomen, kosten en beschikbare uren.',
     href: '/tools/uurtarief-calculator',
     icon: Clock,
   },
   {
-    label: 'Offertes maken',
+    label: 'Hypotheek',
+    description: "Krijg een eerste indicatie van je maximale hypotheek als zzp'er.",
+    href: '/tools/hypotheek-berekenen-zzp',
+    icon: Home,
+    cta: 'Bereken je hypotheek',
+  },
+  {
+    label: 'Offertes',
     description: 'Maak een professionele offerte voor je volgende opdracht.',
     href: '/tools/offerte-maker',
     icon: FileText,
   },
   {
-    label: 'Betaaltermijnen berekenen',
+    label: 'Betaaltermijn',
     description: 'Bereken binnen enkele seconden de vervaldatum van je factuur.',
     href: '/tools/betaaltermijn-calculator',
     icon: Receipt,
   },
   {
-    label: 'Boekhoudprogramma vergelijken',
-    description: "Vergelijk boekhoudsoftware voor zzp'ers en starters op prijs en functies.",
-    href: '/boekhoudprogramma-vergelijken',
-    icon: Scale,
-    cta: 'Bekijk de vergelijker',
-  },
-  {
-    label: 'Boekhoudprogramma-check',
+    label: 'Boekhoudcheck',
     description: 'Ontdek of een gratis factuurprogramma of uitgebreide boekhoudsoftware beter bij jouw onderneming past.',
     href: '/tools/boekhoudprogramma-check',
     icon: ListChecks,

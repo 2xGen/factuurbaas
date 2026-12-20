@@ -7,6 +7,7 @@ import { useAuth } from '@/contexts/SupabaseAuthContext';
 import { supabase } from '@/lib/customSupabaseClient';
 import { buildAccountExportPayload } from '@/lib/accountExport';
 import { JORTT_URL } from '@/lib/affiliateLinks';
+import { trackConsentEvent } from '@/lib/consentAnalytics';
 import { resolveLogoForDisplay } from '@/lib/logoStorage';
 import { validateMigrationFile } from '@/lib/localAdmin/validateMigration';
 import {
@@ -390,7 +391,18 @@ export function LocalAdminGate({ children }) {
 
         <p className="mt-6 text-sm text-slate-500">
           Liever automatisch online opslaan?{' '}
-          <a className="font-medium text-deep-blue underline decoration-deep-blue/30 underline-offset-4" href={JORTT_URL} target="_blank" rel="noopener noreferrer sponsored">
+          <a
+            className="font-medium text-deep-blue underline decoration-deep-blue/30 underline-offset-4"
+            href={JORTT_URL}
+            target="_blank"
+            rel="noopener noreferrer sponsored"
+            onClick={() =>
+              trackConsentEvent('affiliate_outbound_click', {
+                partner: 'jortt',
+                placement: 'local_admin_gate',
+              })
+            }
+          >
             Ontdek Jortt
           </a>
           <span className="mt-1 block text-xs text-slate-400">

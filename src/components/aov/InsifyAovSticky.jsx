@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { ExternalLink, X } from 'lucide-react';
 import { INSIFY_AOV_URL } from '@/lib/affiliateLinks';
+import { trackConsentEvent } from '@/lib/consentAnalytics';
 
 /**
  * Fixed bottom-right partner CTA for AOV pages.
@@ -30,6 +31,12 @@ export default function InsifyAovSticky() {
           href={INSIFY_AOV_URL}
           target="_blank"
           rel="noopener noreferrer sponsored"
+          onClick={() =>
+            trackConsentEvent('affiliate_outbound_click', {
+              partner: 'insify',
+              placement: 'aov_sticky',
+            })
+          }
           className="mt-2 inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-warm-orange px-3 py-2.5 text-sm font-bold text-white hover:bg-orange-600"
         >
           Bekijk AOV bij Insify
