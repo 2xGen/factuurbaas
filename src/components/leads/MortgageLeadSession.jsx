@@ -46,6 +46,7 @@ export function useMortgageLeadController(source = '/hypotheek-zzp', { trackView
   const [errors, setErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState(false);
+  const [forwarded, setForwarded] = useState(false);
   const started = useRef(false);
   const ignoreSubmit = useRef(false);
 
@@ -137,7 +138,12 @@ export function useMortgageLeadController(source = '/hypotheek-zzp', { trackView
       if (body.forwarded) {
         trackConsentEvent('mortgage_lead_forwarded', attribution(searchParams, sourcePage));
       }
-      if (!response.ok || !body.forwarded) {
+      if (body.stored || body.ok) {
+        setForwarded(Boolean(body.forwarded));
+        setDone(true);
+        return;
+      }
+      if (!response.ok) {
         const fields = body.fields || {};
         setErrors({
           form: body.error || 'Versturen lukt nu niet. Probeer het opnieuw of mail mail@factuurbaas.nl.',
@@ -163,6 +169,7 @@ export function useMortgageLeadController(source = '/hypotheek-zzp', { trackView
     setErrors,
     submitting,
     done,
+    forwarded,
     setField,
     nextStep,
     submit,

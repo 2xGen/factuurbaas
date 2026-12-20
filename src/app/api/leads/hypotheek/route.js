@@ -179,20 +179,5 @@ export async function POST(request) {
     }
   }
 
-  if (!forwarded) {
-    return NextResponse.json(
-      {
-        ok: false,
-        stored: true,
-        forwarded: false,
-        leadId,
-        error: harunaForwardingEnabled()
-          ? 'Je aanvraag is opgeslagen, maar het doorsturen is niet gelukt. We proberen dit opnieuw. Je hoeft het formulier niet opnieuw te versturen.'
-          : 'Je aanvraag is ontvangen en opgeslagen. Het doorsturen naar Haruna staat nog niet aan, dus Haruna heeft je gegevens nog niet ontvangen.',
-      },
-      { status: 503 }
-    );
-  }
-
-  return NextResponse.json({ ok: true, forwarded: true, leadId });
+  return NextResponse.json({ ok: true, stored: true, forwarded, leadId });
 }

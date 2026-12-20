@@ -45,6 +45,7 @@ function MortgageLeadFormView({
     setErrors,
     submitting,
     done,
+    forwarded,
     setField,
     nextStep,
     submit,
@@ -68,11 +69,15 @@ function MortgageLeadFormView({
           Je aanvraag is ontvangen!
         </h2>
         <p className={`mx-auto max-w-md leading-relaxed text-ink-500 ${compact ? 'mt-2 text-[13px]' : 'mt-3 text-[15px]'}`}>
-          Bedankt voor je aanvraag. Onze samenwerkingspartner Haruna neemt contact met je op om jouw hypotheekmogelijkheden te bespreken.
+          {forwarded
+            ? 'Bedankt voor je aanvraag. Onze samenwerkingspartner Haruna neemt contact met je op om jouw hypotheekmogelijkheden te bespreken.'
+            : 'Bedankt voor je aanvraag. We hebben je gegevens ontvangen.'}
         </p>
-        <p className={`mx-auto max-w-md leading-relaxed text-ink-500 ${compact ? 'mt-2 text-[13px]' : 'mt-3 text-[15px]'}`}>
-          Je ontvangt ook een bevestiging per e-mail.
-        </p>
+        {forwarded ? (
+          <p className={`mx-auto max-w-md leading-relaxed text-ink-500 ${compact ? 'mt-2 text-[13px]' : 'mt-3 text-[15px]'}`}>
+            Je ontvangt ook een bevestiging per e-mail.
+          </p>
+        ) : null}
         <Link href="/" className={`${compact ? `${compactSecondaryBtn} mt-4` : `${btn.secondary} mt-6`}`}>
           Terug naar FactuurBaas
         </Link>
